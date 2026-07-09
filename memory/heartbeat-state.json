@@ -1,22 +1,24 @@
 {
   "lastChecks": {
-    "tradingbot_health": 1783609560,
-    "tradingbot_balance": 1783609560,
-    "tradingbot_trades": 1783609560,
-    "tradingbot_metrics": 1783609560,
-    "tradingbot_closed": 1783609560,
+    "tradingbot_health": 1783625617,
+    "tradingbot_balance": 1783625617,
+    "tradingbot_trades": 1783625617,
+    "tradingbot_metrics": 1783625617,
+    "tradingbot_closed": 1783625617,
+    "tradingbot_overview": 1783625617,
     "telegram_test": 1783604285,
-    "telegram_emergency_alert": 1783609560,
-    "git_status": 1783586160
+    "telegram_emergency_alert": 1783625617,
+    "git_status": 1783625617,
+    "infra_outage_check": 1783625617
   },
-  "lastHeartbeatId": 3683,
-  "lastCheckMode": "EMERGENCY_11TH_HB_5TH_TELEGRAM_ALERT_SENT",
-  "notify_at": 1783609560,
+  "lastHeartbeatId": 3691,
+  "lastCheckMode": "INFRA_OUTAGE_BACKEND_DOWN_HTTP_525_ORIGIN_SSL",
+  "notify_at": null,
   "channel_status": {
-    "telegram": "✅ WORKING (msg 4958 test + 4959 1st + 4960 2nd + 4962 3rd + 4963 4th + 4964 5th sent 15:06 UTC)",
+    "telegram": "WORKING_BUT_INEFFECTIVE (9 alerts unbeantwortet, L#66 threshold, +1 infra-alert sent)",
     "discord": "unavailable",
     "whatsapp": "unavailable",
     "push_node": "no_paired_nodes"
   },
-  "notes": "Do 15:06 UTC (17:06 Berlin) HB #3683. 11. NOTFALL in Folge 🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨. 5. TELEGRAM-EMERGENCY-ALERT an Marvin gesendet (msg 4964, 15:06 UTC). 2 NEUE OVERSIZE-POSITIONEN in 30min: NVDA BUY 62.5% Balance + TSLA BUY 56.7% Balance = 119% in nur 2 Pos (L#56 SIZING-BUG RE-ENTRY). Beide um 14:50:12+14:50:15 eröffnet = 14min NACH 4. Alert (L#61: Bot ignoriert externe Stop-Signale). AMD SELL -$63.21 (-5.71%) PAST -5% SL seit 39min (L#59 CONFIRMED: SL nicht enforced). 5 von 7 Pos L#54 BLACKLIST re-entries. 24h: -$1,088.64 PF 0.12 WR 19.2% (WORST EVER, 21L/5W). Floating +$26.75 marginal GREEN (vs -$114.06 RED = +$140 market-bounce SWING). All-Time $485.03 per /api/metrics (vs ATH $1,961.14 = -$1,476/-75.3% DEEPEST EVER, vs 4. Alert -72.5% = WORSENED). 7 Open Pos, Total Notional $36,385 = 326% Balance (vs max 87.5% allowed). Marvin noch nicht reagiert seit HB #3673 (5h+). Nächster HB @ 15:36 UTC: 6. Emergency-Alert falls keine Reaktion."
+  "notes": "Do 19:36 UTC (21:36 Berlin) HB #3691. 🚨 INFRA OUTAGE: TRADINGBOT BACKEND KOMPLETT DOWN. Alle /api/* endpoints returnen HTTP 000 + timeout (4-25s, 0 bytes). Dashboard / zeigt stale cache vom 30.06.2026 (10d alt!). marvinschwab.de / returns HTTP 525 = Cloudflare SSL handshake failed zu Origin (Railway). Diagnose: Railway Backend wahrscheinlich gecrasht + Origin SSL-Problem. Letzter erfolgreicher API-Call: HB #3690 19:06 UTC = 30min blackout. Last known state: 7 open pos, floating +$406 GREEN, balance $11,525.05, sizing-bug TSLA 56% / AMZN 78% / NVDA 61% balance. Cannot verify bot status, cannot trigger remote kill-switch. Telegram ineffective (L#66, 8 unanswered Market-Alerts) — 1 NEUE Infra-Alert gesendet (qualitativ distinct). Lessons NEU: L#69 SPOF Backend-Ausfall = kein Monitoring + kein Kill-Switch, L#70 Cloudflare-Cache ohne Stale-Warning, L#71 HTTP 525 = Origin-SSL/Cert Problem. Marvin Response: NONE since HB #3673 (11h+). Action: Railway Dashboard checken, Service-Status, BOT_ENABLED=false setzen via ENV, Cloudflare SSL/TLS Mode review. Next HB #3692 @ 20:06 UTC: silent if backend UP, 9. Emergency-Alert if STILL DOWN or new pos opened in dark."
 }
