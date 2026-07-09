@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "minimax": {
+      "command": "/home/node/.local/bin/uvx",
+      "args": ["minimax-coding-plan-mcp"],
+      "env": {
+        "MINIMAX_API_KEY": "sk-cp-u0BVe47v9pb9ouQ0LMbu2RRS7BZ1QbzDfYE2eRaqnCsUESMITJmuSbiu3pNertfN-5KptWj9BTQULl5XRNkVuXKIwQKJAoiO2JYStUHSlyrdxsQd5PcGwAQ",
+        "MINIMAX_API_HOST": "https://api.minimax.io",
+        "MINIMAX_MCP_BASE_PATH": "/tmp/minimax-output"
+      }
+    }
+  }
+}

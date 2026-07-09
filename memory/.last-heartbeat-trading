@@ -1,0 +1,35 @@
+{
+  "last_check_utc": "2026-07-07T13:06:18Z",
+  "hb": 3611,
+  "balance": 12081.14,
+  "open_positions": 6,
+  "status": "TUESDAY_AFTERNOON_OK",
+  "unrealized_pnl": 53.84,
+  "winning_open": 3,
+  "losing_open": 3,
+  "live_positions": [
+    {"symbol": "AAPL",  "direction": "BUY",  "pnl":   58.62, "pnl_pct":  2.40, "note": "Sustained winner, re-entry from yesterday SL"},
+    {"symbol": "TSLA",  "direction": "BUY",  "pnl":    9.08, "pnl_pct":  0.63, "note": "MASSIVE pullback -$38 from +$47, momentum lost"},
+    {"symbol": "META",  "direction": "BUY",  "pnl":    5.78, "pnl_pct":  0.28, "note": "Stabilizing after +$69 -> +$4 collapse"},
+    {"symbol": "AMD",   "direction": "BUY",  "pnl":  -13.63, "pnl_pct": -1.22, "note": "FLIPPED RED, near SL zone"},
+    {"symbol": "AMZN",  "direction": "BUY",  "pnl":   -4.33, "pnl_pct": -0.27, "note": "Revenge re-entry recovering slowly"},
+    {"symbol": "BTCUSD","direction": "SELL", "pnl":   -1.68, "pnl_pct": -0.31, "note": "Drift lightening"}
+  ],
+  "closed_since_prev_hb": [
+    {"symbol": "MSTR",  "pnl": 50.23, "note": "Bot took partial TP, missed ~$47 of peak upside (L#48)"}
+  ],
+  "all_time_profit": 1303.68,
+  "delta_since_last_hb": {
+    "hb_from": 3610,
+    "balance_delta_usd": -88.28,
+    "open_positions_delta": -1,
+    "floating_delta": -140.01,
+    "all_time_profit_delta_usd": 2.71,
+    "hours_since_last_hb": 0.5,
+    "note": "HB #3611 after 30min. MSTR closed +$50.23 realized (bot partial TP, missed ~$47). TSLA +$47 -> +$9 = -$38 swing. AMD +$10 -> -$14 = flip RED. Floating collapsed +$193 -> +$53 still GREEN. Balance -$88 / -0.73%. Marvin at work, no alerts. SILENT per L#35/L#37."
+  },
+  "api_health": "all_endpoints_200",
+  "observe_mode": true,
+  "user_notify": false,
+  "reason_no_notify": "Afternoon work hours (15:06 Berlin), bot flow normal, floating still GREEN +$53.84 above threshold but stable, no SL/TP alerts, third consecutive HB in 1.5h would be over-notify. Save for evening summary."
+}

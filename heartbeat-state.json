@@ -1,0 +1,63 @@
+{
+  "lastHeartbeat": "2026-07-03T08:06:00Z",
+  "hbNumber": 3475,
+  "mode": "work-mode-silent",
+  "userNotify": false,
+  "reason": "Berlin 10:06 — work-mode. Wake-recap HB #3470 (07:06 Berlin) ~3h ago, saturation HIGH per Lesson #22. BTCUSD FLIP #2 (BUY→SELL @ 07:57 UTC, entry 61665.80) = Lesson #32 + #29 + #33 confirmed. ETHUSD stable +1.58%, Balance $12,265 stable, Σ floating +$26, 1.07x gross / 0.21x effective leverage SAFE. Yesterday Tages-Rekord +$1,481 maintained. 4 silent HBs in Folge. Kein Trigger. SILENT.",
+  "botStatus": {
+    "balance": 12265.02,
+    "openPositions": 2,
+    "floatingUsd": 26.47,
+    "notionalUsd": 13131,
+    "leverage": 1.07,
+    "leverageEffective": 0.21,
+    "dailyPnl": 1481.98,
+    "dailyPF": 7.27,
+    "allTimePF": 1.35,
+    "allTimeTrades": 1364,
+    "winRate": 40.1,
+    "bestTrade": 341.86,
+    "worstTrade": -149.16,
+    "backendHealth": "stable",
+    "backendLatencyMs": 65,
+    "closedTradesDay": 22,
+    "outagesTodayCount": 0,
+    "outagesTodayMinutes": 0,
+    "oversizedPositions": [],
+    "counterDriftTrades": 1,
+    "ethusd": {
+      "direction": "BUY",
+      "entry": 1700.82,
+      "current": 1717.095,
+      "pnl": 34.91,
+      "pnlPct": 1.58,
+      "notional": 4451,
+      "ageHours": 13.85
+    },
+    "btcusd": {
+      "direction": "SELL",
+      "entry": 61665.80,
+      "current": 61709.55,
+      "pnl": -8.44,
+      "pnlPct": -0.19,
+      "notional": 8680,
+      "ageMinutes": 9,
+      "note": "FLIP #2 von BUY→SELL @ 07:57:58 UTC, Lesson #32+29+33 confirmed"
+    }
+  },
+  "telegram": {
+    "lastSent": "#3470",
+    "lastSentAt": "2026-07-03T07:06:00Z",
+    "unacked": 0,
+    "unackedList": []
+  },
+  "lessons": {
+    "active": ["#14", "#22", "#25", "#7", "#29_confirmed_ii", "#32_confirmed"],
+    "candidates": ["#33"],
+    "resolved": ["#19", "#20", "#24_obsolete"],
+    "monitor": ["#23_AMZN_anomaly", "#26_AMD_whipsaw", "#28_TP_not_trigger", "#30_late_even_ingestion"]
+  },
+  "nextHB": "2026-07-03T08:36:00Z",
+  "nextHBNumber": 3476,
+  "note": "HB #3475 work-mode silent. BTCUSD FLIP #2 = Lesson #32 + #29 confirmed 2nd instance. ETHUSD +1.58% stable. Backend 16h+ stable. Yesterday Tages-Rekord +$1,481 maintained. 4 silent HBs in Folge. Saturation HIGH per Lesson #22 — kein TG."
+}
