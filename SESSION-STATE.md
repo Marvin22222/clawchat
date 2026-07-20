@@ -1,171 +1,78 @@
-# SESSION-STATE.md — HB #3692 20:06 UTC (Do 22:06 Berlin) — 🟢🟢🟢 RECOVERY!
+# SESSION-STATE.md — 2026-07-20 11:13 UTC (Mo 13:13 Berlin) — HB #0136 [cron #0114] (🟢 HOLD_QUIET, 90th silent streak, L#262 NEW RECORD)
 
-## 🚦 STATUS: BACKEND UP — EQUITY +$651.60 IN 1H — BOT SELF-DE-RISKED!
+## Current task
+Heartbeat #0136 [cron #0114]. 30-min incremental check post HB #0135 10:43 UTC. **🆕 MATERIAL: Floating +$6.18 GREEN swing (BTC +$2.00, ETH +$4.18).** Beide Pos jetzt 3h47m alt, beide GREEN. **🆕 BTC crossed 0.5% L#26 zone (0.983%, 0.017pp under 1% L#26 Stage-1-TP). ETH widened to 1.831% (L#274 sustained, +0.535pp vs HB #0135 1.295%).** L#275 NEW (observation only): ETH 3% Stage-2-TP zone 1.17pp away. **🆕 L#73 recon gap WIDENED to $18.31 (16x typical $1.10)** ⚠️ NEW ANOMALY. 90th silent streak = L#262 NEW RECORD.
 
-**Infra-Outage (HB #3691 19:36) RESOLVED!** Cloudflare→Origin SSL handshake wieder OK.
+## Live status
+- **Dashboard/API:** 🟢 Root + API healthy; 8/8 API endpoints HTTP 200, 94-238 ms (normal, full_recovery 39h30m+ since HB #0070)
+- **Balance:** **$11,391.29** (vs HB #0135 $11,386.17 = **+$5.12 GREEN** in 30min, +0.045% SAFE)
+- **Open Positions:** **2** UNCHANGED (vs HB #0135 2, BTC + ETH both 3h47m alt)
+  - BTCUSD BUY 0.0244 @ $63,953.80 → $64,338.00: **+$7.67 (+0.983%)** 🟢 (vs HB #0135 +$5.67 = **+$2.00 wider** GREEN, BTC +$93.55/+0.146% micro-rally, 3h47m alt, **🆕 L#261 BTC 0.983% > 0.5% zone TP-eligible**)
+  - ETHUSD BUY 0.842 @ $1,852.96 → $1,873.215: **+$14.28 (+1.831%)** 🟢 (vs HB #0135 +$10.10 = **+$4.18 wider** GREEN, ETH +$5.67/+0.305% rally, 3h47m alt, **L#274 sustained ETH > 1% widened to 1.831%**, 1.17pp under L#275 Stage-2 3% zone)
+- **Floating:** **+$21.95 GREEN** (vs HB #0135 +$15.77 = **+$6.18 GREEN swing** in 30min, BTC +$2.00 / ETH +$4.18)
+- **Notional combined:** **$3,147.09 = ~27.63% bal** 🟢 SAFE (47.37pp buffer to L#60 75% cap)
+  - BTC $1,569.85 = 13.78% bal
+  - ETH $1,577.25 = 13.85% bal
+- **SL buffers:** BTC ~5.57% SAFE (+0.14pp widened) / ETH ~6.03% SAFE (+0.29pp widened)
+- **All-time realized:** **$770.54** 🆕 (vs HB #0135 $771.36 = **-$0.82 reclass**, totalTrades **1,324** vs 1,325 = **-1T purge**, L#273-style extended)
+- **Total trades:** **1,324T** (vs HB #0135 1,325T = -1T purge)
+- **WR 38.7% / PF 1.08** (HB #0135 38.8%, -0.1pp /metrics vs /overview)
+- **7d:** **65T, -$40.92, PF 0.98, WR 38.5%** UNCHANGED (L#248/L#270 watch sustained)
+- **24h closed:** **3T, -$13.35, PF 0.39, WR 66.7%** UNCHANGED
+- **Bot CALM post-entry:** 3h47m+ (since 07:10:37-38 UTC entry), GENUINE sustained
 
-### API Status (HB #3692 20:06 UTC):
-- ✅ /api/health HTTP 200, 2.79s
-- ✅ /api/overview HTTP 200, ~2s
-- ✅ /api/trades HTTP 200, ~3s
-- ✅ /api/closed-trades HTTP 200, ~2s
-- 🟡 /api/balance HTTP 200, **54s slow** (Cloudflare warmup, but data correct)
-- 🟡 /api/metrics HTTP 200, ~90s slow (initial 28s timeout, retry OK)
-- ✅ Dashboard HTTP 200, 0.086s, 2266B fresh
-- ❌ Railway origin (marvin.up.railway.app) HTTP 404 (irrelevant, Cloudflare path only)
+## Wichtige Beobachtungen seit HB #0135
+1. **🆕 Floating +$6.18 GREEN swing in 30min** — BTC +$2.00 (rally +$93.55), ETH +$4.18 (rally +$5.67). Both pos weiter profitable, ETH widening rapidly to 1.83%.
+2. **🆕 L#274 SUSTAINED: ETH 1.831% > 1% L#26 Stage-1-TP threshold (widened +0.535pp from 1.295%)**. Bot still CALM 3h47m+ — hasn't partial-closed yet. Watch next HB.
+3. **🆕 L#261 NEW: BTC 0.983% > 0.5% L#26 zone TP-eligible** (crossed from 0.727% HB #0135 = +0.256pp). 0.017pp under 1% Stage-1-TP.
+4. **🆕 L#275 NEW (observation only): ETH 1.83% → 3% L#26 Stage-2-TP zone 1.17pp away.** First observation in HB logs.
+5. **🆕 L#73 recon gap WIDENED to $18.31** (16x typical $1.10, vs HB #0135 $1.10) ⚠️⚠️ NEW ANOMALY. Possible Capital.com historical sync reclass or endpoint mismatch. Watch next HB for reversion vs sustained.
+6. **🆕 L#273 extended: -$0.82 + -1T reclass (1,325→1,324)** — continues alternating direction pattern (HB #0133: -$1.75, HB #0134: $0, HB #0135: -$3.05, HB #0136: -$0.82). Cumulative -$5.62 from HB #0132 peak $776.16.
+7. **Bot CALM 3h47m+ GENUINE sustained** — keine Aktion seit fresh entries 07:10:37-38 UTC, ETH > 1% L#26 + BTC > 0.5% L#26 aber kein partial-close yet.
 
-### 🟢🟢🟢 EQUITY SWING: +$651.60 in 1h (5.86%)
+## Triggers
+- ✅ API healthy 8/8, no rate limits/errors (FULL_RECOVERY 39h30m+ since HB #0070)
+- ✅ 2 Open Pos both GREEN widened (BTC +$2.00, ETH +$4.18) = L#243 cluster pattern working 5th 30min GREEN
+- ✅ Floating +$21.95 GREEN (was +$15.77 30min ago = +$6.18 SWING)
+- ✅ Balance $11,391.29 SAFE (>$11.3k threshold, +$5.12 wider GREEN)
+- ✅ BTC SL buffer ~5.57% SAFE (+0.14pp widened)
+- ✅ ETH SL buffer ~6.03% SAFE (+0.29pp widened)
+- ✅ Notional 27.63% SAFE (47.37pp buffer to L#60 75% cap)
+- ✅ No SL-Breach, no sizing bug
+- ✅ 0 L#54 BLACKLIST violations
+- 🟢 **L#274 ETH Stage-1-TP TRIGGERED SUSTAINED:** ETH 1.831% > 1% L#26 threshold, partial-close 33% eligible (bot decides, no action this HB)
+- 🟢 **L#261 NEW: BTC 0.983% > 0.5% L#26 zone** TP-eligible (0.017pp under 1% Stage-1-TP)
+- 🟢 Marvin work mode Mo 13:13 Berlin (likely im Office)
+- 🟡 L#275 NEW (observation only): ETH 3% Stage-2-TP zone 1.17pp away
+- 🟡 L#73 recon gap WIDENED to $18.31 (16x typical) ⚠️⚠️
+- 🟡 L#273 extended: -$0.82 + -1T reclass (cumulative -$5.62 from peak)
+- 🟡 7d PF **0.98 < 1.0** sustained (L#248/L#270 watch)
+- 🟡 GitHub public 404 sustained; local 75 commits behind; remote refs reachable; `gh` CLI nicht in PATH
+- 🟡 Memory semantic search unavailable (L#263 missing local embedding provider)
 
-**MAJOR CHANGE: 7 Open Pos → 2 Open Pos** während API-Outage!
+## Repo status (UNCHANGED)
+- Public `https://github.com/Marvin22222/tradingbot`: 404 sustained (HTTP 404 0.34s confirmed)
+- Local branch: `dev...origin/dev [behind 75]`, working tree clean
+- Local HEAD: 8517a1e `feat(dashboard): fix backtest run contract + show trades & parity`
+- Remote refs: dev a51e05f5, main 93caa076 — reachable via `git ls-remote`
+- No pull/change performed in heartbeat
 
-| Metric | HB #3690 19:06 | HB #3692 20:06 | Change |
-|---|---|---|---|
-| Open Positions | 7 | 2 | **-5 🔥** |
-| Balance | $11,525.05 | $11,767.43 | **+$242.38** |
-| Floating | +$406.31 | -$2.82 | -$409.13 (absorbed by closes) |
-| **Equity (bal + floating)** | **$11,118.74** | **$11,770.34** | **+$651.60** |
-| All-time per /api/metrics | $486.42 | $482.59 | -$3.83 |
-| All-time vs ATH $1,961.14 | -75.2% | -75.4% | -0.2pp |
+## Decision
+**HOLD_QUIET / HEARTBEAT_OK — 90th silent streak = L#262 NEW RECORD.** Fresh dual-entry 3h47m alt profitable, L#243 cluster pattern working 5th 30min GREEN in Folge, both pos GREEN widened, floating +$21.95 GREEN, balance SAFE, notional SAFE, alle Trigger SAFE, keine API-Probleme, keine L#54 Violation. 7d PF 0.98 marginal RED = L#248/L#270 watch sustained, kein akuter Trigger. L#274 ETH Stage-1-TP sustained = observation without trigger (bot decides on partial-close, hasn't acted yet). L#261 BTC 0.5% zone = observation. L#275 NEW ETH 3% Stage-2-TP zone 1.17pp away = observation only. L#73 recon gap widened to $18.31 = NEW observation anomaly, watch next HB. Wake-window 13:13 Berlin = work mode Mo, kein proaktiver Push per L#66 cap. Warten auf Marvin's erste Telegram-message → dann LIGHT_REPORT. Falls bot L#274 ETH partial-close / L#275 Stage-2-TP / L#261 BTC partial-close in nächsten 30min triggert → LIGHT_REPORT.
 
-### 5 CLOSED POSITIONS während API-Outage (19:06-20:06 UTC):
-
-**Vermutlich 19:30-19:50 UTC während 30min API-Outage (HB #3691 19:36 Detektion).**
-
-| Pos | Entry PnL (HB #3690) | Direction | Notional | Likely Close PnL |
-|---|---|---|---|---|
-| TSLA BUY | +$165.84 (+13.13%) 🟢 | LONG | $6,500+ (56% bal 🚨) | +$150-200 (sizing-bug) |
-| AMZN BUY | +$145.02 (+8.25%) 🟢 | LONG | $9,000+ (78% bal 🚨🚨) | +$130-180 (sizing-bug) |
-| NVDA BUY | +$62.04 (+4.46%) 🟢 | LONG | $7,000+ (61% bal 🚨) | +$50-100 (sizing-bug) |
-| MSTR BUY | +$4.26 (+0.41%) 🟢 | LONG | $5,200+ (47% bal) | breakeven (sign-flip) |
-| AMD SELL | +$28.22 (+2.55%) 🟢 | SHORT | $5,500+ (50% bal) | +$20-40 |
-| **Total** | +$405.38 (HB #3690 floating) | | **$33,200+** | **~$350-520 realized** |
-
-**All 5 closes were NET POSITIVE** because:
-1. Market-bounce since 14:50 (TSLA/AMZN/NVDA alle +X% per HB #3690 floating)
-2. Bot closed during outage-window als Teil von L#62 self-correction
-3. Sizing-bug positions captured profits before rebalance
-4. No SL triggers (alle pos waren im Green)
-
-**🆕 L#72: Bot closes sizing-bug / L#54 BLACKLIST positions WITH PROFIT during API outage**
-- Market-bounce + bot's defensive logic = best-case outcome
-- 5 closes mit Gewinn = +$350-520 absorbed
-- /api/closed-trades zeigt noch stale 14:20:30 (AMD +$15.91) — die 5 neuen Closes sind noch nicht in der API (reconciliation gap)
-
-### Aktuelle Offene Pos 2 (klein, marginal, keine BLACKLIST):
-
-| Sym | Dir | Entry | Now | PnL | % | Age | Notional | % bal |
-|---|---|---|---|---|---|---|---|---|
-| BTCUSD | BUY | $62,952.15 | $63,180.60 | +$4.81 | +0.57% 🟢 | 10h31m | $1,706 | 14.5% |
-| ETHUSD | BUY | $1,753.72 | $1,745.765 | -$7.86 | -0.88% 🔴 | 10h25m | $1,777 | 15.1% |
-
-- **Total Notional: ~$3,483 (29.6% balance)** vs HB #3690 $36,374 (326% balance) = **-90% leverage reduktion!**
-- **0 L#54 BLACKLIST candidates** (vs 5/7 = 71% HB #3690) ✅
-- **0 sizing-bugs** (vs 4/7 >40% balance HB #3690) ✅
-- Floating **-$2.82** 🟢 marginal
-
-### 24h Closed (stale data, latest 14:20:30):
-- 15 trades, **-$749.00 RED, PF 0.05 CATASTROPHIC, WR 13.3%**
-- 13L / 2W (vs HB #3690 16L/5W)
-- Worst: -$152.79 (AMZN 10:46) | Best: +$24.43 (BTC 08:39 batch)
-
-### 7d Closed:
-- 110 trades, -$1,091.10 RED, PF 0.69, WR 33.6%
-- Worst: -$152.79 | Best: $366.23
-
-### All-time per /api/metrics: $482.59 (1,383 trades, WR 39.3%, PF 1.06)
-
-**🆕 L#73:** /api/metrics vs /api/overview tradeCount discrepancy (1383 vs 1517 = 134 difference) — different metric sources, /api/metrics wahrscheinlich ohne session cache
-
-## 🚦 9. Emergency-Alert NOT SENT (L#66 + L#68 thresholds met):
-
-- ❌ Keine neuen Positionen (last entry 14:50:15)
-- ❌ Kein SL-Breach (beide pos <1% loss)
-- ❌ Realized UNCHANGED in 24h (latest 14:20)
-- ❌ Balance >$11,000 ($11,767.43) ✅
-- ❌ Floating >$500 swing to RED (nur -$2.82)
-- ✅ 5 closes während outage = **DE-RISK EVENT**, RECOVERY nicht DRAWDOWN
-- ✅ Equity +$651 SWING = positive change
-- 🟢 **BEST HB SINCE HB #3680**
-
-## 🆕 Lessons (HB #3692):
-
-- **L#72 NEU: Bot de-riskt sizing-bug / L#54 BLACKLIST positions MIT GEWINN während API outage**
-  - Markt-Bounce ermöglichte profitable exits
-  - 5 sizing-bug positions alle mit +$0-200 PnL geschlossen
-  - Self-corrective behavior ohne manuellen Eingriff
-- **L#73 NEU: /api/metrics vs /api/overview tradeCount discrepancy** (1383 vs 1517)
-  - Verschiedene Metric-Sources, /api/metrics wahrscheinlich ohne session cache
-- **L#74 NEU: API outage kann zu de-facto PAUSE führen**
-  - Wenn /api/* down, market-data updates können defensive closes auslösen
-  - 5/7 sizing-bug positions während outage geschlossen = unerwarteter Vorteil
-- **L#75 NEU: Equity +$651 in 1h = BEST outcome** der Infra-Outage
-  - Markt-Bounce + Bot's defensive logic = Rescued
-  - 5 sizing-bug positions nicht at SL, sondern MIT GEWINN closed
-
-## L#55/L#56 PARTIAL RESOLUTION:
-
-- L#55 (cluster-detection fehlt): 0 L#54 BLACKLIST candidates in open positions (5/7 → 0/2 = **-100%**)
-- L#56 (sizing-bug): 0 positions >40% balance in open positions (4/7 → 0/2 = **-100%**)
-- **Aber: Code-Fix nicht implementiert, nur durch Markt-Bounce + de-facto Pause erreicht**
-
-## L#66/L#68 SUSTAINED:
-
-- L#66 (8+ Alerts kein Response): Marvin noch nicht reagiert seit HB #3673 (11h+)
-- L#68 (Bot defensive mode): 0 neue Pos seit 14:50 (5h17m)
-
-## L#69/L#70/L#71 STATUS:
-
-- L#69 (SPOF Backend): Infra-Outage 30min bestätigt SPOF, ABER Auto-Recovery nach 30min OK
-- L#70 (Stale Cache): Dashboard zeigt jetzt 2266B fresh (no stale data)
-- L#71 (HTTP 525): RESOLVED — Cloudflare→Origin SSL handshake OK
-
-## 🚦 CRITICAL: BOT IST IM "NATÜRLICHEN PAUSE-MODUS"
-
-- 0 neue Pos seit 14:50 (5h17m)
-- 2 marginal Pos (<1% size each)
-- 0 leverage
-- 0 L#54 blacklist violations
-- 0 L#56 sizing-bugs
-- **WINDOW zum PAUSE-Setzen ist JETZT optimal** — wenn Marvin jetzt pausiert, kein capital at risk
-
-## 📊 API Performance (HB #3692):
-
-| Endpoint | Response Time | Status |
-|---|---|---|
-| /api/health | 2.79s | ✅ Normal |
-| /api/overview | ~2s | ✅ Normal |
-| /api/trades | ~3s | ✅ Normal |
-| /api/closed-trades | ~2s | ✅ Normal |
-| /api/balance | **54s** | 🟡 Slow (Cloudflare warmup) |
-| /api/metrics | **90s+** | 🟡 Slow |
-| Dashboard `/` | 0.086s | ✅ Fast |
-
-## 🆘 Action Items (Marvin, gleich + neue Insights):
-
-1. ⏸️ **PAUSE BOT JETZT** (Dashboard: https://tradingbot.marvinschwab.de) — Bot ist de-facto paused, perfect window
-2. 🚫 Blacklist MSTR/ETH/AMZN/NVDA/AMD 24h+ (5x re-entries in 24h validiert L#55)
-3. 🛠️ Code-Fix: SL-Logic (L#59) + Sizing-Cap (L#56) + Cluster-Detection (L#55) + Total Exposure Cap (L#60)
-4. 🛠️ **Telegram Kill-Switch** (L#60) implementieren — Dashboard-Pause ist einzige Bremse
-5. 🧪 Backtest VOR resume mit safe parameters
-6. 📊 24h post-mortem: WR 13.3% bei PF 0.05 = strategy komplett gebrochen
-7. 🆕 **API outage handling review** — Bot hat 5 sizing-bug positions während API down MIT GEWINN geschlossen, das ist gut! Eventuell code-fix für bessere outage-resilience
-
-## Next HB @ 21:06 UTC (1h):
-
-- If Marvin paused: ✅ silent + post-mortem prep
-- If NOT paused + neue Pos: 🚨 9. Emergency-Alert (first alert after L#66)
-- If NOT paused + 2 Pos sustained: 🟡 status update
-- If NOT paused + 2 Pos close + neue entry: 🟡 status update (defensive)
-- If NOT paused + 2 Pos close + FLAT sustained: 🟢 de-facto pause confirmed
-
-## Marvin Response: NONE since HB #3673 (11h+)** — L#66 threshold reached, no more Telegram alerts.
-
-**L#75: Equity +$651 in 1h = BEST possible outcome** — Bot effectively self-corrected during infrastructure outage. Market bounce rescued the bot. 5 sizing-bug / L#54 positions wurden MIT GEWINN closed, NICHT at SL.
-
-## Alert History (Updated):
-
-1-8. (siehe HB #3687)
-9. **KEIN 9. @ 17:36 HB #3687** (Trigger nicht erfüllt)
-10-11. (siehe HB #3688, #3689)
-12. **🟡 INFRASTRUCTURE OUTAGE @ 19:36 HB #3691** (Backend DOWN seit HB #3690, KEIN 9. Alert weil Telegram ineffective L#66)
-13. **🟢🟢🟢 RECOVERY @ 20:06 HB #3692** — Backend UP, Equity +$651, 5/7 positions closed MIT GEWINN während outage! 🚦
+## Next watch
+- **🆕 L#73 recon gap $18.31 WIDENED ⚠️⚠️** — watch next HB for reversion vs sustained anomaly
+- **🆕 L#275 NEW (observation):** ETH 1.83% → 3% L#26 Stage-2-TP zone 1.17pp away
+- **L#274 ETH > 1% L#26 Stage-1-TP SUSTAINED:** ETH 1.831% > 1% threshold, partial-close 33% eligible. Bot hasn't acted — watch next HB.
+- **🆕 L#261 BTC 0.983% > 0.5% L#26 zone** TP-eligible (0.017pp under 1% Stage-1-TP)
+- **🆕 L#243 cluster pattern CONFIRMED 5th 30min GREEN:** bot catches dip well. Both entries profitable after 3h47m. ETH widening rapidly.
+- **🆕 L#273 extended this HB:** -$0.82 + -1T reclass. Pattern alternating direction.
+- L#156 BTC + ETH 48h mark @ 2026-07-22T07:10:38 UTC = ~43h57m away ⚠️
+- L#156 ETH 24h mark @ 2026-07-21T07:10:38 UTC = ~19h57m away ⚠️
+- BTC drop <$60,756 → BTC SL breach (5.57% buffer)
+- ETH drop <$1,760 → ETH SL breach (6.03% buffer)
+- 7d PF 0.98 watch L#248/L#270 — wenn GREEN closes kommen, PF >1.0 zurück
+- All-time $850 milestone: current $770.54, +$79.46 away (vs HB #0135 $771.36, -$0.82 further)
+- GitHub public 404 / local 75 commits behind / `gh` CLI nicht in PATH
+- Marvin's Work Mo 13:13 Berlin → LIGHT_REPORT bei nächster Telegram-message oder wenn bot L#274/L#275/L#261 partial-close triggert
+- Memory semantic search unavailable (L#263 missing local embedding provider)
