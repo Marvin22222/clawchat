@@ -1,98 +1,38 @@
 {
-  "lastHeartbeatId": "HB #0136 / cron #0114",
-  "lastHBTime": "2026-07-20T11:13:00Z",
-  "silentStreak": 90,
-  "botStatus": "2_OPEN_POS_LONG_BTC_ETH_GREEN_3H47M_ETH_OVER_1PCT_L274_SUSTAINED_BTC_0.5PCT_L261",
-  "botCalmSince": "2026-07-20T07:10:37Z",
-  "lastBotAction": "BTCUSD BUY 0.0244 @ $63,953.80 + ETHUSD BUY 0.842 @ $1,852.96 entry 2026-07-20T07:10:37-38 UTC (L#243 cluster pattern TRIGGERED 3h47m ago, both GREEN, ETH 1.831% > 1% L#274 SUSTAINED widened, BTC 0.983% crossed 0.5% L#261 zone, bot still CALM)",
-  "allTimeRecord": 770.54,
-  "totalTrades": 1324,
-  "winRate": 38.7,
-  "profitFactor": 1.08,
-  "telegramStatus": "RECOVERED_L259_sustained",
-  "balance": 11391.29,
-  "openPositionCount": 2,
-  "floatingCombined": 21.95,
-  "notionalPct": 27.63,
-  "liveTrades": "2W/0L (BTC +$7.67/+0.983% L#261 0.5% zone crossed + ETH +$14.28/+1.831% L#274 > 1% SUSTAINED widened, both green 3h47m alt, +$6.18 net widening vs HB #0135)",
-  "positions": [
-    {
-      "symbol": "BTCUSD",
-      "direction": "BUY",
-      "size": 0.0244,
-      "entryPrice": 63953.80,
-      "currentPrice": 64338.00,
-      "pnl": 7.67,
-      "pnlPercent": 0.983,
-      "entryDate": "2026-07-20T07:10:37.408Z",
-      "ageHours": 3.78,
-      "slBufferPct": 5.57,
-      "stage1Tp": "NOT_YET (PnL 0.98% < 1% L#26 threshold, 0.017pp away). BUT > 0.5% L#261 zone = TP-eligible for partial-close 33% per L#26."
-    },
-    {
-      "symbol": "ETHUSD",
-      "direction": "BUY",
-      "size": 0.842,
-      "entryPrice": 1852.96,
-      "currentPrice": 1873.215,
-      "pnl": 14.28,
-      "pnlPercent": 1.831,
-      "entryDate": "2026-07-20T07:10:38.187Z",
-      "ageHours": 3.78,
-      "slBufferPct": 6.03,
-      "stage1Tp": "L#274 SUSTAINED (PnL 1.831% > 1% L#26 threshold, widened +0.535pp from HB #0135 1.295%, partial-close 33% eligible per L#26, bot hasn't acted). 1.17pp under L#275 Stage-2-TP 3% zone (NEW observation)."
-    }
-  ],
-  "reconGap": {
-    "overviewVsMetrics": "$788.85 vs $770.54 = $18.31 gap ⚠️⚠️ (16x typical $1.10)",
-    "note": "WIDENED this HB from $1.10 → $18.31. Watch next HB for reversion vs sustained anomaly. Possible Capital.com historical sync reclass or endpoint mismatch."
+  "lastChecks": {
+    "email": null,
+    "calendar": null,
+    "weather": null,
+    "tradingbot": 1785001500,
+    "trading": 1785001500
   },
-  "allTimeRealizedVsPrev": "$770.54 (vs HB #0135 $771.36 = -$0.82 reclass + -1T purge 1,325→1,324, L#273-style extended, cumulative -$5.62 from HB #0132 peak $776.16)",
-  "balanceDeltaVsPrev": "+$5.12 (+0.045%) — wider GREEN vs HB #0135",
-  "floatingDeltaVsPrev": "+$6.18 GREEN swing (BTC +$2.00 wider, ETH +$4.18 wider)",
-  "notionalDeltaVsPrev": "+0.12pp (ETH price +$5.67 + BTC +$93.55, combined notional ~$15 wider)",
-  "closed24h": {
-    "count": 3,
-    "pnl": -13.35,
-    "pf": 0.39,
-    "wr": 66.7,
-    "note": "UNCHANGED vs HB #0135 (BTCUSD +$2.69 05:13 UTC + ETHUSD -$21.81 05:12 UTC + ETHUSD +$5.77 00:52 UTC)"
+  "lastHBCron": "cron-event HB #0334 (17:43 UTC)",
+  "lastHBType": "SILENT",
+  "lastHBTime": "2026-07-25T17:43:00Z",
+  "currentStreak": {
+    "type": "SILENT_AFTER_SILENT",
+    "length": 38,
+    "note": "HB #0334 SILENT 30min nach HB #0333 SILENT (cron 30min gap). Floating -$8.86 narrower 30m (BTC +$88.50 + ETH +$5.18 both SELL-adverse micro-bounce). BTCUSD SELL +$12.91/+1.41% GREEN (28h55m alt, +30min, -$2.18 narrower from HB #0333) — BTC bounced. ETHUSD SELL +$7.70/+0.74% GREEN (32h17m alt, +30min, -$6.68 narrower, NEW LOW for L#350 EXT tracking prev 1.10% HB #0330) — ETH bounced harder. ETH closest to RED flip (only 0.74pp above entry). L#129 EXT 44th HB in Folge both GREEN (longest sustained both-GREEN stretch on record, +1 vs HB #0333 43rd) NEW RECORD. L#369 EXT: BOTH BTC + ETH sub-2%+ 9th HB sustained (narrowing trend accelerated BTC -0.24pp / ETH -0.48pp). L#375 EXT momentary above-threshold EXTINGUISHED 3rd time: BTC SL buffer dropped back below 6.00% threshold (+5.89% vs +6.04% HB #0333). ETH SL buffer narrowest in HB stretch (+5.49%, -0.31pp from HB #0333). DD -$2,063.44/-16.37% organically marginally wider -0.05pp. Notional 36.91% balance SAFE. Balance $10,537.10. Berlin 19:43 Sa = Saturday evening, Marvin likely gaming/Netflix mit Freundin. L#355 EXT: Recovery arc +$134.61 from HB #0282 bottom (narrowed $8.86). L#362 EXT: Floating $32.02 below HB #0295 peak (widened $8.86). L#374 EXTINGUISHED sustained: /api/metrics drift stopped at -$53.75/1307T. 29h25m+ GENUINE CALM L#105 EXT since last close 12:48:15 BTCUSD -$0.62 (next milestone: 30h mark ~18:48 UTC, ~1h05m away). 24h closed 0 trades. No action needed."
   },
-  "closed7d": {
-    "count": 65,
-    "pnl": -40.92,
-    "pf": 0.98,
-    "wr": 38.5,
-    "note": "UNCHANGED vs HB #0135, L#248/L#270 7d PF 0.98 watch sustained"
+  "drawdown": {
+    "current": -0.1637,
+    "hwm": 12600.54,
+    "currentDollar": -2063.44,
+    "newWorst": false
   },
-  "triggers": {
-    "api": "8/8 healthy 200 OK (root 129ms, /api/health 94ms, /api/balance 238ms, /api/trades 229ms, /api/metrics 152ms, /api/closed-trades?days=1 201ms, /api/closed-trades?days=7 138ms, /api/overview 174ms)",
-    "balance": "$11,391.29 SAFE (>$11.3k threshold, +$5.12 vs HB #0135)",
-    "btcSlBuffer": "~5.57% SAFE (>5% threshold +0.57pp, +0.14pp widened vs HB #0135)",
-    "ethSlBuffer": "~6.03% SAFE (>5% threshold +1.03pp, +0.29pp widened vs HB #0135)",
-    "notional": "27.63% SAFE (47.37pp buffer to L#60 75% cap)",
-    "openPos": "2 (BTC + ETH), both GREEN, no SL breach, no sizing bug, no L#54 violation",
-    "stage1Tp": "L#274 ETH > 1% L#26 SUSTAINED (1.831% widened +0.535pp). L#261 BTC 0.983% crossed 0.5% L#26 zone (0.017pp under 1% Stage-1-TP). L#275 NEW (observation): ETH 3% Stage-2-TP zone 1.17pp away.",
-    "l54": "0 BLACKLIST violations",
-    "botCalm": "3h47m+ GENUINE (last action 07:10:37-38 UTC entry, ETH > 1% but no partial-close yet, BTC > 0.5% but no partial-close yet)",
-    "github": "Public 404 sustained (HTTP 404 0.34s confirmed); local clean; dev...origin/dev [behind 75]; remote refs reachable (dev a51e05f5, main 93caa076); `gh` CLI NOT in PATH"
-  },
-  "watch": [
-    "🆕 L#73 recon gap $18.31 WIDENED (16x typical $1.10) ⚠️⚠️ — watch next HB for reversion vs sustained anomaly",
-    "🆕 L#275 NEW (observation): ETH 1.83% → 3% L#26 Stage-2-TP zone 1.17pp away",
-    "L#274 ETH > 1% L#26 Stage-1-TP TRIGGERED SUSTAINED: ETH 1.831% > 1% threshold, partial-close 33% eligible per L#26. Bot has NOT triggered — watch next HB for action.",
-    "🆕 L#261 BTC crossed 0.5% L#26 zone: BTC 0.983% > 0.5% threshold, partial-close 33% eligible. 0.017pp under 1% Stage-1-TP.",
-    "🆕 L#243 cluster pattern CONFIRMED 5th 30min GREEN: bot catches dip well. Both entries profitable after 3h47m.",
-    "🆕 L#273 extended this HB: -$0.82 + -1T reclass (1,325→1,324). Cumulative -$5.62 from HB #0132 peak $776.16.",
-    "L#156 BTC + ETH 48h mark @ 2026-07-22T07:10:38 UTC = ~43h57m away ⚠️",
-    "L#156 ETH 24h mark @ 2026-07-21T07:10:38 UTC = ~19h57m away ⚠️",
-    "BTC drop <$60,756 → BTC SL breach (5.57% buffer)",
-    "ETH drop <$1,760 → ETH SL breach (6.03% buffer)",
-    "7d PF 0.98 watch L#248/L#270 — wenn GREEN closes kommen, PF >1.0 zurück",
-    "All-time $850 milestone: current $770.54, +$79.46 away (vs HB #0135 $771.36, +$0.82 further durch reclass)",
-    "GitHub public 404 / local 75 commits behind / `gh` CLI nicht in PATH",
-    "Marvin's Work Mo 13:13 Berlin → LIGHT_REPORT bei nächster Telegram-message oder wenn bot L#274 ETH partial-close / L#275 Stage-2-TP / L#261 BTC partial-close triggert",
-    "Memory semantic search unavailable (L#263 missing local embedding provider)."
-  ],
-  "decision": "HOLD_QUIET / HEARTBEAT_OK — 90th silent streak (+1 vs HB #0135 89th = L#262 NEW RECORD sustained). Fresh dual-entry 3h47m alt profitable, L#243 cluster pattern working 5th 30min GREEN in Folge, both pos GREEN widened (ETH 1.831% sustained L#274 widened +0.535pp, BTC 0.983% crossed L#261 0.5% zone), floating +$21.95 GREEN (+$6.18 swing), balance SAFE, notional SAFE, alle Trigger SAFE, keine API-Probleme, keine L#54 Violation. 7d PF 0.98 marginal RED = L#248/L#270 watch sustained, kein akuter Trigger. L#274 ETH Stage-1-TP sustained = observation, bot entscheidet. L#275 NEW (ETH 3% Stage-2-TP zone 1.17pp) = observation only. L#261 BTC 0.5% zone = observation. L#73 recon gap widened to $18.31 = NEW observation anomaly, watch next HB. Wake-window 13:13 Berlin = work mode Mo, kein proaktiver Push per L#66 cap. Warten auf Marvin's erste Telegram-message oder bot L#274/L#275/L#261 partial-close action."
+  "notionalPctBal": 36.91,
+  "marginUtilPct": 20.0,
+  "mstrSLBreached": false,
+  "mstrSLMinutesPast": 0,
+  "l56Violations": 0,
+  "l55Violations": 1,
+  "l55Details": "L#338 ETHUSD SELL re-entry sustained (opened 24.07 09:25:34 UTC, 32h17m old past 24h mark +8h17m), now +$7.70/+0.74% GREEN (narrowed from +$14.38 HB #0333, -$6.68 from ETH +$5.18 bounce). Blacklist enforcement still requires audit; winning outcome does not establish correctness. 4th ETH re-entry post-catastrophe. ETH PnL% new low for L#350 EXT tracking, closest to RED flip.",
+  "l342Details": "L#342: BTCUSD direction flip at 24.07 12:48 UTC. BTCUSD BUY closed at 12:48:15.441 for -$0.62 (clean exit). BTCUSD SELL opened at 12:48:23.952 entry $64,772.20, lot 0.0282. Now 28h55m old, +$12.91/+1.41% GREEN (narrowed from +$15.09 HB #0333, -$2.18 from BTC +$88.50 bounce). BTC $64,226.85 vs entry $64,772.20.",
+  "l350RecordBroken": {
+    "hb": "HB #0325",
+    "brokenAt": "2026-07-25T12:43:00Z",
+    "previousRecord": "7 HBs consecutive BOTH >2%+",
+    "newState": "BOTH sub-2%+ (BTC 1.41%, ETH 0.74%) — 9th HB sustained, narrowing trend accelerated",
+    "details": "L#350 EXT BOTH >2%+ 7-HB streak (HB #0319-HB #0324) BROKEN at HB #0325. Both BTC and ETH slipped below 2%+ threshold. L#369 EXT: BOTH sub-2%+ sustained for HB #0326 + #0327 + #0328 + #0329 + #0330 + #0331 + #0332 + #0333 + #0334 (9th HB). Narrowing trend accelerated in HB #0334: BTC -0.24pp (1.65%→1.41%), ETH -0.48pp (1.22%→0.74% new low). L#370 EXT: RSI 55 BTC / 55 ETH NEUTRAL sustained HB #0330-HB #0334. No MACD cross / direction signal. ETH closest to RED flip threshold (only 0.74pp above entry)."
+  }
 }
