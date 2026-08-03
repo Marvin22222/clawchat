@@ -1,67 +1,83 @@
 {
-  "lastHeartbeat": "2026-07-09T20:06:00Z",
-  "hbNumber": 3692,
-  "mode": "work-mode-silent-recovery",
-  "userNotify": false,
-  "reason": "🟢🟢🟢 RECOVERY: API-Outage (HB #3691) resolved. Backend UP. 5/7 positions closed MIT GEWINN während outage (TSLA sizing-bug +13%, AMZN +8%, NVDA +4%, MSTR breakeven, AMD +2%). Equity +$651.60 in 1h (5.86%). Bot ist im 'natürlichen Pause-Modus': 2 marginal Pos, 0 leverage, 0 L#54, 0 sizing-bugs. 24h PF 0.05 CATASTROPHIC (stale data, 5 closes noch nicht in API). All-time $482.59 / ATH $1,961.14 = -75.4% DEEPEST RETRACT maintained. Marvin noch nicht reagiert seit HB #3673 (11h+, L#66 threshold). 9. Emergency-Alert NICHT gesendet (alle trigger SAFE). Best outcome möglich aus Infra-Outage!",
-  "botStatus": {
-    "balance": 11767.43,
-    "openPositions": 2,
-    "floatingUsd": -2.82,
-    "notionalUsd": 3483,
-    "leverage": 0.30,
-    "leverageEffective": 0.10,
-    "dailyPnl": -749.00,
-    "dailyPF": 0.05,
-    "allTimePF": 1.06,
-    "allTimeTrades": 1383,
-    "winRate": 39.3,
-    "bestTrade": 366.23,
-    "worstTrade": -152.79,
-    "backendHealth": "recovered",
-    "backendLatencyMs": 3000,
-    "closedTradesDay": 15,
-    "outagesTodayCount": 1,
-    "outagesTodayMinutes": 30,
-    "oversizedPositions": [],
-    "counterDriftTrades": 0,
-    "recoveryFromOutage": true,
-    "positionsClosedDuringOutage": 5,
-    "equitySwingUsd": 651.60,
-    "btcusd": {
+  "lastHeartbeat": "2026-08-03T01:13:00Z",
+  "hbNumber": 673,
+  "lastChecks": {
+    "tradingBot": 1754188380,
+    "inbox": null,
+    "calendar": null,
+    "weather": null,
+    "mentions": null,
+    "trading_bot": 1754188380,
+    "github_repo": 1785369780
+  },
+  "currentState": {
+    "balance": 10446.06,
+    "openPositions": 1,
+    "positions": [
+      {
+        "symbol": "BTCUSD",
+        "direction": "BUY",
+        "entry": 62959.05,
+        "current": 63165.25,
+        "pnl": 5.34,
+        "pnl_pct": 0.499,
+        "size": 0.034,
+        "sl_buffer_pct": 1.83,
+        "note": "50h49m alt, BTC pulled back $172.30 adverse from prev HB, PnL narrowed +$10.42→+$5.34 (-$5.08), SL buffer ~+1.83% ÜBER 1.5% +0.33pp margin SAFE",
+        "bal_pct": 20.55
+      }
+    ],
+    "floating": 5.34,
+    "floatingDirection": "GREEN (+$5.34) BTC only after ETH close +$8.56 absorbed, narrowed -$18.27 from +$23.61 prev HB (BTC -$5.08 narrower + ETH closed +$8.56 absorbed)",
+    "notional": 2147.62,
+    "notionalPctBalance": 20.55,
+    "liveWinRate": 100.0,
+    "realizedAllTime": -37.10,
+    "realizedTrades": 1205,
+    "realizedWinRate": 37.8,
+    "metricsAllTime": -37.10,
+    "metricsTrades": 1205,
+    "metricsWinRate": 37.8,
+    "metricsPF": 1.00,
+    "overviewRealized": -122.47,
+    "overviewTrades": 1742,
+    "overviewWinRate": 39.1,
+    "syncGap": -537,
+    "uptimeDays": 14.33,
+    "controlState": "running",
+    "errorsLast24h": 0,
+    "closesLast24h": 1,
+    "entriesLast24h": 0
+  },
+  "watch": {
+    "floatingGreenBreakeven": 5.34,
+    "btcSlTrigger": 62014.66,
+    "ethSlTrigger": null,
+    "cashOpenMonday": "2026-08-03T14:30:00Z",
+    "dailyClose": "2026-08-02T23:59:00Z",
+    "dailyPnlCurrent": 12.07,
+    "dailyWrCurrent": 100.0,
+    "dailyPfCurrent": 12.07
+  },
+  "rules": {
+    "L499_btc_recurrence": "80th SAFE, buffer +1.83% ÜBER 1.5% threshold",
+    "L398_eth_auto_reverse_RESOLVED": "POSITIVE ✅ ETH held 12h past 9h threshold and closed GREEN +$8.56 instead of forced SELL→BUY flip",
+    "L129_both_green_BROKEN": "was 13th HB longest streak, now only BTC open (ETH closed)",
+    "L547_ext_positive_recount": "105th HELD, PF 1.00 milestone 19th HB sustained",
+    "L326_ext_neutral_rejects": "92+ sustained (RSI oversold TRENDING_DOWN blocks entries)",
+    "L66_marvin_offline": "220h+ sustained, approaching 10-day mark in ~2h",
+    "L153_channels_broken": "21d+ sustained notify-blackout",
+    "L262_deep_night_silence": "ACTIVE but MATERIAL POSITIVE state change warrants LIGHT_REPORT",
+    "L419_sync_gap": "124th HELD past CENTURY+24, gap -537T sustained"
+  },
+  "recentEvents": [
+    {
+      "time": "2026-08-03T00:30:24Z",
+      "type": "close",
+      "symbol": "ETHUSD",
       "direction": "BUY",
-      "entry": 62952.15,
-      "current": 63180.60,
-      "pnl": 4.81,
-      "pnlPct": 0.57,
-      "notional": 1706,
-      "ageHours": 10.52
-    },
-    "ethusd": {
-      "direction": "BUY",
-      "entry": 1753.72,
-      "current": 1745.765,
-      "pnl": -7.86,
-      "pnlPct": -0.88,
-      "notional": 1777,
-      "ageHours": 10.42
+      "pnl": 8.56,
+      "note": "Held 12h00m past 9h+ L#398 threshold, closed GREEN at +0.84% — L#398 auto-reverse pattern BROKEN/RESOLVED POSITIVELY"
     }
-  },
-  "telegram": {
-    "lastSent": "4967",
-    "lastSentAt": "2026-07-09T17:08:00Z",
-    "unacked": 8,
-    "unackedList": ["4959", "4960", "4962", "4963", "4964", "4965", "4966", "4967"],
-    "note": "L#66 threshold reached: 8 Alerts ohne Marvin-Response seit HB #3673 (11h+). Cron-Reports primärer Status."
-  },
-  "lessons": {
-    "active": ["#14", "#22", "#23", "#25", "#35", "#37", "#38", "#66", "#68", "#69", "#70", "#71", "#72", "#73", "#74", "#75"],
-    "candidates": ["#76"],
-    "resolved_partial": ["#55", "#56"],
-    "monitor": ["#59", "#60", "#61"],
-    "note": "L#72-75 NEU von HB #3692: L#72 bot de-risked sizing-bug positions mit Gewinn während API outage, L#73 metrics vs overview tradeCount discrepancy, L#74 API outage kann de-facto PAUSE auslösen, L#75 Equity +$651 = BEST outcome. L#55/L#56 PARTIAL RESOLUTION (0 L#54 + 0 sizing-bugs in open pos jetzt). L#69-71 Infra-Outage Lessons. L#70 stale cache RESOLVED. L#71 HTTP 525 RESOLVED."
-  },
-  "nextHB": "2026-07-09T21:06:00Z",
-  "nextHBNumber": 3693,
-  "note": "HB #3692 RECOVERY CONFIRMED. Equity +$651, 5/7 closes MIT GEWINN. Bot de-facto paused. Optimal pause-window for Marvin. API recovered but slow (54s /api/balance, 90s /api/metrics). No 9. Alert sent (L#66 threshold)."
+  ]
 }
