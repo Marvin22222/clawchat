@@ -1,38 +1,86 @@
 {
   "lastChecks": {
-    "email": null,
-    "calendar": null,
-    "weather": null,
-    "tradingbot": 1785001500,
-    "trading": 1785001500
+    "trading_bot": 1754922180,
+    "bot_health": 1754922180,
+    "channels": 1754922180
   },
-  "lastHBCron": "cron-event HB #0334 (17:43 UTC)",
-  "lastHBType": "SILENT",
-  "lastHBTime": "2026-07-25T17:43:00Z",
-  "currentStreak": {
-    "type": "SILENT_AFTER_SILENT",
-    "length": 38,
-    "note": "HB #0334 SILENT 30min nach HB #0333 SILENT (cron 30min gap). Floating -$8.86 narrower 30m (BTC +$88.50 + ETH +$5.18 both SELL-adverse micro-bounce). BTCUSD SELL +$12.91/+1.41% GREEN (28h55m alt, +30min, -$2.18 narrower from HB #0333) — BTC bounced. ETHUSD SELL +$7.70/+0.74% GREEN (32h17m alt, +30min, -$6.68 narrower, NEW LOW for L#350 EXT tracking prev 1.10% HB #0330) — ETH bounced harder. ETH closest to RED flip (only 0.74pp above entry). L#129 EXT 44th HB in Folge both GREEN (longest sustained both-GREEN stretch on record, +1 vs HB #0333 43rd) NEW RECORD. L#369 EXT: BOTH BTC + ETH sub-2%+ 9th HB sustained (narrowing trend accelerated BTC -0.24pp / ETH -0.48pp). L#375 EXT momentary above-threshold EXTINGUISHED 3rd time: BTC SL buffer dropped back below 6.00% threshold (+5.89% vs +6.04% HB #0333). ETH SL buffer narrowest in HB stretch (+5.49%, -0.31pp from HB #0333). DD -$2,063.44/-16.37% organically marginally wider -0.05pp. Notional 36.91% balance SAFE. Balance $10,537.10. Berlin 19:43 Sa = Saturday evening, Marvin likely gaming/Netflix mit Freundin. L#355 EXT: Recovery arc +$134.61 from HB #0282 bottom (narrowed $8.86). L#362 EXT: Floating $32.02 below HB #0295 peak (widened $8.86). L#374 EXTINGUISHED sustained: /api/metrics drift stopped at -$53.75/1307T. 29h25m+ GENUINE CALM L#105 EXT since last close 12:48:15 BTCUSD -$0.62 (next milestone: 30h mark ~18:48 UTC, ~1h05m away). 24h closed 0 trades. No action needed."
+  "lastHB": 1009,
+  "lastHBTime": "2026-08-11T13:43:00Z",
+  "silent": true,
+  "notifyBlackout": true,
+  "lastUpdate": "2026-08-11T13:43:00Z",
+  "criticalStateChange": "🚨🚨🚨 MASSIVE BOT EXPANSION: 2→6 POSITIONS in 1h! 4 NEW STOCKS (TSLA/AMD/META/MSTR) opened in 12min burst 13:30-13:42 + AMD SIZE SCALED 10.25→13.36 + 🔴 Balance NEW LOCAL LOW $9,073.05 -$926.95/-9.27% BELOW $10K 🔴🔴🔴 (war -$725.91 = -$201.04 swing ❌❌) + 🚨 LEVERAGE 0.44x→2.95x (6.7x INCREASE, notional $26,810 = 295% bal) + 🚨 MAX SL RISK 0.56%→4.43% (7.9x INCREASE, $402 if all hit) + 🚨 ALL 4 STOCK POSITIONS BREAK L#60 12.5% single-cap (each 53-70% bal!) + 🔴 Floating -$100.99 (war -$12.30 = -$88.69 WIDER RED ❌❌) + 🔴 Live WR 0% (1W/5L — only MSTR GREEN +$2.69 fresh) + 🔴 Worst AMD BUY -$50.92 (4.06% loss, -0.883pp DANGER, only $13.41 to SL) + Realized -$1,385.67 (war -$1,268.52 = -$117.15 wider, 2 new stock closes PLTR -$86.09 + MSTR -$31.06) + ETH WIN +$16.05 confirmed first win of day + 1d 18T -$867.49 WR 5.6% (1W/17L) + bot-health 404 ~143.2h+ sustained (CENTURY+161, 257 HBs) 🔔🔔🔔",
+  "balance": 9073.05,
+  "openPositions": 6,
+  "floatingPnl": -100.99,
+  "liveWR": "0% (0W/6L) — but API 1W/5L (only MSTR fresh)",
+  "positions": {
+    "ETHUSD_BUY": {"pnl": -3.37, "buffer": -0.243, "zone": "WATCH", "size": 0.69, "entry": 1894.08, "current": 1889.325, "notional_pct": 14.40, "max_sl_pct": 0.22, "opened": "12:15:23"},
+    "BTCUSD_SELL": {"pnl": -3.46, "buffer": -0.146, "zone": "WATCH", "size": 0.0337, "entry": 64028.65, "current": 64122.20, "notional_pct": 23.78, "max_sl_pct": 0.36, "opened": "16:25:37 Aug10"},
+    "META_BUY_NEW": {"pnl": -8.79, "buffer": -0.121, "zone": "WATCH", "size": 10.25, "entry": 595.95, "current": 595.17, "notional_pct": 67.25, "max_sl_pct": 1.01, "opened": "13:30:58", "L60_breach": true},
+    "TSLA_BUY_NEW": {"pnl": -31.76, "buffer": -0.553, "zone": "WATCH", "size": 19.0, "entry": 333.31, "current": 331.475, "notional_pct": 69.80, "max_sl_pct": 1.05, "opened": "13:30:12", "L60_breach": true},
+    "AMD_BUY_NEW_SCALED": {"pnl": -50.92, "buffer": -0.883, "zone": "DANGER", "size": 13.36, "size_initial": 10.25, "entry": 469.81, "current": 465.66, "notional_pct": 68.57, "max_sl_pct": 0.80, "opened": "13:30:13", "L60_breach": true, "size_scaled": true},
+    "MSTR_SELL_NEW": {"pnl": -2.69, "buffer": 0.076, "zone": "SAFE", "size": 61.99, "entry": 98.22, "current": 98.145, "notional_pct": 67.12, "max_sl_pct": 1.01, "opened": "13:42:36", "L60_breach": true}
   },
-  "drawdown": {
-    "current": -0.1637,
-    "hwm": 12600.54,
-    "currentDollar": -2063.44,
-    "newWorst": false
+  "notionalPctBalance": 295.49,
+  "maxSLRiskPctBal": 4.43,
+  "leverage": 2.95,
+  "leverageChange": "0.44x → 2.95x (6.7x INCREASE)",
+  "maxSLRiskChange": "0.56% → 4.43% (7.9x INCREASE)",
+  "botHealth404DurationH": 143.2,
+  "marvinOfflineH": 392,
+  "channelsBrokenDays": 29,
+  "ethDirectionFlip": true,
+  "firstWinOfDay": true,
+  "ethWinConfirmed": true,
+  "newLocalLow": true,
+  "newLocalLowDepth": -224.38,
+  "previousWorstAt": "2026-08-11 HB #0985",
+  "stockBurstDetected": true,
+  "stockBurstWindow": "13:30:12-13:42:36 (12min)",
+  "stockBurstPositions": 4,
+  "amdSizeScaled": true,
+  "amdSizeChange": "10.25 → 13.36 (+30.4%)",
+  "allStocksBreakL60": true,
+  "l60BreachPositions": 4,
+  "l60SingleCap": 12.5,
+  "criticalWatch": "AMD -0.883pp DANGER (only $13.41 to SL)",
+  "patternBreak": true,
+  "massClose": "Aug 11 13:30-13:42 stock burst -$93.83 (4 positions, fresh)",
+  "realizedTotalPnl": -1385.67,
+  "closedTrades": {
+    "1d": {"count": 18, "pnl": -867.49, "wr": 5.6, "losses": 17, "wins": 1},
+    "7d": {"count": 57, "pnl": -1403.98, "wr": 24.6, "pf": 0.34},
+    "30d": {"count": 276, "pnl": -2220.13, "wr": 33.7, "pf": 0.71},
+    "allTime": {"count": 1815, "pnl": -1385.67, "wr": 38.6}
   },
-  "notionalPctBal": 36.91,
-  "marginUtilPct": 20.0,
-  "mstrSLBreached": false,
-  "mstrSLMinutesPast": 0,
-  "l56Violations": 0,
-  "l55Violations": 1,
-  "l55Details": "L#338 ETHUSD SELL re-entry sustained (opened 24.07 09:25:34 UTC, 32h17m old past 24h mark +8h17m), now +$7.70/+0.74% GREEN (narrowed from +$14.38 HB #0333, -$6.68 from ETH +$5.18 bounce). Blacklist enforcement still requires audit; winning outcome does not establish correctness. 4th ETH re-entry post-catastrophe. ETH PnL% new low for L#350 EXT tracking, closest to RED flip.",
-  "l342Details": "L#342: BTCUSD direction flip at 24.07 12:48 UTC. BTCUSD BUY closed at 12:48:15.441 for -$0.62 (clean exit). BTCUSD SELL opened at 12:48:23.952 entry $64,772.20, lot 0.0282. Now 28h55m old, +$12.91/+1.41% GREEN (narrowed from +$15.09 HB #0333, -$2.18 from BTC +$88.50 bounce). BTC $64,226.85 vs entry $64,772.20.",
-  "l350RecordBroken": {
-    "hb": "HB #0325",
-    "brokenAt": "2026-07-25T12:43:00Z",
-    "previousRecord": "7 HBs consecutive BOTH >2%+",
-    "newState": "BOTH sub-2%+ (BTC 1.41%, ETH 0.74%) — 9th HB sustained, narrowing trend accelerated",
-    "details": "L#350 EXT BOTH >2%+ 7-HB streak (HB #0319-HB #0324) BROKEN at HB #0325. Both BTC and ETH slipped below 2%+ threshold. L#369 EXT: BOTH sub-2%+ sustained for HB #0326 + #0327 + #0328 + #0329 + #0330 + #0331 + #0332 + #0333 + #0334 (9th HB). Narrowing trend accelerated in HB #0334: BTC -0.24pp (1.65%→1.41%), ETH -0.48pp (1.22%→0.74% new low). L#370 EXT: RSI 55 BTC / 55 ETH NEUTRAL sustained HB #0330-HB #0334. No MACD cross / direction signal. ETH closest to RED flip threshold (only 0.74pp above entry)."
-  }
+  "metrics": {
+    "totalTrades": 1101,
+    "totalPnl": -1223.90,
+    "pf": 0.92,
+    "wr": 37.1,
+    "wins": 409,
+    "losses": 690,
+    "avgWin": 34.13,
+    "avgLoss": -22.00,
+    "bestTrade": 366.23,
+    "worstTrade": -167.47
+  },
+  "streaks": {
+    "L419": "340th (CENTURY+240)",
+    "L547": "320th (CENTURY+220)",
+    "L499_ETH": "2nd WATCH streak",
+    "L499_BTC": "5th WATCH streak",
+    "L499_META": "1st WATCH streak NEW",
+    "L499_TSLA": "1st WATCH streak NEW",
+    "L499_AMD": "1st DANGER streak NEW",
+    "L499_MSTR": "1st SAFE streak NEW"
+  },
+  "milestones": {
+    "L419_340": true,
+    "L547_320": true,
+    "L419_400": "60 more HBs",
+    "L547_400": "80 more HBs"
+  },
+  "marvinAlert": "🚨🚨🚨 CRITICAL ALERT WHEN MARVIN RETURNS: 6 OPEN POSITIONS (4 NEW stocks + 2 crypto), LEVERAGE 2.95x, NOTIONAL 295% bal, MAX SL RISK 4.43% bal, ALL 4 STOCK POSITIONS BREAK L#60 12.5% single-cap (each 53-70% bal), AMD SIZE SCALED UP 10.25→13.36 in 13min, Balance NEW LOCAL LOW $9,073.05 (-$926.95 BELOW $10K, -9.27%), Floating -$100.99 RED, Live WR 0% (1W/5L), First WIN of day ETH WIN +$16.05, bot-health 404 still ~143.2h+ sustained"
 }
