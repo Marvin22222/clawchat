@@ -1,82 +1,76 @@
 {
-  "lastHbId": "hb-4285",
-  "lastHbNumber": 1359,
-  "lastHbTime": "2026-08-20T16:13:00Z",
-  "nextExpectedHb": "2026-08-20T16:43:00Z",
+  "lastHbId": "hb-4462",
+  "lastHbNumber": 4462,
+  "lastHbTime": "2026-08-26T00:43:47Z",
+  "nextExpectedHb": "2026-08-26T01:13:00Z",
   "userTimezone": "Europe/Berlin",
-  "currentLocalTime": "2026-08-20T18:13+02:00",
+  "currentLocalTime": "2026-08-26T02:43:47+02:00",
   "silentMode": true,
   "silentReasons": [
-    "L#66-Marvin-offline-30d+",
+    "L#66-Marvin-offline-47d+",
     "L#153-channels-broken-30d+",
-    "L#262-Notify-Blackout-NOT-active-1813-Berlin-evening",
+    "L#262-Notify-Blackout-active-02:43-Berlin-Wednesday-very-early-morning",
     "bot-autonomous-per-strategy",
-    "state-MIXED-positive-ETH-entry+closures-settled-but-anomalies"
+    "healthy-ultra-low-risk-overnight-no-SL-imminent"
   ],
   "state": {
-    "openPositions": 6,
-    "livePosWR": "0G/6R (0%)",
-    "positionCount": 6,
-    "balance": 8536.58,
-    "balanceDelta30min": 12.87,
-    "effectiveEquity": 8366.27,
-    "equityGapTo9k": -633.73,
-    "equityGapDelta30min": 24.75,
-    "floating": -170.31,
-    "floatingDelta30min": 11.88,
-    "leverage": 2.8434,
-    "leveragePctOfCap": 94.8,
-    "marginLevel": 142.87,
-    "maxSLRiskPctBal": 14.22,
-    "maxSLRiskDollar": 1213.64,
-    "bufferTo100Maintenance": 2680.54,
-    "amdSLBufferPct": 3.53,
-    "amdSLBufferTightestAboveThreshold": 0.03,
-    "positionsAllRed": true,
-    "dayNetEUR": {
-      "day1": -38.33,
-      "day1PF": 0.85,
-      "day1WR": 42.1,
-      "day1Delta30min": 46.79,
-      "day2": -57.29,
-      "day2PF": 0.90,
-      "day2WR": 41.9,
-      "day2Delta30min": -90.49
-    },
-    "closuresSettled": [
-      {"symbol": "TSLA", "pnl_eur": -13.88, "ref": "136625056359399"},
-      {"symbol": "MSTR", "pnl_eur": -76.61, "ref": "136624992395361"}
-    ],
-    "newEntries": [
-      {"symbol": "ETHUSD", "dir": "BUY", "size": 0.661, "entry": 2319.96, "current": 2317.78, "pnl": -1.73, "time": "2026-08-20T15:50:42.561Z", "freshMin": 23}
-    ],
+    "openPositions": 2,
+    "livePosWR": "1G/1R (50%)",
+    "positionCount": 2,
+    "balance": 8530.65,
+    "balanceDelta30min": -1.45,
+    "effectiveEquity": 8532.24,
+    "equityGapTo9k": -467.76,
+    "equityGapDelta30min": -2.89,
+    "floating": 1.59,
+    "floatingDelta30min": -1.44,
+    "leverage": 0.3530,
+    "leveragePctOfCap": 11.77,
+    "maxSLRiskPctBal": 0.637,
+    "maxSLRiskDollar": 54.34,
+    "btcSLBufferPct": 1.619,
+    "ethSLBufferPct": 2.092,
+    "btcSLBuffer5Pct": 5.193,
+    "ethSLBuffer5Pct": 5.301,
+    "positionsMixed": true,
+    "closuresSettled": [],
+    "newEntries": [],
     "crossRef": {
-      "btc_bot": 72248.70,
-      "btc_kraken": 72272.30,
-      "btc_delta": -23.60,
-      "eth_bot": 2317.78,
-      "eth_kraken": 2317.86,
-      "eth_delta": -0.08,
-      "equity_unavailable": true,
-      "equity_blockers": "Stooq 404, Yahoo 429, Google blocked"
+      "btc_kraken": 78390.10,
+      "btc_bot": 78383.10,
+      "btc_cg": 78402,
+      "btc_delta_kraken": -7.00,
+      "btc_delta_kraken_pct": -0.009,
+      "btc_delta_cg": -18.90,
+      "btc_delta_cg_pct": -0.024,
+      "eth_kraken": 2439.99,
+      "eth_bot": 2439.975,
+      "eth_cg": 2439.02,
+      "eth_delta_kraken": -0.015,
+      "eth_delta_kraken_pct": -0.001,
+      "eth_delta_cg": 0.955,
+      "eth_delta_cg_pct": 0.039,
+      "divergence": "NONE"
+    },
+    "drift": {
+      "btc_kraken_30min_pct": 0.044,
+      "btc_cg_30min_pct": -0.014,
+      "eth_kraken_30min_pct": 0.104,
+      "eth_cg_30min_pct": 0.021,
+      "eth_kraken_direction": "BOUNCE against SELL",
+      "btc_cg_24h_pct": -0.727,
+      "eth_cg_24h_pct": -1.854
     }
   },
-  "alerts": [
-    {"type": "LEV_NEAR_CAP", "value": 2.8434, "threshold": 3.0, "level": "warning"},
-    {"type": "MAX_SL_RISK_OVER_10PCT", "value": 14.22, "threshold": 10.0, "level": "warning"},
-    {"type": "AMD_SL_CRITICAL", "value": 3.53, "thresholdSafe": 3.5, "deltaToSafe": 0.03, "level": "critical"},
-    {"type": "ALL_6_SL_BUFFERS_BELOW_5PCT", "level": "critical"},
-    {"type": "LIVE_POS_WR_0PCT", "value": "0G/6R (0%)", "level": "warning"},
-    {"type": "CLOSURES_WORSE_THAN_ESTIMATED", "estimated": -52.83, "actual": -90.49, "delta": -37.66, "level": "warning"}
-  ],
+  "alerts": [],
   "botActingWithinParameters": true,
   "botWithinParamCheck": {
     "lev_under_3x_cap": true,
     "margin_above_100": true,
-    "max_sl_under_15pct": false,
-    "all_sl_buffers_above_3_5pct_safe": true,
-    "day1_pnl_status": "NARROWED_RED",
-    "day2_pnl_status": "WIDENED_RED"
+    "max_sl_under_2pct": true,
+    "no_sl_imminent": true,
+    "absolute_cushion_massive": true,
+    "broker_feed_working": true
   },
   "notifyChannels": {
     "telegram": "broken (L#153)",
@@ -84,5 +78,5 @@
     "email": "n/a",
     "notifyPathAvailable": false
   },
-  "lastUpdate": "2026-08-20T16:13:00Z"
+  "lastUpdate": "2026-08-26T00:43:47Z"
 }

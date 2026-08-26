@@ -1,3 +1,41 @@
+## HB #506 — 2026-07-29 23:13 UTC (01:13 Berlin Mi 30.07.2026 (deep night)) — 🟡 LIGHT_REPORT — Bot RE-ENGAGED nach L#546 FLAT
+
+2.5h nach HB #0501 (20:43 UTC FLAT +$110.75 GREEN daily):
+
+**Bot state:** OPERATIONAL ✅, 1 Open Pos, Balance $10,776.59
+
+**Position state:**
+- 🆕 **BTCUSD BUY 0.025 @ $63,517.25** opened 21:30:33 UTC (1h43m alt) → $63,812.10 = **+$5.88 / +0.74% 🟢 GREEN marginal**
+- Closed 2.5h gap: ETHUSD -$19.39 @ 22:19:06 UTC (quick-flip after FLAT period)
+- Notional $1,595.30 = **14.81% balance SAFE** ✅
+- 7/8 slots free
+- Live WR 100% (1W/0L)
+
+**Account:**
+- Balance **$10,776.59** (vs HB #0501 $10,790.11 = -$13.51 organic drift)
+- Daily PnL **+$91.36 GREEN** ✅ (vs HB #0501 +$110.75 = -$19.39 ETH close, GREEN retained)
+- All-time realized **$252.16** / 1248T WR 37.9% PF 1.02
+- /api/metrics **-$19.16 DOWNWARD recount drift** L#419 EXT 32nd HB — **🆕 L#547 NEU downward direction**
+
+**Active patterns:**
+- L#66 EXT Marvin offline 141h+ (5d 21h+ since Fr 24.07 19:00 UTC)
+- L#153 EXT 18d+ all channels broken → total notification blackout
+- L#326 EXT 32+ NEUTRAL rejects sustained
+- L#419 EXT 32nd HB recount drift (NEW downward direction L#547)
+- L#508 EXT 4+ days 19:50:xx UTC mass close pattern
+- L#546 mass close 19:47-19:50 UTC 2-phase pattern
+- L#443/L#56/L#421/L#504 EXT issues STILL UNFIXED
+
+**Decision:** 🟡 LIGHT_REPORT (bot re-engaged after FLAT, state change material, no critical trigger, deep night Berlin, channels broken 18d+).
+
+**Watch next HB #0507 ~23:43 UTC:**
+- BTC BUY development (L#504 watch, approaching L#398 9h+ threshold)
+- Daily close 29.07 23:59 UTC in 46min
+- L#547 downward recount drift pattern persistence
+- Marvin return L#66 EXT 141h+
+
+---
+
 # SESSION-STATE.md — 2026-07-15 (HB #3880) — AKTIV 🚨 (Mi Abend, Wake-Window)
 
 > **PRIORITY NOTICE for Marvin on return:** Full day of critical events summarized below. Trading bot has been in CRITICAL state for 4+ hours (HB #3871 → #3876), recovered somewhat (HB #3877-#3880). Multiple structural violations active: L#60 leverage 395%, L#56 sizing-bug META, L#59 SL enforcement broken. **You need to act.**
@@ -135,3 +173,45 @@
 - memory/SESSION-STATE.md — THIS FILE
 - TOOLS.md — tool inventory
 - AGENTS.md / SOUL.md / IDENTITY.md / USER.md — workspace core
+---
+
+## HB #0465 — 2026-07-29 00:13 UTC (Mi 02:13 Berlin) — AKTIV
+
+**Trading Bot Snapshot:**
+- Status: OPERATIONAL ✅
+- Balance: **$10,660.96**
+- 2 Open Pos (BTC SELL 6h53m alt UNPRECEDENTED + ETH SELL 3h33m alt past revenge window)
+- Floating: **-$19.10 RED** (deepened -$16.13 in 30min, L#510 GREEN→RED swing both pos)
+- Live WR: **0.0% (0W/2L)** sustained
+- Notional: 38.71% balance SAFE
+- 0/2 L#56 violations
+
+**SL Buffers SAFE:**
+- BTCUSD SELL: +4.45% (narrowed -0.47pp from HB #464)
+- ETHUSD SELL: +5.43%
+
+**Daily 28.07.2026 FINAL:** -$77.39 RED (12T, PF 0.34, WR 33.3%, 4W/8L, 4th consecutive RED day)
+
+**API Metrics Drift:**
+- /api/metrics: $176.06/1256T (L#419 EXT 6th recount drift +$24.26 +3T without closes)
+- /api/overview: realized $111.83/1702T WR 39.1%
+- L#389 recon gap: $64.23 (narrowing slowly)
+
+**Active Patterns:**
+- L#491 EXT BTC SELL 6h53m UNPRECEDENTED age
+- L#509 EXT ETH SELL 3h33m past revenge windows
+- L#510 NEU GREEN→RED swing -$16.13 in 30min both pos
+- L#419 EXT 6th recount drift occurrence
+- L#504 EXT no cooldown sustained
+- L#443 EXT portfolio cap missing
+- L#66 EXT Marvin offline 126h+ (5d 6h+)
+- L#92/L#153 EXT Telegram broken 17d+ → total notification blackout
+
+**Triage for Marvin on return:**
+1. L#491 BTC SELL 6h53m alt — audit bot_core.py for age-based exit (UNPRECEDENTED)
+2. L#419 recount drift 6th occurrence — capital.com API anomaly
+3. 28.07 daily -$77.39 RED (4th consecutive RED)
+4. /api/metrics vs overview reconciliation gap L#389
+5. Bot can be LEFT RUNNING — SL buffers SAFE, no urgent action
+
+**Decision:** HEARTBEAT_OK EXTERNAL (Berlin 02:13 deep night, no notify channels 17d+ broken, no urgent action)

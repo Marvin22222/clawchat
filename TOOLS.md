@@ -94,16 +94,17 @@ sessions_spawn(task="Erstelle eine Funktion für...")
 
 ## tradingbot (Trading Bot + Dashboard)
 
-**Status:** ✅ Läuft auf Custom Domain (Railway Public URL seit 06.06.2026 404!)
-**URL:** https://tradingbot.marvinschwab.de (Custom Domain aktiv)
+**Status:** ✅ Läuft auf IONOS VPS (seit 11.07.2026 — Migration von Railway abgeschlossen)
+**URL:** https://tradingbot.marvinschwab.de (Custom Domain via Cloudflare aktiv)
 **Repo:** github.com/Marvin22222/tradingbot
-**Branch:** dev (gepullt 04.05.2026)
+**Branch:** dev (gepullt — letzte commits: 8517a1e dashboard parity, e342771 sizing fix)
+**Hosting:** IONOS VPS, Docker Container (analog zu OpenClaw), Marvins eigener Server (8GB RAM)
 
 **Letzte Backtests:**
 - Run #7 ETHUSD: +105.49% ($1,164.25 Profit)
 - Per-Asset Parameter implementiert
 
-**API Endpoints (Stand 06.06.2026 — API-REFRESH!):**
+**API Endpoints (Stand 11.07.2026 — VPS-Migration abgeschlossen):**
 - `GET /` - Dashboard (Vite/React SPA)
 - `GET /api/health` → `{"service":"trading-bot-api","status":"ok"}`
 - `GET /api/trades` - offene Positionen (Liste mit dealId, direction, pnl)
@@ -111,16 +112,36 @@ sessions_spawn(task="Erstelle eine Funktion für...")
 - `GET /api/balance` - aktuelles Guthaben
 - `GET /api/closed-trades` - 30d Historie + Metriken (mit days= filter möglich?)
 
-**DEPRECATED (404 seit 06.06.2026):**
-- ❌ `https://marvin.up.railway.app/*` → "Application not found"
-- ❌ `/api/status`, `/api/portfolio`, `/api/positions` → 404
+**DEPRECATED:**
+- ❌ `https://marvin.up.railway.app/*` → "Application not found" (seit 06.06.2026)
+- ❌ `/api/status`, `/api/portfolio`, `/api/positions` → 404 (seit 06.06.2026)
+- ❌ Railway ENV `BOT_ENABLED=false` → nicht mehr relevant (seit 11.07.2026)
+
+**VPS-Notfall-Pfad (braucht SSH-Credentials von Marvin!):**
+```bash
+# Auf Marvin's VPS:
+ssh <marvin>@<vps-host>
+docker ps | grep tradingbot  # oder openclaw
+docker restart <container-id>
+docker logs --tail 100 <container-id>
+```
+⚠️ **SSH noch nicht eingerichtet** — keine ~/.ssh/config, kein known_hosts vorhanden. Ohne Credentials kann Marvis nicht selbst restarten.
 
 **Beispiel-Check (Heartbeat):**
 ```bash
-curl -s https://tradingbot.marvinschwab.de/api/health
-curl -s https://tradingbot.marvinschwab.de/api/trades
-curl -s https://tradingbot.marvinschwab.de/api/metrics
+# WICHTIG: mit Browser-User-Agent! Sonst Cloudflare 403/1010 (WAF).
+curl -s -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+  https://tradingbot.marvinschwab.de/api/health
+curl -s -A "Mozilla/5.0 ..." https://tradingbot.marvinschwab.de/api/trades
+curl -s -A "Mozilla/5.0 ..." https://tradingbot.marvinschwab.de/api/metrics
+# Python-Snippet immer mit 'User-Agent'-Header setzen (siehe L#122 unten).
 ```
+
+### 🛡️ Cloudflare WAF 1010 (L#122) — Browser-User-Agent Pflicht
+**Symptom:** `urllib.request` ohne `User-Agent` → HTTP 403 mit Body `error code: 1010`.  
+**Ursache:** Cloudflare WAF Browser-Integrity-Check blockt default `Python-urllib/X.Y` UA.  
+**Fix:** Jeder `/api/*` Call MUSS einen realistischen Browser-UA mitsenden (`Mozilla/5.0 (X11; Linux x86_64) ...`).
+**Status:** Ab 13.07.2026 beobachtet (mehrere 403 am gleichen Tag). Dashboard/Origin selbst ist **nicht** down — nur der WAF blockt Skripte ohne UA.
 
 ---
 

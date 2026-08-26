@@ -57,7 +57,10 @@
 - **Repo:** github.com/Marvin22222/tradingbot (umbenannt von ApiBot, früher ApiBot)
 - **Enthält:** Bot Backend + React Dashboard
 - **Dashboard:** https://tradingbot.marvinschwab.de ← **SOURCE OF TRUTH: bei jeder Tradingbot-Frage HIER nachschauen**, nicht nur raten/erraten
-- **Hosting:** IONOS VPS (Marvins eigener Server, 8GB RAM), nicht Railway
+- **Hosting:** **IONOS VPS (seit 11.07.2026)** — vorher Railway (Migration 09.-11.07.2026 abgeschlossen)
+  - Container: `openclaw` in Docker auf IONOS VPS
+  - Custom Domain via Cloudflare (unverändert)
+  - **SSH-Zugang:** Brauche Marvin's SSH-Credentials für selbständige `docker restart` (derzeit NICHT eingerichtet — keine ~/.ssh/config, kein known_hosts)
 - **Status:** Läuft (Demo-Konto)
 - **Wichtige Regel (08.06.2026):** Tradingbot-Themen = IMMER Dashboard + GitHub-Repo gemeinsam denken. Beides gehört zusammen.
 - **Letzte Backtests (April 2026):**
@@ -189,11 +192,30 @@
 - **Hard-Cap SOLL:** max 12.5% Balance pro Position = 0.5 Stück
 - **Mass-Close eliminierte alle Sizing-Bug-Pos** — vermutlich auto-fix aktiv
 
+### tradingbot - Migration Railway → VPS (11.07.2026) 🔄
+- **Trigger:** Massive Infra-Outages 09.+10.07.2026 (2h+ downtime mehrmals, Railway-Backend gecrasht + Cloudflare SSL 525)
+- **Entscheidung:** Hosting auf IONOS VPS migriert (gleicher Server wo OpenClaw schon lief)
+- **API-URL unverändert:** https://tradingbot.marvinschwab.de (Custom Domain via Cloudflare)
+- **Migration abgeschlossen:** 11.07.2026 (Sa morgen, alle APIs wieder HOT)
+- **Status:** Backend UP, 2 Open Pos SAFE (BTC +$4, ETH -$42)
+- **Offen:** SSH-Zugang für Marvis einrichten (für `docker restart` Notfall-Pfad)
+- **Lesson:** L#115 (VPS-Hosting ist langfristig stabiler als Railway für kritische Trading-Infrastruktur)
+
 ### tradingbot - SL-Bug META (12.06.2026) 🟡
 - META BUY offen seit 11.06.2026, -13.94% Verlust, SL bei -10% TRIGGERT NICHT
 - 67h+ mit -13.94% bevor Mass-Close am 12.06.2026 08:54 erlöste
 - Realisierter Verlust -$2.82 (deutlich weniger als -$13.94 unrealized peak — Markt erholte sich)
 - **Root-Cause ungeklärt:** SL-Trigger-Logik prüfen
+
+### tradingbot - Unerklärter Batch-Close (22.07.2026) 🚨
+- **6 Stock-Positionen in 1 Sekunde geschlossen** um 19:50:24 UTC (15:50:24 ET = 10min vor US-Market-Close)
+- TSLA -$62.59, AMD -$60.10, NVDA -$100.38 (2 Pos), MSTR -$21.34, PLTR +$50.98 (gain!), META +$132.19 (TP!)
+- Batch-Sum: -$61.24 (matched /api/overview drop exakt)
+- **Ursache UNBEKANNT:** Bot hat keine Wed Batch-Close-Logik (Friday-only), Dashboard hat keine Close-UI
+- **Wahrscheinlichste Ursache:** Marvin hat manuell via capital.com Web-UI geschlossen (Dashboard hat keine Close-UI)
+- **Heartbeat 30min zu langsam:** Event komplett zwischen 2 HBs verpasst
+- **Telegram L#92 broken (12+ Tage)** → keine Echtzeit-Alerts möglich
+- **L#73 recon gap resolved:** ist windowing diff (90d vs 365d), NICHT staleness!
 
 ### OpenClaw
 - Nach Updates: Workspace auf dev branch reset → wichtige Dateien sichern!
@@ -582,25 +604,46 @@ TOKEN = "ghp_REDACTED_PAT"
 - #20c Spec FINAL (Implementation wartet auf Decision)
 - #37 + #38 Issues offen
 
-## Promoted From Short-Term Memory (2026-07-09)
+## 🆕 VoiceFlow Massive Sprint (13.07.2026) — 4 PRs landed
 
-<!-- openclaw-memory-promotion:memory:memory/2026-07-04-hb-3514.md:11:14 -->
-- Position Details:: | Symbol | Dir | Entry | Now | PnL | % | Age | Δ vs HB#3508 | |---|---|---|---|---|---|---|---| | BTCUSD | BUY | 62572.30 | 62551.65 | **−$6.27** | −0.13% | 13h46m | von −$23.72 → −$6.27 = **+$17.45 better** 🟢 | | ETHUSD | **BUY** | 1758.57 | 1761.185 | **+$5.78** | +0.17% | 1h33m | 🆕 **SELL→BUY reversal** | [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-04-hb-3514.md:11-14]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-04-hb-3514.md:16:16 -->
-- Position Details:: **Hebel:** BTC $9,824 + ETH $6,688 = **$16,512** / Balance $12,251 = **1.35x gross / 0.27x eff @ 5x** ✅ SAFE [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-04-hb-3514.md:16-16]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-04-hb-3514.md:20:20 -->
-- STATE-CHANGE: ETHUSD SELL → BUY (Lesson #31): **Was passiert ist (HB #3508 → HB #3514 = 3h gap):** [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-04-hb-3514.md:20-20]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-04-hb-3514.md:3:3 -->
-- Mode: 🟢 SAT_AFTERNOON_RECOVERY (WATCH cleared, threshold disarmed) [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-04-hb-3514.md:3-3]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-04-hb-3514.md:5:8 -->
-- Backend: ✅ HOT alle Endpoints <2s, stable 33h+ post-Recovery Balance: **$12,251.32** (vs $12,227.41 in HB #3508 10:06 UTC = **+$23.91 in 3h RECOVERY**) 🟢 Open Pos: **2** (BTCUSD BUY 0.1571, ETHUSD BUY 3.797 — STATE-CHANGED: ETHUSD SELL→BUY!) Σ Floating: **−$0.49** (vs −$45.08 in HB #3508 = **+$44.59 RECOVERY**) 🟢🟢🟢 [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-04-hb-3514.md:5-8]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-04.md:10:13 -->
-- Trading Bot Snapshot: **Floating PnL:** **-$21.12** (was +$6.89 last HB → -$28 swing); **Balance:** $12,239.40 (-$19.44 vs last HB, realized hit from position flip); **All-time metrics:** 1,395 trades, WR 39.9%, PF 1.34, +$1,647.32; **7d metrics:** 126 trades, WR 47.6%, PF 2.12, +$2,262.90 [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-04.md:10-13]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-05.md:10:13 -->
-- Trading Bot Snapshot: **Floating PnL:** **-$68.94** (vs -$52.92 HB #3523 = **-$16.02 tiefer** 🔴); **Balance:** $12,189.15 (vs $12,236.68 HB #3523 30min ago = **-$47.53** = -0.39%); **Daily closed:** -$12.58 (vs -$14.74 HB #3523 = **+$2.16 improvement** ✅ via BTC close 23:07); **Daily Total:** ~-$81.52 🔴 (vs -$67.66 = -$14 worse) [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-05.md:10-13]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-05.md:14:14 -->
-- Trading Bot Snapshot: **All-time metrics:** 1,394 trades, PF 1.34, WR 40%, +$1,669.69 [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-05.md:14-14]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-05.md:17:20 -->
-- Notable: ETH driftet tiefer seit 3h: $1,789.61 entry → $1,775.875 now = -$13.13 (-0.73%); BTC drifttet minimal: $63,193 entry → $63,019 = -$174; 30min Balance drop $47.53 = realized + floating combined; Bot stable, Backend HOT, kein Trigger [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-05.md:17-20]
-<!-- openclaw-memory-promotion:memory:memory/2026-07-05.md:23:26 -->
-- Mode: DEEP_NIGHT_SILENT 🔇: Berlin 02:06 So = Tiefschlaf + Sunday + Weekend (L#22); Floating -$69 (-0.57% balance) = MARGINAL RED (L#14); Position loss -1.43% max = safe (<5% trigger); Daily closed IMPROVED +$2.16 [score=0.806 recalls=0 avg=0.620 source=memory/2026-07-05.md:23-26]
+**Trigger:** Marvin via Telegram "alles was noch offen ist dazu". 4h Sprint.
+
+### Offene PRs (alle aufeinander, #42 first):
+- **PR #42** — feat(settings): Settings als Modal Sheet (#21) — `feat/issue-21-settings-modal`
+- **PR #43** — feat(ui): Empty/Error States (#22) — `feat/issue-22-empty-states`
+- **PR #44** — feat(result): Result Screen Polish (#23) — `feat/issue-23-result-screen`
+- **PR #45** — feat(keyboard): Stop & Insert Flow (#27) — `feat/issue-27-stop-insert-flow`
+
+### Closed Issues
+- #20 (60fps Waveform umbrella)
+- #21 (Settings Modal) → #42
+- #22 (Empty States) → #43
+- #23 (Result Screen) → #44
+- #27 (Stop & Insert) → #45
+- #37 (Buffer Tuning) → #40
+- #38 (Live Partial Text Spec) → #41
+
+### Lessons
+- **L#119:** Vor PR-Erstellung: Compile-Sanity-Check via `git ls-files` — referenced Files müssen tracked sein
+- **L#120:** Squash-Merge via API: verify `merge_commit_sha` auf target branch landet — wenn nicht: lokal rebase
+- **L#121:** Rebase onto feature-branch statt dev wenn dev broken/dependent
+- **L#122:** NotificationCenter als Bridge zwischen Scene + @StateObject in View
+- **L#123:** `.gitignore` mit `Models/` ohne leading-slash matched nested paths — silent exclusion!
+
+### Status Quo (13.07.2026)
+- voiceflow dev branch: upstream state behind, alle 4 PRs warten auf Review
+- Marvin muss mergen in order: #42 → #43 → #44 → #45 (chain)
+- Token rotation pending (aus #2 vom 18.06.) — nicht angefasst heute
+
+## Promoted From Short-Term Memory (2026-08-23)
+
+<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:13:16 -->
+- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: **Balance:** **$8,891.01** (-$0.05 RED micro ℹ️ vs #1326 $8,891.06) — **-$1,108.99 / -11.09% BELOW $10K start (BELOW $9K LINE by -$108.99 ⚠️ basically UNCH micro -$0.05 from #1326 -$108.94)**; **Effective Equity:** **$8,893.25** (BAL $8,891.01 + FLOAT $2.24 gross) — BELOW $9K LINE by -$106.75 ⚠️ (basically UNCH micro -$0.12 from #1326 -$106.63); **Floating:** **+$2.24 GREEN**... [score=0.831 recalls=0 avg=0.620 source=memory/2026-08-19.md:13-16]
+<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:21:24 -->
+- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: **Margin Level:** **~1,392%** ✅✅✅✅✅ (basically UNCH vs #1326, BTC spot micro drift -$4.15 = micro imbalance); **Buffer to 100% maintenance:** +$8,252.24 ✅✅✅✅✅; **Buffer to 50% stop-out:** +$8,571.64 ✅✅✅✅✅; **Max SL Risk:** ~$63.87 / 0.72% bal ULTRA-LOW ✅✅✅✅✅ (basically UNCH vs #1326 $63.88) [score=0.831 recalls=0 avg=0.620 source=memory/2026-08-19.md:21-24]
+<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:17:20 -->
+- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: BTC BUY current $68,681.00, PnL +$2.24 GREEN (+0.35% ✅) — 38min old; **Leverage:** **0.1437x** UNCH ✅✅✅✅✅ (ULTRA-LOW, L#60 cap 3x cleared 95.2%); **Notional:** $1,277.47 (14.37% bal) — BTC BUY 0.0186 × $68,681.00; **Margin Used:** $638.74 (7.18% bal) — crypto 2x [score=0.804 recalls=0 avg=0.620 source=memory/2026-08-19.md:17-20]
+<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:25:28 -->
+- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: **Per-position SL buffers (5% below entry for BTC BUY):**; BTC BUY: entry $68,515.35, SL trigger zone $65,089.58, current $68,681.00 = **+$3,591.42 / +5.23%** ✅✅✅ (basically UNCH -0.02pp vs #1326 +$3,595.57/+5.25%, BTC spot -$4.15 SELL-ADV micro, still ABOVE 5% barrier ✅✅✅); **No SL IMMINENT** ✅✅✅✅; **/Metrics:** **1,069T -$1,378.81 PF 0.92 WR 37.2%** 398W/669L ℹ️ (counter drift +1T... [score=0.804 recalls=0 avg=0.620 source=memory/2026-08-19.md:25-28]
+<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:5:8 -->
+- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: **Trigger:** cron OpenClaw HB poll (30min after #1326 20:13 UTC); **Bot API:** ✅ 5/5 healthy (/health, /trades **count=1 UNCH** ✅✅✅, /balance **$8,891.01** -$0.05 micro RED ℹ️ vs #1326 $8,891.06, /metrics **1,069T -$1,378.81 PF 0.92 WR 37.2%** ℹ️ +1T counter drift per L#73 reconciliation (ETHUSD -€21.21 closure now reflected), /closed-trades?days=1 = **12T +€214.43 PF 2.34 WR... [score=0.804 recalls=0 avg=0.620 source=memory/2026-08-19.md:5-8]

@@ -1,0 +1,75 @@
+{
+  "hbNumber": 3802,
+  "timestamp_utc": "2026-07-13T15:06:00Z",
+  "timestamp_berlin": "2026-07-13 17:06 Mo",
+  "decision": "LIGHT_REPORT",
+  "trading_bot": {
+    "health": "200",
+    "open_positions": 6,
+    "balance": 11541.78,
+    "floating_pnl_overview": 113.36,
+    "all_time_trades": 1370,
+    "all_time_wr_pct": 39.1,
+    "all_time_pf": 1.09,
+    "all_time_profit": 780.19,
+    "realized_total_pnl": 823.63,
+    "realized_total_trades": 1550,
+    "realized_wr_pct": 39.5,
+    "live_win_rate": 66.7,
+    "winning_open": 4,
+    "losing_open": 2
+  },
+  "open_positions": [
+    {"symbol":"BTCUSD","direction":"BUY","entry":62441.35,"now":62668.30,"pnl":7.6,"pnl_pct":0.57,"size":0.0429,"notional":2688.0,"notional_pct_bal":23.3,"sl_buffer_pct":4.43,"age_min":45},
+    {"symbol":"ETHUSD","direction":"BUY","entry":1771.75,"now":1777.455,"pnl":6.25,"pnl_pct":0.48,"size":1.476,"notional":2623.0,"notional_pct_bal":22.7,"sl_buffer_pct":4.52,"age_min":36},
+    {"symbol":"NVDA","direction":"BUY","entry":207.18,"now":207.375,"pnl":2.97,"pnl_pct":0.30,"size":24.2,"notional":5019.0,"notional_pct_bal":43.5,"sl_buffer_pct":4.70,"age_min":73},
+    {"symbol":"TSLA","direction":"BUY","entry":398.9,"now":397.71,"pnl":-15.5,"pnl_pct":-1.43,"size":13.6,"notional":5409.0,"notional_pct_bal":46.8,"sl_buffer_pct":3.57,"age_min":31,"concern":"only_loss_position"},
+    {"symbol":"AMD","direction":"BUY","entry":540.82,"now":548.18,"pnl":47.28,"pnl_pct":5.83,"size":7.5,"notional":4111.0,"notional_pct_bal":35.6,"sl_buffer_pct":-0.83,"age_min":51,"concern":"past_+5%_TP_zone"},
+    {"symbol":"PLTR","direction":"BUY","entry":126.37,"now":128.76,"pnl":78.52,"pnl_pct":8.05,"size":38.6,"notional":4970.0,"notional_pct_bal":43.0,"sl_buffer_pct":-3.05,"age_min":74,"concern":"deep_+8%_TP_zone"}
+  ],
+  "rotations_1h": [
+    {"action":"close","symbol":"AMD","side":"SELL","pnl":-61.85,"time":"14:15:37","comment":"stop_out_then_flip_to_BUY"},
+    {"action":"close","symbol":"BTCUSD","side":"SELL","pnl":238.98,"time":"14:16:48","comment":"BIG_WIN_profit_take_at_+5%"},
+    {"action":"open","symbol":"AMD","side":"BUY","pnl":null,"time":"14:15:49","comment":"flip_SELL_to_BUY_at_540.82"},
+    {"action":"open","symbol":"BTCUSD","side":"BUY","pnl":null,"time":"14:20:28","comment":"reduced_69%_from_SELL_position"},
+    {"action":"close","symbol":"MSTR","side":"SELL","pnl":-58.58,"time":"14:26:17","comment":"SL_hit_no_reentry"},
+    {"action":"open","symbol":"ETHUSD","side":"BUY","pnl":null,"time":"14:30:19","comment":"NEW_long_entry"},
+    {"action":"open","symbol":"TSLA","side":"BUY","pnl":null,"time":"14:35:36","comment":"NEW_long_entry_at_398.90"},
+    {"action":"close","symbol":"META","side":"SELL","pnl":43.57,"time":"15:06:02","comment":"profit_take_recovery_+5%"}
+  ],
+  "net_realized_1h": 162.12,
+  "delta_vs_prev_hb": {
+    "balance": -45.84,
+    "all_time_profit": 3.93,
+    "floating_pnl": -215.08,
+    "exposure_pct_balance": -72.0,
+    "direction_flip": "4_SELL/2_BUY → 6_BUY/0_SELL (full bullish rotation)",
+    "deleverage": true,
+    "rotation_complete": true
+  },
+  "critical_flags": [
+    "🔥 MASSIVE DIRECTIONAL FLIP: 4 SELL → 4 BUY/SELL→BUY + 3 fresh BUY = ALL 6 positions now BUY direction (100% long)",
+    "🟢 Bot captured +$238.98 on BTC SELL profit-take 14:16:48 (biggest win in cluster)",
+    "🔸 TSLA BUY only loss position at -1.43% (NEW, 31min alt, SL buffer 3.57%)",
+    "🟢 PLTR +8.05% deep in TP zone (L#26 candidate imminent close)",
+    "🟢 AMD +5.83% crossed L#26 TP zone (entry 14:15:49, 51min alt)",
+    "✅ DELEVERAGED: 287% → 215% combined exposure (-72pp)",
+    "✅ Each individual position < 47% balance (no L#56 violation)",
+    "✅ Net floating +$113.36 GREEN (4W/2L, 66.7% live WR)",
+    "✅ All-time profit drift minimal +$3.93 in 1h",
+    "⚠️ 6 BUY positions = correlated directional exposure (US tech + crypto)",
+    "🚨 Telegram BROKEN L#92 (69h+) — no notification possible"
+  ],
+  "next_action": "LIGHT_REPORT inline (rotation complete = material change). Marvin 17:06 Berlin work-end approaching. Next HB @ 15:36 UTC (17:36 Berlin). Trigger urgent if: TSLA drops past -3%, AMD/PLTR TP triggers close but loss materializes, new SL breach, total exposure > 250%, META re-enters.",
+  "tooling_issues": [
+    "memory_search disabled: missing local embedding provider",
+    "hybrid-search executable unavailable",
+    "gh binary absent (no GitHub check this HB)",
+    "Telegram broken 69h+ L#92 sustained",
+    "Cloudflare WAF requires browser UA — mitigated in calls"
+  ],
+  "lessons_learned": [
+    "🆕 L#129: Bot can do FULL DIRECTIONAL FLIP in <1h (4 SELL → 6 BUY) — captures profit ($238 BTC) on SELL side then re-enters smaller BUY positions on flip-side",
+    "🆕 L#130: All-BUY exposure = correlated directional bet — only safe if diversification per symbol still holds (6 different symbols)"
+  ]
+}

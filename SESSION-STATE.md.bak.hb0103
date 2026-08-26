@@ -1,0 +1,79 @@
+# SESSION-STATE.md — 2026-07-19 15:13 UTC (So 17:13 Berlin) — HB #0103 [cron #0081] (🟢 HOLD_QUIET, 53rd silent streak)
+
+## Current task
+Heartbeat #0103 [cron #0081] (cron auto-fire, So Wochenende Nachmittag Wake-Window ACTIVE 17:13 Berlin, 30min nach HB #0102 14:43 UTC). 🟢 API 4/4 sustained 24h15m+ seit HB #0070 FULL_RECOVERY. BTC rally **+$68.15** ($64,458.80→$64,526.95) bullish, ETH uptick **+$1.66** ($1,871.925→$1,873.585) bullish. **BTC PnL $16.47 (vs HB #0102 $14.39 = +$2.08 GREEN)**, **ETH PnL $18.75 (vs HB #0102 $16.92 = +$1.83 GREEN)**. Floating **+$35.22 GREEN** (vs HB #0102 +$31.31 = +$3.91 GREEN, weekend continuation bullish). Balance **$11,420.43** (+$3.81 vs HB #0102 $11,416.62, mtm drift). All-time **$822.98** (+$3.28 vs HB #0102 $819.70), **1,337T** (-3 vs HB #0102 1,340) — **L#263 NEW 7th L#228 reclass event** (3 losing trades purged by capital.com, WR 39.0%/PF 1.08 UNCHANGED confirms housekeeping). WR 39.0% UNCHANGED, PF 1.08 UNCHANGED, bestTrade $366.23 sustained record, **worstTrade -$152.79** sustained. Bot CALM **20h38m+** (L#105 + L#249 sustained record, +30min vs HB #0102 20h08m). No new entries, no closes, no SL breach. SL buffers improved (BTC rally widened buffer): BTC 5.62%→~5.72% SAFE (+0.10pp), ETH 5.81%→~5.88% SAFE (+0.07pp), both >5% L#246 sawtooth sustained cleared. **HOLD_QUIET** per L#14+L#22+L#25+L#35+L#37+L#66+L#81+L#118+L#156+L#172+L#220+L#222+L#224-L#232+L#234+L#237-L#238+L#243+L#244+L#246-L#257+L#258+L#259(TG recovered sustained 3h+)+L#260+L#261+L#262+L#263(NEW 7th reclass). **53rd silent streak ACTIVE** (L#258 sustained, 53rd extension, +1 vs HB #0102).
+
+## Key facts (per HB #0103)
+- **API**: 🟢 4/4 sustained 24h15m+ (since HB #0070 14:43 UTC Jul 18 FULL_RECOVERY)
+- **Balance**: **$11,420.43** (+$3.81 vs HB #0102 $11,416.62, mtm drift)
+- **BTCUSD BUY 0.035 @ $63,963.55**: **+$16.47 (+1.471%)** 🟢 (vs HB #0102 $14.39 = +$2.08 GREEN, BTC $64,458.80→$64,526.95 = +$68.15 rally, 40h13m alt (entry 23:00:16 UTC Jul 17), **SL buffer ~5.72% SAFE** (+0.10pp vs HB #0102 5.62%, BTC rally widened buffer))
+- **ETHUSD BUY 1.258 @ $1,855.66**: **+$18.75 (+1.606%)** 🟢 (vs HB #0102 $16.92 = +$1.83 GREEN, ETH $1,871.925→$1,873.585 = +$1.66 uptick, 20h38m alt (entry 18:35:13 UTC Jul 18), **SL buffer ~5.88% SAFE** (+0.07pp vs HB #0102 5.81%, ETH uptick widened buffer))
+- **Floating combined**: **+$35.22 GREEN** (vs HB #0102 +$31.31 = +$3.91 GREEN in 30min, BTC + ETH both rallied, weekend continuation bullish)
+- **Notional**: ~40.40% bal 🟢 SAFE (~$4,614 = BTC $2,258 + ETH $2,357 / $11,420)
+- **All-time**: **$822.98** (+$3.28 vs HB #0102 $819.70), **1,337T** (-3 vs HB #0102 1,340) — **L#263 NEW 7th L#228 reclass event**
+- **Closed 24h**: 1T -$32.27 RED 🟡 UNCHANGED (ETH SELL close vom 18:25 UTC Jul 18 noch in 24h window, exits at 18:25 Jul 19 = ~3h12m away)
+- **Closed 7d**: 65T UNCHANGED, **-$32.26** UNCHANGED, WR 38.5%, PF 0.98 UNCHANGED 🟡 marginal
+- **Bot CALM 20h38m+** GENUINE (last action ETH BUY entry 18:35:13 UTC Jul 18 = L#105 + L#249 sustained record, +30min vs HB #0102 20h08m)
+- **Marvin offline ~190h+** L#66 (So Wochenende Nachmittag Wake-Window ACTIVE 17:13 Berlin)
+- **Telegram RECOVERED 3h+** L#259 sustained (since HB #0099 12:13 UTC) — alerts CAN go out, aber kein Notfall diesen HB
+
+## Lessons (HB #0103)
+- **L#258 sustained:** 53rd silent HB streak (vs 52nd HB #0102). +1 streak extension, longest ever sustained silent pattern.
+- **L#249 sustained NEW record:** Bot CALM 20h38m+ = NEW sustained record (vs 20h08m+ HB #0102, +30min). Pattern: entry at 18:35:13 UTC Jul 18, now 15:13 UTC = 20h38m. Cluster long+long crypto holding pattern extreme patience, no signal generation.
+- **L#263 NEW 7th L#228 reclass event:** $819.70→$822.98 (+$3.28), 1340T→1337T (-3 trades). 3 losing trades purged by capital.com (broker housekeeping), WR 39.0%/PF 1.08 UNCHANGED confirms reclass not real PnL event. **Was 7th in ~3 days** (HB #0099, #0100, #0101 5th, #0102 6th, #0103 7th) — accelerating pattern, watch next HBs for 8th.
+- **L#246 sawtooth sustained:** Both SL buffers >5% (BTC ~5.72% / ETH ~5.88%) — sawtooth CLEARED sustained, position SAFE for weekend volatility. BTC rally actually WIDENED buffers.
+- **L#247 sustained:** Cluster long+long crypto composition unchanged, holding pattern.
+- **L#248 sustained:** 7d RED marginal PF 0.98 watch, but no realized activity.
+- **L#259 sustained:** Telegram RECOVERED 3h+ (since HB #0099 12:13 UTC), alerts can fire again. Status: not yet tested with critical alert (kein Notfall dieser HB).
+- **L#156 watch:** ETH cluster re-expansion 24h mark @ 18:35 UTC Jul 19 = **~3h22m away**. Will be a key check at next wake windows.
+- **L#26 Stage 1 TP zone active:** PnL BTC +1.47%, ETH +1.61% (both >1% threshold). Bot could partial-close 33% per L#26 anytime. Watch for partial close nächste HBs — wenn triggert, LIGHT_REPORT via Telegram (L#259 recovered).
+
+## Live status (HB #0103 — 🟢 HOLD_QUIET)
+- **BTCUSD BUY** 0.035 @ $63,963.55 → $64,526.95, **+$16.47 (+1.471%)** 🟢, 40h13m alt, SL buffer ~5.72% SAFE
+- **ETHUSD BUY** 1.258 @ $1,855.66 → $1,873.585, **+$18.75 (+1.606%)** 🟢, 20h38m alt, SL buffer ~5.88% SAFE
+- **Floating combined:** **+$35.22 GREEN** (+$3.91 in 30min, BTC + ETH both rallied)
+- **Notional:** ~40.40% bal SAFE
+- **All-time:** $822.98, 1,337T, WR 39.0%, PF 1.08, bestTrade $366.23, worstTrade -$152.79
+
+## Triggers
+- ✅ API 4/4 healthy (full sweep with closed-trades this HB)
+- ✅ Balance $11,420.43 SAFE (>$11.3k threshold, +$3.81 mtm vs HB #0102)
+- ✅ BTC SL buffer ~5.72% SAFE (>5% threshold, BTC rally widened buffer +0.10pp)
+- ✅ ETH SL buffer ~5.88% SAFE 🟢 (>5% threshold, ETH uptick widened buffer +0.07pp)
+- ✅ No new entries (CALM 20h38m+ GENUINE L#249 NEW 20h sustained record)
+- ✅ No SL breach
+- ✅ Notional 40.40% bal SAFE (34.60pp buffer zu L#60 75% cap)
+- ✅ No L#54 BLACKLIST violations
+- ✅ Telegram RECOVERED L#259 sustained (3h+, since HB #0099 12:13 UTC)
+- ✅ L#220 self-resolved 24h15m+ sustained (FULL_RECOVERY stable)
+- ✅ L#246 sawtooth CLEARED sustained (both buffers >5%, BUFFERS WIDENED +0.10pp BTC / +0.07pp ETH due to rally)
+- ✅ L#263 NEW 7th L#228 reclass ($819.70→$822.98, 1340T→1337T, 3 losing trades purged, WR/PF UNCHANGED confirms housekeeping)
+- 🟢 Floating +$35.22 GREEN (+$3.91 in 30min, BTC + ETH both rallied, weekend continuation bullish)
+- 🟡 All-time $822.98 → **+$27.02 to $850 milestone**
+- 🟡 BOTH BTC + ETH Stage 1 TP zone: PnL BTC +1.47%, ETH +1.61% (both >1% threshold). Bot could partial-close 33% per L#26 anytime. Wenn nächste HBs partial close zeigen → LIGHT_REPORT via Telegram (L#259 recovered).
+- 🟡 L#156 cluster re-expansion 24h mark @ 18:35 UTC Jul 19 = **~3h22m away**
+- 🟡 7d window -$32.26 PF 0.98 (UNCHANGED, marginal RED L#248)
+- 🟡 Marvin offline ~190h+ L#66 (So Wochenende Nachmittag wake-window active)
+- 🟡 Bot CALM 20h38m+ L#249 (NEW 20h sustained record, +30min vs HB #0102)
+- 🟡 SL buffers improved: BTC 5.62%→~5.72% / ETH 5.81%→~5.88% (BTC rally + ETH uptick)
+- 🟡 24h window ETH SELL close -$32.27 exits @ 18:25 Jul 19 = **~3h12m away**
+- 🟡 L#228 reclass accelerating (7th in ~3 days, watch for 8th nächste HBs)
+
+## Repo status (HB #0103)
+- 75 commits behind origin/dev UNCHANGED (L#212 sustained)
+- HEAD local 8517a1e (12.06 09:48, feat dashboard backtest parity) / HEAD remote a51e05f5e1 `Merge branch 'main' into dev` (18.07 19:23)
+- Working tree clean, no pull (no authorization für cron-event `git pull`)
+- ⚠️ GitHub API 404 bei direktem curl auf `commits/dev` — `git ls-remote` funktioniert aber. L#212 sustained.
+
+## Next Watch (L#156 + TP zone + Telegram test + L#263 reclass trend)
+- **18:35 UTC Jul 19 (~3h22m away):** L#156 ETH 24h re-expansion mark. Could trigger new ETH signal/SL if ETH drops below $1,762 or rallies further. Bot may rotate cluster.
+- **BTC + ETH Stage 1 TP zone active:** Both PnL >1% (BTC +1.47%, ETH +1.61%) → bot could partial-close 33% per L#26 anytime. Watch nächste HBs — wenn triggert, LIGHT_REPORT via Telegram (L#259 recovered).
+- **Telegram RECOVERED L#259:** 3h+ sustained. No critical alert diesen HB. Wenn ETH partial-close triggert oder andere material change → LIGHT_REPORT via Telegram testen.
+- **All-time $850:** +$27.02 away. Need sustained green cluster or bot winners.
+- **24h window ETH SELL close:** -$32.27 exits at 18:25 Jul 19 = ~3h12m away.
+- **L#228 reclass trend:** 7th event at HB #0103, watch for 8th (broker housekeeping accelerating).
+
+## Decision
+**HOLD_QUIET — 53rd silent streak (NEW RECORD).** All triggers SAFE per L#14+L#22+L#25+L#35+L#37+L#66+L#81+L#118+L#156+L#172+L#220+L#222+L#231+L#234+L#237-L#238+L#243+L#244+L#246-L#257+L#258+L#259+L#260+L#261+L#262+L#263. Bot CALM 20h38m+ GENUINE NEW RECORD, both pos GREEN (BTC +1.47%, ETH +1.61%), SL buffers SAFE >5% (BTC ~5.72% / ETH ~5.88%), notional SAFE 40.40%, Telegram recovered aber kein Notfall (silent dominant: kein Crash, kein sizing-bug, kein SL breach, MTM noise normal, BTC+ETH both rallied). **BOTH POS IN TP ZONE eligible** per L#26 partial-close 33% — no trigger yet, watch next HBs. L#263 reclass routine, not alertable.
+
+Nächster HB @ ~15:43 UTC (So 17:43 Berlin) — Nachmittag wake-window sustained, bot CALM 20h+ approach 21h mark, watch ETH entry aging to 24h mark @ 18:35 UTC (~3h22m away).

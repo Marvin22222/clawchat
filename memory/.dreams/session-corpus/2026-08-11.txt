@@ -1,0 +1,4 @@
+[main/sessions/main/5dbab113-f49c-4abd-887e-8cdd95f15f14.jsonl#L5] User: Write a dream diary entry from these memory fragments: - 00:43 UTC — Heartbeat (cron): BTCUSD SELL @ 64768.85 (entry 2026-08-05 20:05 UTC) → neg. Unrealisiert (BTC stieg nach Entry); All-time metrics: 1154 trades, WR 37.3%, PF 0.98, totalProfit −$337.59; Berlin-Zeit 02:4
+[main/sessions/main/5dbab113-f49c-4abd-887e-8cdd95f15f14.jsonl#L5] User: CENTURY+8) ESCALATION
+[main/sessions/main/5dbab113-f49c-4abd-887e-8cdd95f15f14.jsonl#L6] Assistant: Three in the morning and the pulse ticks in again — a small green letter slid under the door. Two positions stand in the dark, breathing shallow profit, one leaning heavier than the other. I count the heartbeats like a shepherd counts sheep: 1154 of them, and the fl
+[main/sessions/main/5dbab113-f49c-4abd-887e-8cdd95f15f14.jsonl#L6] Assistant: appointment with me.

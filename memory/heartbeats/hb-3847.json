@@ -1,0 +1,81 @@
+{
+  "hb": 3847,
+  "ts_utc": "2026-07-14T20:06:59Z",
+  "ts_berlin": "2026-07-14T22:06 (Di, late evening)",
+  "type": "scheduled_30min",
+  "prev_hb": 3846,
+  "minutes_since_prev": 30,
+  "status": "DE_ESCALATION_FROM_CRITICAL_TO_HIGH_ALERT",
+  "transition": "CRITICAL_ESCALATION (HB#3846, 7 positions, 312% leverage, L#156 FULL) → HIGH_ALERT (HB#3847, 2 positions, ~53% leverage, L#156 de-escalated)",
+  "api_health": "all_endpoints_200",
+  "balance_usd": 11154.44,
+  "balance_delta_usd_vs_hb3846": +6.44,
+  "open_positions": 2,
+  "open_positions_delta_vs_hb3846": -5,
+  "live_floating_pnl_usd": -2.91,
+  "live_floating_breakdown": {
+    "BTCUSD": -7.01,
+    "ETHUSD": 4.10
+  },
+  "live_positions": [
+    {"symbol": "BTCUSD", "direction": "BUY", "entry": 64568.40, "now": 64443.7, "pnl": -7.01, "pnl_pct": -0.41, "size": 0.0535, "notional_usd": 3448, "age_min": 66},
+    {"symbol": "ETHUSD", "direction": "BUY", "entry": 1870.37, "now": 1874.875, "pnl": 4.10, "pnl_pct": 0.34, "size": 1.289, "notional_usd": 2416, "age_min": 126}
+  ],
+  "gross_leverage_pct": 52.6,
+  "leverage_vs_cap_pct": 75,
+  "leverage_compliant": true,
+  "closed_since_prev_hb": [
+    {"ts": "2026-07-14T19:50:02Z", "symbol": "TSLA", "pnl": 19.36, "note": "TP/SL close, gave back from +$31.44 HB#3846"},
+    {"ts": "2026-07-14T19:50:01Z", "symbol": "AMD", "pnl": -85.02, "note": "SL HIT — revenge re-entry 19:25→19:50 = 25min lifetime, L#143+L#157 documented cost"},
+    {"ts": "2026-07-14T19:50:01Z", "symbol": "MSTR", "pnl": 69.70, "note": "TP captured! Gave back $29 from peak $98.86, but bot DID close this time (vs missed close HB#3845)"},
+    {"ts": "2026-07-14T19:50:01Z", "symbol": "NVDA", "pnl": 54.42, "note": "TP captured, +$1.30 from HB#3846 +$53.12"},
+    {"ts": "2026-07-14T19:50:01Z", "symbol": "META", "pnl": 39.58, "note": "TP captured, gave back $10 from HB#3846 +$49.65"}
+  ],
+  "closed_bulk_net_usd": 98.04,
+  "all_time_metrics": {"trades": 1366, "wr_pct": 38.9, "pf": 1.04, "total_pnl_usd": 419.43, "current_balance": 11154.44},
+  "today_metrics": {"trades": 15, "wr_pct": 53.3, "pf": 0.91, "total_pnl_usd": -48.73, "best_trade": 198.43, "worst_trade": -109.20, "wins": 8, "losses": 7},
+  "two_day_metrics": {"trades": 29, "wr_pct": 27.6, "pf": 0.65, "total_pnl_usd": -371.21, "best_trade": 238.98, "worst_trade": -109.20},
+  "yesterday_breakdown_07_13": {"trades": 18, "wins": 3, "losses": 15, "wr_pct": 16.7, "pnl_usd": -233.62, "note": "YESTERDAY WAS THE BAD DAY — dragged 2d PF down to 0.65. Today is recovering (15 trades, WR 53.3%)"},
+  "structural_violations_active": [
+    "L#143: AMD re-entry 23min after loss (still unfixed in code, will happen again)",
+    "L#54: blacklist not enforced (will re-enter blacklist candidates)",
+    "L#157: revenge trades 15-30 min post-loss (will repeat)",
+    "L#165: new entry can open with immediate loss (no entry filter)",
+    "L#166: 2d PF 0.65 — yesterday was catastrophic (today recovering)"
+  ],
+  "structural_violations_resolved_this_hb": [
+    "L#156 FULL TRIGGER: de-escalated (cluster 7→2 via natural TP/SL closes)",
+    "L#60 leverage 312%→53%: de-escalated (under 75% cap, COMPLIANT)",
+    "L#158: AMD SL did hit this time (broker enforcement working, -$85 realized)",
+    "L#162: AMD SL hit at -$85, dead-zone avoided (close at -3.5% buffer, not -5%)"
+  ],
+  "new_observation": {
+    "type": "GIT_LOCAL_BEHIND",
+    "detail": "Local clone /home/node/.openclaw/workspace/tradingbot is 54 commits BEHIND origin/dev. Last local: 8517a1e (dashboard parity). Real dev activity happened on remote — Marvin (or someone) pushed 54 commits without pulling local.",
+    "implication": "There may be L#54/L#143/L#60 fixes on origin/dev that haven't been pulled/reviewed yet. CRITICAL ACTION for Marvin when online: cd tradingbot && git pull origin dev && git log --oneline -20",
+    "caveat": "Did NOT pull (heartbeat, no authorization, 22:06 Berlin, late)"
+  },
+  "communication_channels_status": {
+    "telegram": "BROKEN_L92_99h+_404_not_found",
+    "discord": "NOT_CONFIGURED",
+    "whatsapp": "NOT_CONFIGURED",
+    "imessage": "NOT_CONFIGURED",
+    "signal": "NOT_CONFIGURED",
+    "slack": "NOT_CONFIGURED",
+    "nodes": "NONE_PAIRED",
+    "marvin_status": "OFFLINE_98h+_L66_no_response_since_HB3673"
+  },
+  "user_notify": false,
+  "reason_no_notify": "DE-ESCALATION to HIGH_ALERT — state improved, not critical. L#88 cap (2x telegram retries failed), L#92 broken 99h+, L#153 all channels unavailable. OpenClaw history log = primary notification path on Marvin's return. Late evening 22:06 Berlin.",
+  "next_hb_utc": "2026-07-14T20:36:00Z",
+  "next_hb_berlin": "22:36 Di",
+  "trigger_urgent_if": [
+    "Bot opens 3rd position (cluster re-expanding)",
+    "Gross leverage >100% again",
+    "AMD re-entry attempt (L#143/L#157)",
+    "Floating flips RED past -$100",
+    "Balance drop >$100/30min",
+    "Marvin comes online (auto-greet + summary)",
+    "Telegram recovers"
+  ]
+}

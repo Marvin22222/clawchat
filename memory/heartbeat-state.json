@@ -1,95 +1,16 @@
 {
-  "lastHb": 4332,
-  "lastHbTime": "2026-08-22T00:13:00Z",
-  "state": "HEALTHY-1POS-BTC-BUY-2H08MIN-FLIPPED-GREEN-TO-RED-MICRO-1H-BTC-DROP-674",
-  "decision": "SILENT",
-  "bal": 8673.96,
-  "openPositions": 1,
-  "livePosWR": "0G/1R (0%) — bot BTC BUY 2h08min -$7.15 RED micro ⚠️⚠️ FLIPPED from #4331 +$1.31 GREEN in 1h due to BTC spot -$674.30 / -0.86% SELL-FAV",
-  "equity": 8666.81,
-  "gapTo9K": -333.19,
-  "gapTo10KStart": -1333.19,
-  "pctBelow10K": -13.33,
-  "notional": 1183.31,
-  "notionalPctBal": 13.64,
-  "lev": 0.1364,
-  "marginLevel": "~1465%",
-  "marginUsedUsd": 591.66,
-  "floating": -7.15,
-  "positions": {
-    "BTCUSD": {
-      "direction": "BUY",
-      "size": 0.0151,
-      "entry": 78364.9,
-      "current": 77837.05,
-      "pnl_usd": -7.15,
-      "pnl_pct": -1.208,
-      "age_min": 128,
-      "notional": 1183.31,
-      "pct_bal": 13.64,
-      "sl_buffer_usd": 3390.40,
-      "sl_buffer_pct": 4.33,
-      "sl_trigger": 74446.65,
-      "sl_buffer_status": "BELOW 5% barrier by -0.67pp ⚠️⚠️⚠️ NARROWED -1.06pp in 1h, still NOT IMMINENT +4.33% / +$3,390 room"
-    }
+  "lastChecks": {
+    "tradingbot": 1787717580,
+    "email": null,
+    "calendar": null,
+    "weather": 1787652848,
+    "social": null
   },
-  "lastClosure": {
-    "symbol": "BTCUSD",
-    "direction": "SELL",
-    "pnl_eur": -7.08,
-    "close_ts": "2026-08-21T13:49:57.327Z",
-    "dealRef": "136709340880230",
-    "hold_duration_min": 129,
-    "entry": 76979.05,
-    "exit_estimated": 77486.0,
-    "note": "BTC SELL closed at -€7.08 RED micro, bot autonomous close after 2h09min hold (10h24min ago)"
-  },
-  "allTimePnL_usd": -1616.45,
-  "allTimeTrades": 1072,
-  "allTimeWins": 398,
-  "allTimeLosses": 673,
-  "allTimePF": 0.9,
-  "allTimeWR": 37.1,
-  "day1PnL_eur": 108.25,
-  "day1Trades": 8,
-  "day1PF": 3.62,
-  "day1WR": 62.5,
-  "day1Wins": 5,
-  "day1Losses": 3,
-  "day2PnL_eur": -211.58,
-  "day2Trades": 26,
-  "day2PF": 0.52,
-  "day2WR": 30.8,
-  "day2Wins": 8,
-  "day2Losses": 18,
-  "btcSpot": {
-    "kraken": 77840.50,
-    "coingecko": 77913.00,
-    "delta_kraken_cg": -72.50,
-    "delta_1h": -674.30,
-    "delta_1h_pct": -0.86,
-    "delta_1h_note": "BTC -$674.30 / -0.86% SELL-FAV in 1h ⚠️⚠️⚠️ — largest 1h drop since #4331 re-engagement"
-  },
-  "ethSpot": {
-    "kraken": 2498.35,
-    "coingecko": 2504.09,
-    "delta_kraken_cg": -5.74,
-    "delta_1h": -22.95,
-    "delta_1h_pct": -0.91,
-    "delta_1h_note": "ETH -$22.95 / -0.91% SELL-FAV in 1h ⚠️ (no ETH open position)"
-  },
-  "nextHbEstimate": "2026-08-22T01:13:00Z",
-  "silentRulesActive": {
-    "L262_notify_blackout": true,
-    "L262_blackout_note": "23:00-08:00 Berlin ACTIVE 3h13min in (00:13 UTC = 02:13 Berlin Saturday-very-very-early-morning) — SILENT default per L#262",
-    "L66_marvin_offline_30d": true,
-    "L153_channels_broken_30d": true
-  },
-  "stateChange": {
-    "from": "#4331 23:13 UTC: 1G/0R +$1.31 GREEN micro BTC BUY 1h08min, SL buffer +5.39%, BAL $8,682.43",
-    "to": "#4332 00:13 UTC: 0G/1R -$7.15 RED micro BTC BUY 2h08min, SL buffer +4.33% ⚠️⚠️⚠️, BAL $8,673.96",
-    "flip": "STATE FLIP ⚠️⚠️⚠️: BTC BUY position FLIPPED GREEN→RED in 1h due to BTC spot -$674.30 / -0.86% SELL-FAV. SL buffer narrowed -1.06pp from +5.39% to +4.33% (now BELOW 5% barrier by -0.67pp but still +$3,390 / +4.33% NOT IMMINENT). Live WR 1G/0R → 0G/1R FLIPPED to 0% GREEN. Equity -$16.93 RED micro ℹ️. Gap to $9K -$15.62 wider RED micro ℹ️.",
-    "decision": "🤐 SILENT — STATE FLIP is concerning but NOT critical. SL still +$3,390 / +4.33% room. Position small 13.64% bal. LEV 0.136x ULTRA-LOW ✅✅✅⚡⚡⚡. MARGIN ~1,465% ULTRA-HEALTHY+ ✅✅⚡⚡⚡. MAX SL RISK 0.68% bal ULTRA-LOW ✅✅✅✅✅. Cross-ref ALL aligned ✅✅✅✅. Day-1 STRONG GREEN +€108.25 PF 3.62 ✅✅✅. Bot autonomous. Notify-Blackout ACTIVE 3h13min. Marvin offline EXT. Channels broken EXT. Bot has time to react or BTC bounce back."
-  },
-  "notes": "HB #4332 00:13 UTC. STATE FLIP ⚠️⚠️⚠️: BTC BUY 0.0151 @ $78,364.90 2h08min old, FLIPPED +$1.31 GREEN → -$7.15 RED in 1h due to BTC spot $78,514.80 → $77,840.50 = -$674.30 / -0.86% SELL-FAV ⚠️⚠️⚠️. BAL $8,673.96 (-$8.47 RED micro ℹ️). Live WR 0G/1R (0%) FLIPPED ⚠️⚠️⚠️. /metrics UNCH 1,072T -$1,616.45 PF 0.90. Day-1 +€108.25 PF 3.62 5W/3L STRONG stable. Day-2 26T -€211.58 PF 0.52 8W/18L RED ℹ️ NATURAL window drift -1T -1W (1 winner ~+€6.69 aged out). LEV 0.1364x ULTRA-LOW, MARGIN ~1,465% ULTRA-HEALTHY+, MAX SL RISK 0.68% bal ULTRA-LOW, SL buffer BTC +4.33% NARROWED -1.06pp ⚠️⚠️⚠️ (BELOW 5% barrier by -0.67pp but still NOT IMMINENT +$3,390 / +4.33% room). Cross-ref PERFECT: BTC Kraken $77,840.50 vs bot $77,837.05 = -$3.45 ✅✅✅✅. BTC CG $77,913 = -$75.95 ✅✅ NORMAL. ETH Kraken $2,498.35, ETH CG $2,504.09 (no ETH pos). 1H BTC SELL-FAV DROP ⚠️⚠️⚠️ — largest 1h move since #4331 re-engagement. Bot idle 1h. Saturday-very-very-early-morning low-vol session NOT typical. Notify-Blackout ACTIVE 3h13min, Marvin offline 30d+ EXT, channels broken 30d+ EXT. SILENT — STATE FLIP ⚠️⚠️⚠️ but not critical."
+  "lastHeartbeat": "2026-08-26T04:13:15Z",
+  "tradingbot": {
+    "status": "ok",
+    "balance": 8522.87,
+    "openPositions": 2,
+    "notes": "HB #4467 — 59min post #4466 (cron slipped vs 30min target ~60min cadence); 06:13 Berlin Mi-Nacht, notify blackout ACTIVE 1h47 remaining (ends 08:00 Berlin/06:00 UTC), L#66/L#153 EXT. State CROSSED-DIVERGENT-STABILIZING → CROSSED-DIVERGENT-DEEPER-ETH-LEG ⚠️⚠️⚠️. BTC BUY 0.0156 @ $78,527.40 current $79,005.60, +$6.06 GREEN (+0.989%) [-$0.70 micro wobble 60min, BTC drifted slightly per Kraken SELL-FAV/CG BUY-FAV divergent micro within normal spread]; ETH SELL 0.733 @ $2,446.98 current $2,465.595, -$12.25 RED (-1.366%) ⚠️⚠️⚠️ [-$1.91 RED widened 60min, ETH bounced +$3.04/+0.123% CONSISTENT 4/4 against SELL thesis]. Net floating -$6.19 RED WIDENED -$2.61, balance $8,522.87 (-$2.61), estimated equity $8,516.68 (gap -$483.32 to $9K WIDENED -$5.22, -$1,483.32/-14.83% to $10K DEGRADED -0.05pp), leverage 0.3565x ULTRA-LOW, max SL risk $54.33/0.638% balance. BTC 5%-ref buffer +5.609% ABOVE barrier (-0.067pp micro-narrowed, MASSIVE $4,405 cushion COMFORTABLE); ETH 5%-ref buffer +4.239% BELOW barrier (-0.125pp DETERIORATED, MASSIVE $104 cushion). BTC 1.8%-ref buffer +$1,891.69/+2.394% / ETH 1.8%-ref buffer +$25.445/+1.032% (ETH narrowed -$25.92 60min, getting closer to 1.8% barrier but still MASSIVE). 1/2 5%-ref SL buffers ABOVE barrier (BTC only UNCH). Absolute cushion MASSIVE BTC $4,405 / ETH $104 above hard SL, NO SL imminent. 4/4 Kraken/CG cross-references PERFECT/NORMAL (BTC Kraken -$10.40/-0.013% PERFECT + BTC CG -$108.40/-0.137% NORMAL + ETH Kraken -$0.285/-0.012% PERFECT + ETH CG -$2.515/-0.102% NORMAL). Margin level ~14,180% ULTRA-HEALTHY+ (notional 35.66% balance, ~97% cash). 59min market drift: BTC Kraken -$36.40/-0.046% SELL-FAV micro + BTC CG +$55/+0.070% BUY-FAV divergent micro within spread; ETH Kraken +$3.21/+0.130% / CG +$5.31/+0.216% BUY-FAV CONSISTENT 4/4 (ETH bouncing, against SELL thesis). /metrics 1,087T -$1,800.62 PF 0.90 WR 36.4% 396W/690L [-1T -1L L#73 reconciliation +$5.95 BENIGN phantom losing trade removed]. /closed-trades?days=1 20T -€38.05 PF 0.86 WR 25.0% 5W/15L [-1T NATURAL roll-off +€12.57 winner aged out, PF IMPROVED 0.83→0.86, WR IMPROVED 21.7%→25.0%]. 24h context BTC ~-1.93% to -2.20% RED / ETH ~-1.71% to -1.95% RED. SILENT."
+  }
 }
