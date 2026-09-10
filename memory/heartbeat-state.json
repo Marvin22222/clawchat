@@ -1,77 +1,44 @@
 {
   "lastChecks": {
-    "tradingbot_api": 1787935984,
-    "kraken_cross_ref": 1787935984,
-    "coingecko_cross_ref": 1787935984,
-    "tradingbot_dashboard_health": 1787935984,
-    "bot_state_review": 1787935984,
-    "memory_write": 1787935984
+    "tradingBot": 1789008218,
+    "kraken": 1789008218,
+    "coingecko": 1789008218,
+    "gitStatus": 1789008218
   },
-  "lastHeartbeat": 1787935984,
-  "hbNumber": 4567,
-  "decision": "SILENT (no audible channel - L#153 channels broken 30d+ EXT + L#66 Marvin offline 47d+ EXT)",
-  "tradingbot": {
-    "status": "ok",
-    "balance": 8404.32,
-    "openPositions": 0,
-    "notes": "HB #4567 — 2026-08-28 17:13 UTC. Bot STILL FLAT (0 pos) 3h11m+ post defensive flatten. Balance UNCH $8,404.32. Market drop CONTINUES: BTC -3.38%/24h (Kraken $77,942.50), ETH -3.38%/24h (Kraken $2,443.72). 24h Kraken lows BTC $76,853/ETH $2,406 both TESTED during session. 30min micro bounce +$84.70 BTC/+0.109%, +$3.79 ETH/+0.155% off session lows. MAX cumulative defensive flatten savings ~$89.62 at session lows (current ~$45.69 due to bounce). SILENT (L#153 channels broken 30d+ EXT + L#66 Marvin offline 47d+ EXT)."
+  "lastHB": "5078",
+  "lastHBTime": "2026-09-10T02:43:00Z",
+  "nextHBExpected": "5079",
+  "notifyBlackout": {
+    "L262_Telegram_Broken": "EXT (30d+)",
+    "L66_NoAudibleChannels": "ACTIVE"
   },
-  "lastHB": "#4567",
-  "lastHButc": "2026-08-28T17:13:00Z",
-  "lastHBberlin": "2026-08-28T19:13:00+02:00",
-  "blackoutActive": false,
-  "blackoutRemainingMin": 0,
-  "blackoutEndsUtc": "2026-08-28T06:00:00Z",
-  "audibleWindowActive": true,
-  "audibleWindowNote": "L#262 blackout ended 06:00 UTC (11h13min ago). Window ACTIVE. BUT L#153 channels broken 30d+ EXT = no audible delivery path. SILENT despite resolved state.",
-  "silentReason": "Bot flat 3h11m+ confirmed ✅ + closures fully absorbed ✅ + MAJOR market drop CONTINUING (BTC -3.38%/24h, ETH -3.38%/24h, 24h Kraken lows both tested) but bot has ZERO exposure ✅ + bot's defensive flatten MAX VALIDATED (max cumulative savings ~$89.62 at session lows, current ~$45.69 due to 30min micro bounce) ⚡⚡⚡⚡⚡ + 4/4 cross-refs PERFECT + bot discipline validated AGAIN. SILENT logging only (L#153 channels broken 30d+ EXT + L#66 Marvin offline 47d+ EXT). Bot autonomous.",
-  "nextAudibleWindowHB": "next post-channel-restore HB (deferred until L#153 channels restored) — will include full daily summary + defensive flatten event recap + major market drop recap (BTC -3.38%/24h, ETH -3.38%/24h) + max savings validation event",
-  "state": "✅ BOT-FLAT-3H11M+-MARKET-MAJOR-DROP-CONTINUING-MICRO-BOUNCE-DEFENSIVE-FLATTEN-MAX-VALIDATED",
-  "posCount": 0,
-  "floatingUsd": 0.0,
-  "balanceUsd": 8404.32,
-  "equityUsd": 8404.32,
-  "lev": 0.0,
-  "maxSlRiskUsd": 0,
-  "maxSlRiskPct": 0.0,
-  "slBuffers": {
-    "BTC": null,
-    "ETH": null
-  },
-  "cushions": {
-    "BTC": null,
-    "ETH": null
-  },
-  "crossRefs": "N/A (bot has 0 pos) — Kraken vs CG spreads PERFECT: BTC +0.1819%, ETH +0.0778%",
-  "cg24h": {
-    "BTC": -3.38,
-    "ETH": -3.38
-  },
-  "cg24hTrend": "BOTH RED STABLE — BTC -3.26% → -3.38% (-0.12pp ⚠️), ETH -3.57% → -3.38% (+0.19pp ✅ narrowed). Market drop CONTINUING, both 24h-RED around -3.4%.",
-  "30minDelta": {
-    "BTC": "FLAT (bot has 0 pos) — MARKET: +$84.70/+0.109% GREEN micro bounce ℹ️ off session low $77,857.80",
-    "ETH": "FLAT (bot has 0 pos) — MARKET: +$3.79/+0.155% GREEN micro bounce ℹ️ off session low $2,439.93"
-  },
-  "floatingFlippedRed": false,
-  "btcCgFlippedGreen": false,
-  "ethSlFlippedAbove": false,
-  "newClosedTrades": "NONE — bot FLAT 3h11m+, no closures since 14:02-14:05 defensive flatten",
-  "majorEvent": true,
-  "majorEventNote": "MAJOR MARKET DROP CONTINUING — BTC -3.38%/24h, ETH -3.38%/24h, 24h Kraken lows BTC $76,853 / ETH $2,406 BOTH TESTED during session. 30min micro bounce off session lows. Bot's defensive flatten at 14:02-14:05 was BRILLIANT — MAX cumulative savings ~$89.62 at session lows (current ~$45.69 due to bounce). Bot FLAT = NO exposure = safe. SILENT logging only.",
-  "marketData": {
-    "btcKraken": 77942.50,
-    "btcCg": 77801,
-    "ethKraken": 2443.72,
-    "ethCg": 2441.82,
-    "btc30minDelta": 84.70,
-    "btc30minPct": 0.109,
-    "eth30minDelta": 3.79,
-    "eth30minPct": 0.155,
-    "btc24hHigh": 81461.00,
-    "btc24hLow": 76853.00,
-    "btc24hOpen": 80265.90,
-    "eth24hHigh": 2534.50,
-    "eth24hLow": 2406.16,
-    "eth24hOpen": 2512.02
+  "deepNightMandate": "SILENT-LOG",
+  "currentState": {
+    "openPositions": 2,
+    "liveWinRate": 50.0,
+    "winningOpen": 1,
+    "losingOpen": 1,
+    "unrealizedPnl": 4.13,
+    "balance": 8534.29,
+    "btcReentry": {
+      "pnl": -11.37,
+      "pnlPercent": -1.036,
+      "L154_7_fired": true,
+      "recoveryCycle": 5,
+      "deepeningRatePerHour": "RECOVERING",
+      "delta30min": 5.61
+    },
+    "ethSell": {
+      "pnl": 15.50,
+      "pnlPercent": 1.265,
+      "bestPerformer": true,
+      "delta30min": -7.38
+    },
+    "cgGlobalBuffer": 1.256,
+    "cgNarrowingTrend": "REVERSED_IMPROVING",
+    "cgDelta30min": 0.241,
+    "L154_fires": ["#7_BTC_reentry_carrying_recovering"],
+    "L154_watching": [],
+    "L154_clear": ["#6_CG_global_buffer_now_1.256pp_above_critical"]
   }
 }
