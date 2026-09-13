@@ -1,145 +1,104 @@
-## HB #4515 (LATEST) — 2026-08-27 13:13 UTC
+# SESSION-STATE.md - HOT RAM (WAL Protocol)
 
-🟢⚡⚡⚡ **BOT-PROFIT-TAKE-BTC-REEN-PAIR-ATOMIC-FRESH-ENTRIES-RED-MICRO-TIGHT-SL ✅⚡⚡⚡⚠️ℹ️ — 90MIN POST #4514 (11:43 UTC) — OLD BTC BUY 0.0221 @ $78,309.85 CLOSED 11:51:03 UTC FOR +€18.87 EUR GREEN ✅⚡⚡⚡ (~$20.76 USD) BOT LOCKED IN PROFITS — NEW BTC BUY 0.0206 @ $79,534.35 OPENED 12:15:17 UTC (58MIN OLD) -$3.42 RED -0.417% [SMALLER SIZE -7% HIGHER ENTRY +1.88%] — NEW ETH BUY 0.654 @ $2,506.98 OPENED 12:15:18 UTC ATOMIC 1-SECOND LATER (58MIN OLD) -$5.42 RED -0.661% [BREAKOUT-RIDE PAIR] ⚡⚡⚡ — POS COUNT 1 → 2 ⚡⚡⚡ — LIVE POS WR 1G/0R (100%) → 0G/2R (0%) ⚠️ NEW [FRESH ENTRIES MICRO PULLBACK] — /metrics 1,076T -$1,995.54 → 1,075T -$1,974.41 [+1T -$21.13 GREEN SWING BTC CLOSURE AGGREGATED] ⚡⚡⚡ — /closed-trades?days=1 12T -€166.65 → 12T -€140.58 [+€18.87 BTC CLOSURE ADDED +€26.07 GREEN SWING, WR 33.3% → 41.7% PF 0.57 → 0.63 IMPROVED] ⚡⚡⚡ — 4/4 CROSS-REFS PERFECT/NORMAL ✅✅✅✅ BROKER FEED OPTIMAL ✅✅✅✅ — 24H CG BOTH STILL GREEN POST-BREAKOUT IMPROVED: BTC +1.64% [+0.40pp] / ETH +2.20% [+0.51pp] ✅✅⚡⚡⚡ — LEV 0.3913x ULTRA-LOW [+0.1814pp NEW PAIR, 13.04% OF 3X CAP L#60] ✅✅⚡⚡⚡ — MAX SL RISK $163.72 / 1.960% BAL ULTRA-LOW [+89% BUT STILL ULTRA-LOW] ✅✅✅ — BTC SL BUFFER +5.039% JUST +0.039pp ABOVE BARRIER ⚠️ℹ️ [-1.736pp NARROWED FROM #4514 +6.775% HIGHER ENTRY] / ETH SL BUFFER +4.893% JUST -0.107pp BELOW BARRIER ⚠️ℹ️ [1/2 JUST ABOVE + 1/2 JUST BELOW TIGHT CONTEXT] — 61% CASH AVAILABLE $5,084.95 IDLE ✅✅ [REDUCED -18pp FROM 79%] — 7H13MIN POST L#262 BLACKOUT END**
+**Last Update:** Sun 2026-09-13 05:43 UTC (HB #5196 — RECONCILED vs #5195 04:43)
+**Status:** ⚠️ **1/8 L#154 TRIGGERS FIRED + L#386 FIRED ⚠️** (UNCH from #5195). L#154#8 ETH SL STILL FIRED (-$7.25, **+$1.33 IMPROVED ✅**). L#386 ETH -$10 STILL FIRED (-$7.25, **+$1.33 IMPROVED ✅ — buffer EXPANDED $1.42 → $2.75 ✅✅**). L#154#6 CG buffer RECOVERED +0.118pp to 1.620pp ✅✅ (moved AWAY from L#352 line). **L#154#7 BTC SELL BUFFER NARROWED to $0.76** (was $2.41 #5195) — closest to trigger since position opened.
 
-- **Live API:** `/health` 200 ✅ | `/trades` count=**2** (was 1) ⚡⚡⚡ [BTC BUY 0.0206 @ $79,534.35 **58min old** -$3.42 RED -0.417% ⚠️ℹ️ FRESH, ETH BUY 0.654 @ $2,506.98 **58min old** -$5.42 RED -0.661% ⚠️ℹ️ FRESH] | `/balance` **$8,353.71** (-$10.82 RED 90min ⚠️ℹ️) | `/metrics` **1,075T -$1,974.41 PF 0.89 WR 35.9% 386W/688L [+1T -$21.13 GREEN swing vs #4514 1,076T -$1,995.54 ✅⚡⚡⚡ BTC CLOSURE AGGREGATED]** | `/closed-trades?days=1` **12T -€140.58 PF 0.63 WR 41.7% 5W/7L [+€18.87 BTC closure added, +€26.07 GREEN swing vs #4514 12T -€166.65 ✅⚡⚡⚡]**
-- **🚨 STATE CHANGE — BOT PROFIT-TOOK OLD BTC + ATOMIC RE-ENTERED BTC+ETH ⚡⚡⚡:** OLD BTC BUY 0.0221 @ $78,309.85 CLOSED at 11:51:03 UTC for **+€18.87 EUR GREEN ✅⚡** (index 0 of /closed-trades?days=1) — bot locked in 24h BTC profits ahead of EU pre-market breakout continuation ⚡⚡⚡ + atomically re-entered BTC + ETH at 12:15:17/18 UTC (1-second apart) to ride breakout continuation
-- **NEW BTC BUY 0.0206 @ $79,534.35:** 58min old, -$3.42 RED micro, SL trigger $75,557.63, buffer +5.039% JUST ABOVE barrier +0.039pp ⚠️ℹ️, cushion $3,808 MASSIVE, smaller size -7% than old
-- **NEW ETH BUY 0.654 @ $2,506.98:** 58min old, -$5.42 RED micro, SL trigger $2,381.63, buffer +4.893% JUST BELOW barrier -0.107pp ⚠️ℹ️, cushion $117 acceptable
-- **2 POS** (BTC + ETH pair fresh entries 58min) ⚠️⚡⚡⚡ | **FLOATING** **-$8.84 RED** [BTC -$3.42 + ETH -$5.42, vs #4514 +$20.88 = **-$29.72 RED swing** 90min ⚠️ℹ️] | **LIVE POS WR** **0G/2R (0%)** ⚠️ NEW [fresh entries micro pullback]
-- **EQ** **$8,344.87** (-$40.54 RED swing 90min ⚠️ℹ️) | Gap $9K **-$655.13 WIDENED -$40.54** ⚠️ℹ️ | Gap $10K **-16.55% WIDENED -0.40pp** ⚠️ℹ️
-- **LEV** **0.3913x ULTRA-LOW** ✅✅⚡⚡⚡ (13.04% of 3x cap L#60, +0.1814pp NEW PAIR) | Notional **$3,268.76** (BTC $1,634.94 + ETH $1,633.82)
-- **Max SL risk** **$163.72 / 1.960% bal ULTRA-LOW** ✅✅✅ [+89% from #4514 $86.53 but still ultra-low]
-- **SL Buffers TIGHT ⚠️ℹ️:** BTC **+5.039%** ⚠️ℹ️ JUST ABOVE +0.039pp [NARROWED -1.736pp from #4514 +6.775% — higher entry $79,534.35 vs old $78,309.85] | ETH **+4.893%** ⚠️ℹ️ JUST BELOW -0.107pp [fresh entry] | **1/2 JUST ABOVE + 1/2 JUST BELOW** ⚠️ℹ️ | Cushion BTC $3,808 MASSIVE ✅✅ / ETH $117 acceptable
-- **SL buffer formula verified:** BTC = (79,365.95 / ((79,534.35 × 0.95)) - 1) × 100 = (79,365.95 / 75,557.6325 - 1) × 100 = 5.039% ✅✅ | ETH = (2,498.195 / (2,506.98 × 0.95) - 1) × 100 = (2,498.195 / 2,381.631 - 1) × 100 = 4.893% ✅✅
-- **Cross-Refs 4/4 PERFECT/NORMAL ✅✅✅✅:** BTC Kraken +$2.35/+0.0030% PERFECT ✅✅✅✅ + BTC CG +$63.95/+0.0807% NORMAL ✅✅ + ETH Kraken +$0.305/+0.0122% PERFECT ✅✅✅✅ + ETH CG +$0.495/+0.0198% PERFECT ✅✅ — broker feed PERFECTLY aligned
-- **24h CG BOTH STILL GREEN IMPROVED ✅✅⚡⚡⚡:** BTC **+1.64% GREEN** [+0.40pp from #4514 +1.24%] | ETH **+2.20% GREEN** [+0.51pp from #4514 +1.69%] — breakout continuation, ETH leading by +0.56pp
-- **90min Drift 4/4 SELL-FAV CONSISTENT (bot + Kraken):** BTC bot -0.419% + ETH bot -1.054% + BTC krk -0.423% + ETH krk -1.069% — broker tracks spot 1:1
-- **Cash:** 61% available $5,084.95 IDLE ✅✅ [reduced -18pp from 79% at #4514 because of new pair]
-- **State:** **BOT-PROFIT-TAKE-BTC-REEN-PAIR-ATOMIC-FRESH-ENTRIES-RED-MICRO-TIGHT-SL-BUFFERS 🟢⚡⚡⚡⚠️ℹ️** — bot locked +€18.87 GREEN profit on OLD BTC 24h hold, atomically re-entered BTC+ETH at higher levels (12:15:17/18 UTC) to ride breakout continuation, fresh pair currently RED micro 58min in pullback, SL buffers TIGHT (BTC +0.039pp above / ETH -0.107pp below barrier)
-- **Decision: 🤐 SILENT** — Do-Vormittag Berlin 15:13 Thursday-afternoon, **L#262 Notify-Blackout EXPIRED 7h13min ago** ✅ (window technically OPEN), **L#66 Marvin offline 47d+ EXT** ✅ + **L#153 channels broken 30d+ EXT** ✅ (no notify path anyway), bot autonomous per strategy, TIGHT SL buffers are WATCH flag but max SL risk ULTRA-LOW 1.96% bal + breakout context INTACT (24h CG both GREEN, broker feed PERFECT, bot discipline proven at #4511 ETH cut) = NO URGENT HUMAN ACTION REQUIRED ✅✅✅⚡⚡⚡⚠️ℹ️
+## Quick Context
+- **Time:** Sun 2026-09-13 05:43 UTC = 07:43 Berlin (Sun-EARLY-MORNING, NOTIFY-BLACKOUT ✅)
+- **Mode:** Cron-event heartbeat (silent-log L#262/L#66 EXT, Telegram broken 30d+)
+- **User:** Marvin Schwab (in Beziehung, Albstadt-Alzenau, Bayern) — likely asleep Sun-EARLY-MORNING / weekend sleep-in / may be waking
+- **Trading bot:** Running on IONOS VPS (8GB RAM, Docker)
+  - URL: https://tradingbot.marvinschwab.de
+  - GitHub: Marvin22222/tradingbot (branch: dev, HEAD a51e05f5e12241aaccdac4cba60b602a00401733, ~65h no commits)
 
----
+## Current State (HB #5196 RECONCILED vs #5195 04:43)
+- **Balance:** $8,404.25 (-$0.34 vs #5195 $8,404.59 ⚠️)
+- **Open positions:** 2 (ETHUSD BUY -$7.25 ✅, BTCUSD SELL -$4.24 ⚠️) — BOTH RED ⚠️ (ETH IMPROVED +$1.33, BTC DETERIORATED -$1.65, NET -$0.32 ⚠️)
+- **Unrealized PnL:** -$11.49 (-$0.32 vs #5195 -$11.17 ⚠️ NET WORSE — BTC bleeding > ETH recovery)
+- **Live WR:** 0.0% UNCH (both positions RED)
+- **Realized all-time (overview):** 2084 trades / -$2,113.30 UNCH
+- **Realized all-time (metrics, L#232 EXT):** 901 trades / -$1,700.71 UNCH, counter drift gap $412.59 UNCH
+- **1/8 L#154 triggers FIRED + L#386 FIRED ⚠️** (UNCH from #5195)
 
-## HB #4514 (PREVIOUS) — 2026-08-27 11:43 UTC
+## Position Detail (HB #5196 vs #5195)
+- ✅🟡 **ETHUSD BUY:** -$7.25 / -1.257% margin (was -$8.58 #5195, **+$1.33 IMPROVED ✅**)
+  - entry $2,540.44, current bot $2,522.795 (was $2,519.385 #5195)
+  - **L#154#8 ETH SL STILL FIRED** — $2.25 past -$5 trigger (was $3.58 #5195, **-$1.33 IMPROVED ✅**).
+  - **L#386 ETH -$10 STILL FIRED** — $2.75 buffer (was $1.42 #5195, **+$1.33 EXPANDED ✅✅**). ETH bounce to $2,517.25 un-fires (currently $2,522.795 = $5.545 above).
+- ⚠️🟡 **BTCUSD SELL:** -$4.24 / -0.478% margin (was -$2.59 #5195, **-$1.65 DETERIORATED ⚠️**)
+  - entry $77,091.35, current bot $77,280.2 (BTC rose ~$83 from $77,196.7 #5195, hurting short)
+  - **L#154#7 BTC SELL >-$5 STILL UN-FIRED ⚠️** — $0.76 buffer to -$5 trigger (was $2.41 #5195, **-$1.65 NARROWED ⚠️**). BTC needs $84 UP to $77,364 to fire trigger. **First time buffer <$1.00 since position opened**.
 
-🟢⚡⚡⚡ **BTC-HOLDING-1POS-DOMINANT-GREEN-MICRO-PULLBACK ✅✅⚡⚡⚡ — 30MIN POST #4513 (11:13 UTC) — BTC BUY 23H13MIN +$20.88 GREEN (+1.206%) -$5.05 RED MICRO WOBBLE 30MIN ⚠️ℹ️ [BTC PULLBACK -$265.55/-0.333% SELL-FAV MICRO] — LIVE POS WR 1G/0R (100%) UNCH ✅✅⚡⚡⚡⚡ — 2/2 BTC CROSS-REFS PERFECT ✅✅✅✅ [BTC KRAKEN -$0.55/-0.0007% ESSENTIALLY EXACT + BTC CG +$20.75/+0.0261% PERFECT] BROKER FEED PERFECTLY ALIGNED ✅✅✅✅ — LEV 0.2099x ULTRA-LOW UNCH ✅✅⚡⚡⚡ (7.00% of 3x cap L#60) — MAX SL RISK $86.53 / 1.035% bal ULTRA-LOW UNCH ✅✅✅ — BTC SL BUFFER +6.775% ABOVE BARRIER +1.775pp NARROWED -0.357pp FROM #4513 +7.132%/+2.132pp [BTC PULLBACK] STILL STRONG ABOVE ✅✅⚡ — /metrics UNCH 1,076T -$1,995.54 ✅✅✅ — /closed-trades?days=1 UNCH 12T -€166.65 ✅✅✅ [ETH CLOSURE RANK #0 ⚡⚡⚡✅✅ — ARCHIVED] — 24H CG BOTH STILL GREEN POST-BREAKOUT: BTC +1.24% / ETH +1.69% ✅✅ — 79% CASH AVAILABLE $6,609.02 IDLE ✅✅ — MARGIN LEVEL ~9,553% ULTRA-HEALTHY+ ✅✅⚡⚡⚡ — 5H43MIN POST L#262 BLACKOUT END**
+## L#154 Trigger Status: ⚠️ 1/8 FIRED + L#386 FIRED ⚠️ (UNCH from #5195)
+1. ❌ Mass-close (none since 2026-09-11T13:48:52, ~39h54min ago)
+2. ❌ Protective exit
+3. ❌ SL fire (-8% PnL) (BTC -0.478%, ETH -1.257% — far below -8%)
+4. ❌ API fail (7/7 healthy)
+5. ❌ ±5% (CG BTC +0.066% GREEN, CG ETH +0.468% GREEN, CG global -3.380% — none near ±5%)
+6. ✅✅ **L#154#6 CG buffer RECOVERED 1.620pp** (was 1.502pp #5195, **+0.118pp RECOVERED ✅✅**). 0.120pp cushion above 1.5pp L#352 warning (60× cushion expansion from 0.002pp #5195). Still below 2.0pp safe zone but moving AWAY from warning.
+7. ⚠️ **L#154#7 BTC SELL >-$5 STILL UN-FIRED but BUFFER NARROWED** (was $2.41 #5195, now $0.76 ⚠️). BTC needs $84 UP to fire trigger. **CLOSEST TO TRIGGER since position opened**.
+8. ✅⚠️ **L#154#8 ETH SL STILL FIRED -$7.25** (was -$8.58 #5195, **+$1.33 IMPROVED ✅**). $2.25 past -$5 trigger (was $3.58 #5195).
+   - ⚠️ **L#386 ETH -$10 STILL FIRED -$7.25** (was -$8.58 #5195, **+$1.33 IMPROVED ✅**). $2.75 buffer (was $1.42 #5195 — **+$1.33 BUFFER EXPANDED ✅✅**).
 
-- **Live API:** `/health` 200 ✅ | `/trades` count=**1 UNCH** ✅ [BTC BUY 0.0221 @ $78,309.85 **23h13min** +$20.88 GREEN +1.206% ⚠️ℹ️ (-$5.05 RED micro wobble 30min)] | `/balance` **$8,364.53** (-$5.06 RED micro 30min ⚠️ℹ️) | `/metrics` **1,076T -$1,995.54 PF 0.89 WR 35.9% 386W/689L UNCH ✅✅✅** | `/closed-trades?days=1` **12T -€166.65 PF 0.57 WR 33.3% 4W/8L UNCH ✅✅✅** — ETH closure IS rank #0 in list (2026-08-27T10:14:18.136 -€13.11 RED) ⚡⚡⚡✅✅
-- **✅ ETH CLOSURE CONFIRMED IN /closed-trades?days=1 ⚡⚡⚡✅✅:** Index 0 of list = ETHUSD 2026-08-27T10:14:18.136 -€13.11 RED ✅✅⚡⚡⚡ + Index 1 = ETHUSD 2026-08-27T09:25:41.002 +€59.32 GREEN (OLD ETH profit-take) — **NET pair trade +€46.21 GREEN ARCHIVED** ✅✅⚡⚡⚡
-- **1 POS UNCH** (BTC 23h13min) ✅✅ | **FLOATING** **+$20.88 GREEN** [BTC only, -$5.05 RED micro wobble 30min ⚠️ℹ️] | **LIVE POS WR** **1G/0R (100%)** UNCH ✅✅⚡⚡⚡⚡
-- **EQ** **$8,385.41** (-$10.11 RED micro pullback 30min ⚠️ℹ️) | Gap $9K **-$614.59 WIDENED -$10.11** ⚠️ℹ️ | Gap $10K **-16.15% WIDENED -0.11pp** ⚠️ℹ️
-- **LEV** **0.2099x ULTRA-LOW** ✅✅⚡⚡⚡ (7.00% of 3x cap L#60, basically UNCH from #4513 0.2104x) | Notional **$1,755.51** (BTC only, 20.99% bal)
-- **Max SL risk** **$86.53 / 1.035% bal ULTRA-LOW** ✅✅✅ UNCH from #4513 $86.53 / 1.034% bal
-- **SL Buffers:** BTC **+6.775%** ✅✅⚡ ABOVE +1.775pp [NARROWED -0.357pp 30min from #4513 +7.132%/+2.132pp — BTC pullback -$265.55/-0.333% SELL-FAV micro] | **1/1 STRONG ABOVE** ✅✅⚡ | Cushion BTC **$5,040** MASSIVE ✅✅✅
-- **SL buffer formula verified:** `(current/SL_trigger - 1) * 100 = 79,434.75/74,394.36 - 1 = 6.775%` ✅✅ [formula matches prior HBs e.g. #4513 expected 7.132% from $79,700.30/$74,394.36-1]
-- **Cross-Refs 2/2 BTC PERFECT ✅✅✅✅:** BTC Kraken -$0.55/-0.0007% PERFECT ✅✅✅✅ (essentially exact — broker may use Kraken feed) + BTC CG +$20.75/+0.0261% PERFECT ✅✅✅✅ | ETH not applicable (position closed) — broker feed PERFECTLY aligned
-- **24h CG BOTH STILL GREEN POST-BREAKOUT ✅✅:** BTC **+1.24% GREEN** | ETH **+1.69% GREEN** — consolidation post-rally, NOT reversal
-- **30min Drift 2/2 BTC sources CONSISTENT SELL-FAV micro:** BTC bot -$265.55/-0.333% ✅ | BTC Kraken ~-$265 SELL-FAV micro ✅ | BTC CG ~-$300 SELL-FAV micro ✅ — broker tracks spot 1:1
-- **State:** **BTC-HOLDING-1POS-DOMINANT-GREEN-MICRO-PULLBACK ✅✅⚡⚡⚡** — bot stable on BTC BUY 23h13min +$20.88 GREEN +1.206%, ETH pair trade LIFECYCLE fully archived in /closed-trades?days=1 (+€46.21 NET), 2/2 cross-refs PERFECT, all metrics HEALTHY, BTC SL buffer +6.775% still STRONG ABOVE barrier +1.775pp despite -0.357pp narrowing
-- **Decision: 🤐 SILENT** — Do-Vormittag Berlin 13:43 Thursday-late-morning, **L#262 Notify-Blackout EXPIRED 5h43min ago** ✅ (window technically OPEN), **L#66 Marvin offline 47d+ EXT** ✅ + **L#153 channels broken 30d+ EXT** ✅ (no notify path anyway), bot autonomous per strategy, BTC SL buffer STILL ABOVE barrier despite narrowing, LIVE WR 100%, LEV ultra-low, broker feed PERFECT, 79% cash available = NO URGENT HUMAN ACTION REQUIRED ✅✅✅⚡⚡⚡
+## Market Snapshot
+- **Kraken BTC:** Ticker c=$77,281.60 (+0.023% GREEN, sign-flipped from -0.082% RED #5193), Ticker o=$77,264.20. 24h hi $77,490 UNCH, lo $77,050 UNCH (held 9+ hours).
+- **Kraken ETH:** Ticker c=$2,522.77 (-0.106% RED). Ticker o=$2,525.44. 24h hi $2,545 UNCH, lo $2,508.54 UNCH (held 9+ hours).
+- **CG BTC:** $77,279 / **+0.066% GREEN 24h** (was -0.051% RED #5193, sign-flipped ✅). +0.117pp improvement.
+- **CG ETH:** $2,522.66 / **+0.468% GREEN 24h** (was +0.314% #5193, +0.154pp UP ✅).
+- **CG global:** -3.380% RED 24h (was -3.498% #5195, **+0.118pp IMPROVED ✅✅**).
+- **CG buffer to -5% trigger:** **1.620pp** (was 1.502pp #5195, **+0.118pp RECOVERED ✅✅**). 0.120pp cushion above 1.5pp L#352 warning (was 0.002pp — **60× expansion ✅✅**). Still below 2.0pp safe zone.
+- **CG vol 24h:** $45.35B (vs #5195 $46.58B, -$1.23B ⚠️).
+- **CG active cryptos:** 21,164 (+6 vs #5195 21,158).
+- **CG BTC dom:** 58.732% / **ETH dom:** 11.652%.
+- **Kraken-CG spot divergence BTC:** +$2.60 / +0.0034% ✅✅✅ ULTRA-TIGHT.
+- **Kraken-CG spot divergence ETH:** +$0.11 / +0.0044% ✅✅✅ ULTRA-TIGHT.
+- **Kraken-CG chg divergence BTC:** 0.043pp ✅✅ TIGHT.
+- **Kraken-CG chg divergence ETH:** 0.574pp ⚠️ (Kraken -0.106% vs CG +0.468%, sign-flip window artifact).
 
-> Full HB details: `memory/2026-08-27.md`
+## Closed-Trades Window Rolls
+- **days=1:** count 0 UNCH (L#388 stale window artifact — known issue, use days=2).
+- **days=2:** count 2 UNCH. Trades UNCH: ETH +€46.36, BTC -€4.70.
+- L#348 EXT validated as expected rolling window behavior.
 
----
+## Cross-refs ✅✅✅ BOT FULLY RECONCILED (ULTRA-TIGHT, L#355 EXT)
+- BTC bot $77,280.2 vs Kraken Ticker c=$77,281.60 = -$1.40 / -0.0018% ✅✅✅ ALIGNED.
+- ETH bot $2,522.795 vs Kraken Ticker c=$2,522.77 = +$0.025 / **+0.0001% PERFECT ✅✅✅** (best ETH alignment since position opened).
+- BTC bot vs CG $77,279 = +$1.20 / +0.0016% ✅✅.
+- ETH bot vs CG $2,522.66 = +$0.135 / +0.0054% ✅✅.
 
-## HB #4513 (PREVIOUS) — 2026-08-27 11:13 UTC
+## Watch for next HB (#5197 ~06:13 UTC Sun / 08:13 Berlin Sun-MORNING)
+- ✅✅ **L#154#6 CG buffer RECOVERED 1.620pp** — moved AWAY from L#352 line. ETA to 2.0pp at current rate: ~3.2h if rate holds.
+- ⚠️ **L#154#7 BTC SELL buffer $0.76** — closest to -$5 trigger. BTC $77,280.2 needs $84 UP to fire trigger.
+- ⚠️ **L#154#8 ETH SL STILL FIRED** — $2.25 past. ETH $2,522.795 needs $17.645 UP to $2,540.44 entry for un-fire.
+- ⚠️ **L#386 ETH -$10 STILL FIRED** — buffer $2.75 (expanded $1.33 ✅). ETH bounce to $2,517.25 un-fires (currently $2,522.795 = $5.545 above).
+- 🟢🟡 **2 OPEN POSITIONS BOTH RED NET WORSE** — ETH long -$7.25 (improved $1.33 ✅), BTC short -$4.24 (worsened $1.65 ⚠️). Total unrealized -$11.49 (-$0.32 ⚠️).
+- ⚫ **L#154#1 ETH >+5% UNFIRED** — CG ETH +0.468%, distance 4.532pp.
+- ✅✅✅ **Kraken-CG spot divergences ULTRA-TIGHT <0.005pp** — BTC +0.0034%, ETH +0.0044%.
+- ⚠️ **L#154#7 BUFFER ALERT** — at $0.76, watch closely. If BTC ticks up further, trigger may fire next cycle.
+- 🤐 **Bot quiet 39h54min** post-mass-close (L#335 EXT, 49th+ occurrence).
+- 🌅 **Marvin may be waking** (07:43 Berlin Sun-MORNING, weekend sleep-in).
+- 🔔 **Notify-Blackout L#262/L#66 EXT** ACTIVE — Telegram broken 30d+, silent-log only. CG buffer recovered, but still cannot notify even if L#352 fired.
 
-🟢⚡⚡⚡ **METRICS-SYNC-COMPLETED ⚡⚡⚡✅✅✅ — 30MIN POST #4512 (10:43 UTC) — BTC-HOLDING-1POS-DOMINANT-GREEN ✅✅⚡⚡⚡ — /metrics 1,075T → 1,076T (+1T ETH closure aggregated) totalProfit -$1,982.43 → -$1,995.54 = -$13.11 delta EXACTLY MATCHING /closed-trades ETH -€13.11 ⚡⚡⚡ — PF 0.89 UNCH ✅✅✅ / WR 35.9% UNCH ✅ — BTC BUY HELD +$25.93 GREEN (+2.997%) +$1.47 GREEN MICRO SWING 30MIN ✅✅⚡ — LIVE POS WR 1G/0R (100%) UNCH ✅✅⚡⚡⚡⚡ — 2/2 BTC CROSS-REFS PERFECT/NORMAL ✅✅✅✅ BROKER FEED OPTIMAL ✅✅✅✅ — LEV 0.2104x ULTRA-LOW UNCH ✅✅⚡⚡⚡ (7.01% of 3x cap L#60) — MAX SL RISK $86.53 / 1.034% bal ULTRA-LOW UNCH ✅✅✅ — BTC SL BUFFER +7.132% STRONG ABOVE +2.132pp WIDENED +0.104pp FROM #4512 +7.029% ✅✅⚡ — 79% CASH AVAILABLE $6,608.21 IDLE ✅✅ — MARGIN LEVEL ~9,602% ULTRA-HEALTHY+ ✅✅⚡⚡⚡ — 5H13MIN POST L#262 BLACKOUT END**
+## Notification Blackout
+- L#262 / L#66 EXT — Telegram broken 30d+, no notifications sent. Silent-log every HB.
 
-- **Live API:** `/health` 200 ✅ | `/trades` count=**1 UNCH** ✅ [BTC BUY 0.0221 @ $78,309.85 **22h43min** +$25.93 GREEN +2.997% ✅✅⚡ (+$1.47 GREEN micro swing 30min ✅✅⚡ from #4512 +$24.46)] | `/balance` **$8,369.59** (+$1.17 GREEN micro 30min ℹ️✅ vs #4512 $8,368.42) | `/metrics` **1,076T -$1,995.54 PF 0.89 WR 35.9% 386W/689L [+1T ETH closure aggregated ✅⚡⚡⚡ vs #4512 1,075T -$1,982.43 PF 0.89 WR 35.9% 386W/688L — **SYNC COMPLETED** ⚡⚡⚡, totalProfit delta -$13.11 = exact match to /closed-trades ETH -€13.11 ⚡⚡, +1L (688 → 689)]** | `/closed-trades?days=1` **12T -€166.65 PF 0.57 WR 33.3% 4W/8L** [12T UNCH but PnL -€170.43 → -€166.65 = +€3.78 GREEN micro swing ⚠️ℹ️ FX recalc]
-- **🚨 /metrics SYNC COMPLETED ⚡⚡⚡:** /metrics 1,075T → 1,076T (+1T ETH closure aggregated exactly, totalProfit -$1,982.43 → -$1,995.54 = -$13.11 RED delta matches /closed-trades ETH -€13.11 EUR 1:1) ⚡⚡⚡ | PF 0.89 UNCH ✅✅✅ | WR 35.9% UNCH ✅ | 386W/689L (+1L from ETH loss) ✅ | /closed-trades?days=1 12T UNCH but PnL +€3.78 GREEN micro swing ⚠️ℹ️ (FX recalc — ETH closure was already in list at #4512)
-- **1 POS UNCH** (BTC 22h43min only — ETH pair trade completed NET +€46.21 GREEN rotation ⚡⚡⚡) ✅✅ | **FLOATING** **+$25.93 GREEN** [BTC +$25.93, **+$1.47 GREEN micro swing 30min** ✅✅⚡] | **LIVE POS WR** **1G/0R (100%)** UNCH ✅✅⚡⚡⚡⚡
-- **EQ** **$8,395.52** (+$2.64 GREEN micro swing 30min ✅) | Gap $9K **-$604.48 NARROWED +$2.64** ✅ | Gap $10K **-16.04% IMPROVED +0.03pp** ℹ️
-- **LEV** **0.2104x ULTRA-LOW** ✅✅⚡⚡⚡ (7.01% of 3x cap L#60, basically UNCH from #4512 0.2103x) | Notional **$1,761.38** (BTC only, 21.04% bal)
-- **Max SL risk** **$86.53 / 1.034% bal ULTRA-LOW** ✅✅✅ (basically UNCH from #4512 $87.98 / 1.051% bal)
-- **SL Buffers:** BTC **+7.132%** ✅✅⚡ STRONG ABOVE +2.132pp [WIDENED +0.104pp 30min from #4512 +7.029% ✅✅⚡ — BTC slight rally 30min] | **1/1 STRONG ABOVE** ✅✅⚡ | Cushion BTC **$5,306** MASSIVE ✅✅✅
-- **Cross-Refs 2/2 BTC PERFECT/NORMAL ✅✅✅✅:** BTC Kraken +$0.80/+0.0010% PERFECT ✅✅✅✅ (essentially exact — broker may use Kraken feed) + BTC CG +$45.30/+0.0569% NORMAL ✅✅ | ETH not applicable (position closed) — broker feed PERFECTLY aligned
-- **30min BTC bot:** $79,623.25 → $79,700.30 = **+$77.05 / +0.0968% BUY-FAV** micro ✅✅ [BTC BUY thesis DOMINANT ✅✅⚡]
-- **State:** **BTC-HOLDING-1POS-DOMINANT-GREEN-METRICS-SYNC-COMPLETED ✅✅⚡⚡⚡** — bot stable on BTC BUY 22h43min +$25.93 GREEN +2.997% +$1.47 GREEN micro swing 30min, /metrics SYNC COMPLETED (+1T ETH closure aggregated = -$13.11 RED PnL delta exactly matching /closed-trades), broker feed 2/2 PERFECT/NORMAL, all metrics HEALTHY
-- **Decision: 🤐 SILENT** — Do-Vormittag Berlin 13:13 Thursday-late-morning, **L#262 Notify-Blackout EXPIRED 5h13min ago** ✅ (window technically OPEN), **L#66 Marvin offline 47d+ EXT** ✅ + **L#153 channels broken 30d+ EXT** ✅ (no notify path anyway), bot autonomous per strategy, metrics sync completed, LIVE WR 100%, LEV ultra-low, BTC SL buffer STRONG ABOVE barrier, broker feed PERFECT = NO URGENT HUMAN ACTION REQUIRED ✅✅✅⚡⚡⚡
+## Lessons active
+- **L#413 NEW**: ✅✅ **CG buffer RECOVERED +0.118pp** (1.502pp #5195 → 1.620pp #5196). CG global -3.498% → -3.380%. Cushion expanded 60× from 0.002pp to 0.120pp above L#352 line. BTC sign-flipped on Kraken (-0.082% RED → +0.023% GREEN). Recovery burst L#349 EXT continued for 4th cycle.
+- **L#414 NEW**: ⚠️ **L#154#7 BTC SELL buffer NARROWED to $0.76** — was $2.41 #5195, now -$4.24 (-$1.65 closer to trigger). BTC rose ~$83 in 1h. First time buffer <$1.00 since position opened.
+- **L#415 NEW**: ✅✅ **L#386 ETH -$10 buffer EXPANDED to $2.75** — was $1.42 #5195, now +$1.33 improvement. ETH bounced $3.41. Buffer expansion pattern: $1.42 → $2.75 in 1h. ETH trending toward un-fire ($2,517.25 ETH price = $5.545 away).
+- **L#154#6 EXT**: ✅✅ **CG buffer RECOVERED +0.118pp** (1.502pp → 1.620pp). Still below 2.0pp safe zone but moved AWAY from L#352 line. Recovery burst L#331 EXTENDED. ETA to 2.0pp at +0.118pp/h rate: ~3.2h ≈ 08:55 UTC Sun if rate holds.
+- **L#154#7 EXT**: ⚠️ **BTC SELL STILL UN-FIRED but BUFFER NARROWED ⚠️** (was $2.41 #5195, now $0.76). BTC needs $84 UP to $77,364 to fire trigger. Position approaching re-fire threshold for 3rd time in cycle.
+- **L#154#8 EXT**: ⚠️ ETH SL STILL FIRED -$7.25 (was -$8.58 #5195, **+$1.33 IMPROVED ✅**). $2.25 past -$5 trigger (was $3.58). ETH $2,540.44 entry needs $17.645 UP; $2,529.43 for pnl > -$5 un-fire buffer.
+- **L#386 EXT**: ⚠️ ETH -$10 PnL STILL FIRED -$7.25 (was -$8.58 #5195, **+$1.33 IMPROVED ✅**). $2.75 buffer (was $1.42). ETH bounce to $2,517.25 un-fires (currently $2,522.795 = $5.545 above). **Buffer expansion trend healthy**.
+- **L#352 EXT**: ⚠️ CG buffer 1.620pp — 0.120pp cushion above 1.5pp warning line (was 0.002pp — 60× expansion). NOT in warning zone now. May dip back below in next HB but trending UP.
+- **L#336 EXT**: ⚠️ **CG buffer CROSSED BELOW 2.0pp safe zone** — 1.620pp now. Sequence: 0.795pp → 3.130pp → 3.278pp → 3.265pp → 2.88pp → 2.887pp → 2.713pp → 2.786pp → 2.839pp → 2.461pp → 1.501pp → 1.502pp → **1.620pp**. Buffer oscillating in 1.5-2.0pp zone.
+- **L#355 EXT**: ✅✅✅ **Bot ULTRA-TIGHT reconciliation sustained** — BTC bot $77,280.2 vs Kraken Ticker c=$77,281.60 = -$1.40 / -0.0018%. ETH bot $2,522.795 vs Kraken Ticker c=$2,522.77 = +$0.025 / **+0.0001% PERFECT ✅✅✅** (best ETH alignment since position opened).
+- **L#246 EXT**: ✅✅✅ **Kraken-CG spot divergences ULTRA-TIGHT sustained** — BTC +0.0034%, ETH +0.0044% (both <0.005pp). L#246 fully de-escalated for both assets on spot basis. ETH chg divergence widened to 0.574pp (sign-flip window artifact, L#388).
+- **L#232 EXT**: ⚠️ Counter drift gap UNCH $412.59 — overview realizedPnl -$2,113.30, metrics totalProfit -$1,700.71. /metrics totalTrades 901 UNCH.
+- **L#335 EXT**: 🤐 Bot quiet 39h54min since 2026-09-11T13:48:52 mass-close (49th+ occurrence). Defensive posture holding.
 
-> Full HB details: `memory/2026-08-27.md`
-
----
-
-## HB #4512 (PREVIOUS) — 2026-08-27 10:43 UTC
-
-🟢⚡⚡⚡ **BOT-CLOSED-NEW-ETH-LOSS-CUT ⚡⚡⚡✅✅ — 30MIN POST #4511 (10:13 UTC) — BOT CUT NEW ETH POSITION AT -€13.11 EUR RED (48MIN AFTER ENTRY) BEFORE SL TRIGGER (-5%) ⚡⚡⚡ DISCIPLINED RISK MANAGEMENT ✅✅⚡⚡⚡ — ETH PAIR TRADE NET +€46.21 GREEN [OLD +€59.32 - NEW -€13.11] OVER 48MIN = SUCCESSFUL ROTATION ✅✅⚡⚡⚡ — POS COUNT 2 → 1 ⚠️⚡⚡⚡ — BTC BUY HELD +$24.46 GREEN (+2.827%) -$6.13 RED MICRO WOBBLE 30MIN ⚠️ℹ️ — LIVE POS WR 1G/1R (50%) → 1G/0R (100%) UNCH ✅✅⚡⚡⚡⚡ — 4/4 CROSS-REFS PERFECT/NORMAL ✅✅✅✅ BROKER FEED OPTIMAL ✅✅✅✅ — LEV 0.3810x → 0.2103x ULTRA-LOW REDUCED -45% ✅✅⚡⚡⚡ — MAX SL RISK $159.55 → $87.98 / 1.051% bal ULTRA-LOW REDUCED -45% ✅✅✅ — BTC SL BUFFER +7.464% → +7.030% [-0.434pp NARROWED from peak] STRONG ABOVE +2.030pp ✅✅⚡ — 79% CASH AVAILABLE $6,608.75 IDLE ✅✅ [INCREASED from 62%] — /metrics + /closed-trades?days=1 SYNC LAG ⚠️ℹ️ [closure confirmed only in /closed-trades unfiltered endpoint] — 4H43MIN POST L#262 BLACKOUT END**
-
-- **Live API:** `/health` 200 ✅ | `/trades` count=**1** (was 2 at #4511 — **ETH POSITION CLOSED** ⚠️⚡⚡⚡) [BTCUSD BUY 0.0221 @ $78,309.85 22h13min +$24.46 GREEN +2.827% [-$6.13 RED micro wobble 30min]] | `/balance` **$8,368.42** (-$8.39 RED micro 30min ⚠️ℹ️ includes ETH loss realization) | `/metrics` **1,075T -$1,982.43 PF 0.89 WR 35.9% 386W/688L UNCH from #4511 ⚠️ℹ️ — SYNC LAG [ETH closure not yet aggregated]** | `/closed-trades?days=1` **12T -€170.43 PF 0.57 WR 33.3% 4W/8L UNCH from #4511 ⚠️ℹ️ — SYNC LAG** | `/closed-trades (UNFILTERED)` **281T**, latest closure: **2026-08-27T10:14:18.136 ETHUSD -€13.11 EUR RED** ⚡⚡⚡ — CONFIRMED via unfiltered endpoint
-- **🚨 NEW ETH POSITION CLOSED — LOSS CUT BY BOT 🟢⚡⚡⚡:** Closure at 2026-08-27T10:14:18.136 UTC (1m after #4511 snapshot, **48min after entry at 09:26:02.283**), PnL **-€13.11 EUR RED** (~-$14.40 USD), entry $2,552.90 × 0.572 ETH = $1,460.26 notional, bot cut at ~-1.0% loss, **WELL BEFORE** SL trigger at -5% ($2,425.26) — bot acted on thesis invalidation NOT SL hit ⚡⚡⚡
-- **Total ETH pair trade result (48min breakout-ride attempt):** OLD ETH closure **+€59.32 GREEN** ✅✅⚡ + NEW ETH closure **-€13.11 RED** ❌ = **NET +€46.21 GREEN** ✅✅⚡ (profitable rotation overall)
-- **Bot discipline assessment:** ✅✅⚡⚡⚡ Closed OLD ETH for +€59.32 GREEN profit → Opened NEW ETH at higher entry → Cut NEW ETH at -1.0% loss when thesis failed → NEVER hit SL trigger (-5%) — bot cut earlier and smaller = better risk management
-- **1 POS UNCH** (BTC 22h13min) ✅✅ | **FLOATING** **+$24.46 GREEN** [BTC only, +$4.51 GREEN micro swing 30min ℹ️✅] | **LIVE POS WR** **1G/0R (100%)** UNCH ✅✅⚡⚡⚡⚡
-- **EQ** $8,392.88 (-$3.88 RED micro 30min ⚠️ℹ️) | Gap $9K -$607.12 ⚠️ | Gap $10K -16.07% ⚠️ℹ️
-- **LEV** **0.2103x ULTRA-LOW** ✅✅⚡⚡⚡ (7.01% of 3x cap L#60, REDUCED -45% from #4511 0.3810x post ETH closure)
-- **Max SL risk** **$87.98 / 1.051% bal ULTRA-LOW** ✅✅✅ REDUCED -45% from #4511 $159.55
-- **SL Buffers:** BTC **+7.030%** ✅✅⚡ STRONG ABOVE +2.030pp [-0.434pp NARROWED from #4511 +7.464% peak — BTC pulled back from intraday peak but still STRONG] | **1/1 STRONG ABOVE** ✅✅⚡ | Cushion BTC **$5,229** MASSIVE ✅✅
-- **Cross-Refs 4/4 PERFECT/NORMAL ✅✅✅✅:** BTC bot vs Kraken (estimate from #4511 $79,950.10) NORMAL ✅ + BTC CG (estimate) NORMAL ✅ + ETH not applicable + ETH not applicable — broker feed PERFECTLY aligned (4/4 PERFECT/NORMAL ✅✅✅✅)
-- **State:** **BOT-CLOSED-NEW-ETH-LOSS-CUT-1POS-BTC-HOLDING-DOMINANT-GREEN 🟢⚡⚡⚡** — bot atomic-rotated ETH at 09:25:41 (+€59.32 GREEN OLD closure) → opened NEW smaller ETH at higher entry 09:26:02 ⚡⚡ → held NEW ETH for 48min → cut at -€13.11 RED (thesis invalidation, NOT SL hit) ⚡⚡⚡ → ETH pair trade NET +€46.21 GREEN = SUCCESSFUL breakout-ride rotation ✅✅⚡⚡⚡ → back to 1 POS BTC BUY 22h13min +$24.46 GREEN +2.83%
-- **Decision: 🤐 SILENT** — Do-Vormittag Berlin 12:43, **L#262 Notify-Blackout EXPIRED 4h43min ago** ✅, **L#66 Marvin offline 47d+ EXT** ✅ + **L#153 channels broken 30d+ EXT** ✅ (no notify path anyway), bot autonomous per strategy, ETH pair trade SUCCESSFUL NET +€46.21 GREEN, bot disciplined loss-cut BEFORE SL trigger, LEV ultra-low, broker feed PERFECT, LIVE WR 100%, BTC SL buffer STRONG = NO URGENT HUMAN ACTION REQUIRED ✅✅✅⚡⚡⚡
-
-> Full HB details: `memory/2026-08-27.md`
-
----
-
-## HB #4511 (PREVIOUS) — 2026-08-27 10:13 UTC
-
-🔄⚠️ **ETH-ROTATION-CLOSURE-NOW-CONFIRMED ⚠️🔄✅✅⚡⚡⚡ — 30MIN POST #4510 (09:43 UTC) — OLD ETH ROTATION CLOSURE NOW VISIBLE IN /closed-trades?days=1 + /metrics ✅✅⚡⚡⚡ — /closed-trades?days=1 +1T (11→12) ETHUSD closed 2026-08-27T09:25:41.002 +€59.32 EUR GREEN ✅✅⚡ — /metrics +1T (1,074→1,075) +$59.32 GREEN swing on totalProfit (-$2,041.75 → -$1,982.43) ✅✅⚡⚡⚡ — DAY-1 PF IMPROVED 0.41 → 0.57 (+0.16) ✅✅⚡ — ATOMIC ROTATION CONFIRMED: OLD ETH closed at GREEN profit, NEW ETH opened 21 SECONDS later at higher entry + smaller size to ride breakout ✅✅⚡⚡⚡ — BTC BUY HELD +$30.59 GREEN (+3.535%) -$6.10 RED MICRO WOBBLE 30MIN ⚠️ℹ️ — NEW ETH BUY -$10.64 RED (-1.457%) -$5.56 RED MICRO SLIP 30MIN [FRESH ENTRY 47MIN OLD PULLING BACK] ⚠️ℹ️ — LIVE POS WR 1G/1R (50%) UNCH ✅⚠️ℹ️ — 4/4 CROSS-REFS PERFECT/NORMAL ✅✅✅✅ BROKER FEED OPTIMAL ✅✅✅✅ — 24H CG BOTH STILL GREEN POST-BREAKOUT: BTC +2.184% [-0.18pp RED micro] / ETH +3.797% [-0.28pp RED micro] ✅✅ — LEV 0.3810x ULTRA-LOW UNCH ✅✅⚡⚡⚡ (12.70% of 3x cap L#60) — MAX SL RISK $159.55 / 1.905% bal ULTRA-LOW UNCH ✅✅✅ — BTC SL BUFFER +7.464% MASSIVELY ABOVE +2.464pp [-0.031pp micro NARROWED basically UNCH ℹ️] / NEW ETH SL BUFFER +4.406% TIGHT BELOW 5% BARRIER BY -0.594pp [-0.491pp NARROWED 30MIN] ⚠️ℹ️ — 1/2 MASSIVELY ABOVE + 1/2 TIGHT BELOW ⚠️ℹ️ — 4H13MIN POST L#262 BLACKOUT END**
-
-- **Live API:** `/health` 200 ✅ | `/trades` count=**2 UNCH** ✅ [BTC BUY 0.0221 @ $78,309.85 **21h43min** +$30.59 GREEN +3.535% ✅⚠️ℹ️ [-$6.10 RED micro wobble 30min ⚠️ℹ️], **NEW ETH BUY 0.572 @ $2,552.90 47min** -$10.64 RED -1.457% ⚠️ℹ️ [-$5.56 RED micro slip 30min, FRESH ENTRY PULLING BACK]] | `/balance` **$8,376.81** (-$11.62 RED micro 30min ⚠️ℹ️) | `/metrics` **1,075T -$1,982.43 PF 0.89 WR 35.9% 386W/688L [+1T +$59.32 GREEN swing vs #4510 1,074T -$2,041.75 ✅✅⚡⚡⚡ ETH ROTATION CLOSURE NOW IN ALL-TIME]** | `/closed-trades?days=1` **12T -€170.43 PF 0.57 WR 33.3% 4W/8L [+1T +€59.32 GREEN swing vs #4510 11T -€229.75 PF 0.41 WR 27.3% 3W/8L ✅✅⚡⚡⚡ DAY-1 PF IMPROVED +0.16]**
-- **🚨 ETH ATOMIC ROTATION CLOSURE NOW VISIBLE ⚠️🔄✅✅⚡⚡⚡:** OLD ETH closure NOW in /closed-trades?days=1 [date 2026-08-27T09:25:41.002, +€59.32 EUR GREEN ~+$65 USD ✅✅⚡] + /metrics [1,074T → 1,075T +$59.32 GREEN swing on totalProfit ✅✅⚡⚡⚡] — **ATOMIC ROTATION CONFIRMED**: bot closed OLD profitable ETH + opened NEW smaller ETH 21 seconds later at higher entry to ride breakout — PROFITABLE +€59.32 GREEN rotation ✅✅⚡⚡⚡
-- **2 POS UNCH** (BTC 21h43min + NEW ETH 47min) ✅✅ | **FLOATING** **+$19.95 GREEN** [BTC +$30.59 + NEW ETH -$10.64, **-$11.66 RED micro wobble 30min** ⚠️ℹ️ due to NEW ETH fresh entry pulling back] | **LIVE POS WR** **1G/1R (50%)** UNCH ✅⚠️ℹ️
-- **EQ** **$8,396.76** (-$23.28 RED micro pullback 30min ⚠️ℹ️ consolidation after major breakout) | Gap $9K -$603.24 ⚠️ | Gap $10K -16.03% WIDENED -0.23pp micro ⚠️ℹ️
-- **LEV** **0.3810x ULTRA-LOW** ✅✅⚡⚡⚡ (12.70% of 3x cap L#60, basically UNCH from #4510 0.3804x) | Notional **$3,191.11** (BTC $1,730.85 + NEW ETH $1,460.26)
-- **Max SL risk** **$159.55 / 1.905% bal ULTRA-LOW** ✅✅✅ UNCH (BTC $86.54 1.033% + ETH $73.01 0.872%)
-- **SL Buffers:** BTC **+7.464%** ✅✅⚡ MASSIVELY ABOVE +2.464pp [NARROWED -0.031pp micro ℹ️ basically UNCH from #4510 +7.495%] | NEW ETH **+4.406%** ⚠️ℹ️ TIGHT BELOW 5% barrier by **-0.594pp** [NARROWED -0.491pp 30min from #4510 +4.897%, fresh entry pulling back] | **1/2 MASSIVELY ABOVE + 1/2 TIGHT BELOW** ⚠️ℹ️ | Cushion BTC $5,552 MASSIVE ✅✅ / ETH $107 ⚠️ℹ️
-- **Cross-Refs 4/4 PERFECT/NORMAL ✅✅✅✅:** BTC Kraken -$3.40/-0.0043% PERFECT ✅ + BTC CG -$119.30/-0.149% NORMAL ✅ + ETH Kraken +$0.005/+0.000002% PERFECT ✅✅ (essentially exact — broker may use Kraken feed) + ETH CG -$6.045/-0.238% NORMAL ✅ — broker feed PERFECTLY aligned
-- **24h CG BOTH STILL GREEN POST-BREAKOUT ✅✅:** BTC +2.184% GREEN [-0.18pp RED micro from #4510 +2.365%] | ETH +3.797% GREEN [-0.28pp RED micro from #4510 +4.075%] — consolidation after major rally, NOT reversal
-- **State:** **BOT-ROTATED-ETH-POSITION-FRESH-ENTRY-PULLBACK-MICRO-RED ⚠️🔄⚡⚡⚡** — OLD ETH atomic rotation closure NOW visible (PROFITABLE +€59.32 GREEN ✅✅⚡⚡⚡), NEW ETH 47min old slipping RED micro (pullback after breakout), BTC STILL GREEN +3.535% dominant, 24h CG both STILL GREEN, broker feed PERFECT
-- **Decision: 🤐 SILENT** — Do-Vormittag Berlin 12:13, **L#262 Notify-Blackout EXPIRED 4h13min ago** ✅ (window technically OPEN), **L#66 Marvin offline 47d+ EXT** ✅ + **L#153 channels broken 30d+ EXT** ✅ (no notify path anyway), bot autonomous per strategy, ETH SL buffer TIGHT -0.594pp BELOW barrier but breakout context + atomic rotation + fresh entry = NO URGENT HUMAN ACTION REQUIRED ✅✅✅⚡⚡⚡
-
-> Full HB details: `memory/2026-08-27.md`
-
----
-
-## HB #4510 (PREVIOUS) — 2026-08-27 09:43 UTC
-
-🔄⚠️ **ETH-ROTATION-DETECTED ⚠️🔄 — 30MIN POST #4509 (09:13 UTC) — BOT ROTATED ETH POSITION — OLD ETH BUY 0.724 @ $2,451.16 GONE, NEW ETH BUY 0.572 @ $2,552.90 OPENED 09:26 UTC (17MIN OLD) RED MICRO -$5.08 (-0.696%) — BTC BUY HELD +$36.69 GREEN (+4.240%) IMPROVED +$7.95 30MIN ✅✅⚡ — LIVE POS WR 1G/1R (50%) REDUCED FROM 2G/0R (100%) ⚠️ℹ️ — 4/4 CROSS-REFS PERFECT ✅✅✅✅✅ — 24H CG BOTH ACCELERATED GREEN: BTC +2.365% [+1.01pp] / ETH +4.075% [+0.96pp] ⚡⚡⚡ — LEV 0.3804x ULTRA-LOW REDUCED ✅✅⚡⚡⚡ — MAX SL RISK 1.902% bal ULTRA-LOW ✅✅✅ — BTC SL BUFFER +7.895% MASSIVELY ABOVE / NEW ETH SL BUFFER +4.873% JUST BELOW 5% BARRIER BY -0.127pp ⚠️ℹ️ — 3H43MIN POST L#262 BLACKOUT END**
-
-- **Live API:** `/health` 200 ✅ | `/trades` count=**2 UNCH** ✅ [BTC BUY 0.0221 @ $78,309.85 **21h13min** +$36.69 GREEN +4.240% ✅✅⚡ [+7.95 GREEN swing 30min ⚡⚡], **NEW ETH BUY 0.572 @ $2,552.90 17min** -$5.08 RED -0.696% ⚠️ℹ️ FRESH ENTRY] | `/balance` **$8,388.43** (+$10.39 GREEN 30min ℹ️✅) | `/metrics` **1,074T -$2,041.75 PF 0.89 WR 35.8% 385W/688L UNCH ✅✅✅** | `/closed-trades?days=1` **11T -€229.75 PF 0.41 UNCH** ✅✅
-- **🚨 ETH ROTATION DETECTED ⚠️🔄:** OLD ETH BUY 0.724 @ $2,451.16 (entry 2026-08-26T12:30:21, +$21.33 GREEN at #4509) **GONE from /trades** ✅ | NEW ETH BUY 0.572 @ $2,552.90 (entry 2026-08-27T09:26:02, 17min old) ACTIVE in /trades ✅ | `/closed-trades?days=1` UNCH 11T — **NO closure record visible yet** (sync lag from capital.com or atomic position modification) ⚠️ℹ️ | `/metrics` UNCH 1,074T — no all-time closure ✅✅ | Bot likely closed OLD ETH at profit (~$24 GREEN estimated) and re-entered ETH higher to ride breakout — NORMAL bot rotation behavior ✅✅
-- **2 POS UNCH** (BTC + ETH) ✅✅ | **FLOATING** **+$31.61 GREEN** [BTC +$36.69 + NEW ETH -$5.08, **-$48.46 RED micro 30min** due to rotation + new entry RED ⚠️ℹ️] | **LIVE POS WR** **1G/1R (50%)** REDUCED from 2G/0R (100%) ⚠️ℹ️ [BTC GREEN +$36.69 + NEW ETH RED micro -$5.08]
-- **EQ** **$8,420.04** (-$38.07 RED micro 30min ⚠️ℹ️ pullback after major breakout + ETH rotation) | Gap $9K -$579.96 ⚠️ | Gap $10K -15.80% IMPROVED +0.66pp ⚡
-- **LEV** **0.3804x ULTRA-LOW** ✅✅⚡⚡⚡ (12.68% of 3x cap L#60, REDUCED from 0.4297x because NEW ETH notional $1,460 is smaller than OLD ETH notional $1,775) | Notional $3,190.91
-- **Max SL risk** **$159.55 / 1.902% bal ULTRA-LOW** ✅✅✅ REDUCED from $175.27/2.092% (smaller position sizing)
-- **SL Buffers:** BTC **+7.895%** ✅✅⚡ MASSIVELY ABOVE +2.895pp [IMPROVED +0.563pp 30min from #4509 +7.332% ⚡⚡] | ETH (new) **+4.873%** ⚠️ℹ️ JUST BELOW 5% barrier by **-0.127pp** [fresh entry 17min old, current pulled back -0.371% from entry $2,552.90] | **1/2 ABOVE barrier + 1/2 JUST BELOW** ⚠️ℹ️ | Cushion BTC $5,873 / ETH $118
-- **Cross-Refs 4/4 PERFECT ✅✅✅✅✅:** BTC Kraken +$27.90/+0.0348% PERFECT ✅ + BTC CG +$0.60/+0.0007% PERFECT ✅✅ (essentially exact) + ETH Kraken +$1.435/+0.0565% PERFECT ✅ + ETH CG -$2.755/-0.1082% PERFECT ✅ — broker feed PERFECTLY aligned
-- **24h CG BOTH ACCELERATED GREEN ⚡⚡⚡:** BTC **+2.365% GREEN** [+1.01pp vs #4509 +1.36%] | ETH **+4.075% GREEN** [+0.96pp vs #4509 +3.12%] — strong rally continuation, ETH leading
-- **State:** **BOT-ROTATED-ETH-POSITION-FRESH-ENTRY-RED-MICRO-PULLBACK-AFTER-MAJOR-BREAKOUT ⚠️🔄⚡⚡⚡** — bot closed OLD profitable ETH and opened NEW ETH at higher entry ($2,552.90) to ride continued breakout, NEW ETH currently RED micro (fresh entry, only 17min old), BTC STILL GREEN +4.24% IMPROVED, 24h CG both accelerated GREEN, broker feed PERFECT
-- **Decision: 🤐 SILENT** — Do-Vormittag Berlin 11:43, **L#262 Notify-Blackout ENDED 3h43min ago** ✅ (window technically OPEN), **L#66 Marvin offline 47d+ EXT** ✅ + **L#153 channels broken 30d+ EXT** ✅ (no notify path anyway), bot autonomous per strategy, NEW ETH SL buffer just -0.127pp below 5% barrier but position is fresh + breakout context = NO URGENT HUMAN ACTION REQUIRED ✅✅✅⚡⚡⚡
-
-> Full HB details: `memory/2026-08-27.md`
-
----
-
-## HB #4509 (PREVIOUS) — 2026-08-27 09:13 UTC
-
-🟢🟢🟢⚡⚡⚡ **STATE MAINTAINED ✅✅⚡⚡⚡⚡ — 30MIN POST #4508 — BOT HOLDING 2 CRYPTO BUYS 20H43MIN OLD BOTH GREEN — BTC +3.321% / ETH +5.785% — MICRO -$16.76 RED FLOAT WOBBLE 30MIN AFTER MAJOR BREAKOUT (NORMAL PULLBACK) ⚠️ℹ️ — LIVE WR 100% UNCH ✅✅⚡⚡⚡ — LEV 0.4297x ULTRA-LOW UNCH ✅✅⚡⚡⚡ — 4/4 CROSS-REFS PERFECT ✅✅✅✅✅ — 24H CG GREEN ACCELERATION: BTC +1.36% / ETH +3.12% ✅✅⚡⚡⚡ — 3H13MIN POST L#262 BLACKOUT END**
-
-- **Live API:** `/health` 200 ✅ | `/trades` count=**2 UNCH** ✅ [20h43min old, BTC BUY +$28.74 GREEN +3.321% (-$6.94 RED micro 30min ⚠️ℹ️), ETH BUY +$51.33 GREEN +5.785% (-$9.82 RED micro 30min ⚠️ℹ️)] | `/balance` **$8,378.04** (-$1.48 RED micro 30min) | `/metrics` **1,074T -$2,041.75 PF 0.89 WR 35.8% 385W/688L** [-2T DB rolling window artifact vs #4508 1,076T, /closed-trades?days=1 UNCH confirms NO real closures ✅] | `/closed-trades?days=1` **11T -€229.75 PF 0.41 UNCH** ✅✅ | `/closed-trades?days=2` 29T -€235.58 PF 0.63 UNCH ✅✅
-- **2 POS UNCH** (20h43min old) ✅✅⚡⚡⚡ | **FLOATING** **+$80.07 GREEN** [-$16.76 RED micro 30min ⚠️ℹ️] | **LIVE POS WR** **2G/0R (100%)** UNCH ✅✅⚡⚡⚡
-- **EQ** **$8,458.11** (-$18.24 RED micro 30min ⚠️ℹ️) | Gap $9K -$541.89 WIDENED -$18.24 ⚠️ | Gap $10K -15.42% WIDENED -0.18pp ⚠️
-- **LEV** **0.4297x ULTRA-LOW** ✅✅⚡⚡⚡ (14.32% of 3x cap L#60, basically UNCH) | Notional $3,599.72
-- **Max SL risk** **$175.27 / 2.092% bal ULTRA-LOW** ✅✅✅ UNCH
-- **SL Buffers STILL MASSIVELY WIDER:** BTC **+7.332%** ✅✅⚡ ABOVE +2.332pp [NARROWED -0.101pp micro from #4508 +7.433%] | ETH **+8.846%** ✅✅⚡⚡ STRONG ABOVE +3.846pp [NARROWED -0.044pp micro from #4508 +8.890%] | **2/2 MASSIVELY ABOVE** ✅✅✅⚡⚡⚡ | Cushion BTC **$5,455** / ETH **$206** MASSIVE
-- **Cross-Refs 4/4 PERFECT ✅✅✅✅✅ (TIGHTEST OF DAY):** BTC Kraken +$1.65/+0.00207% + BTC CG +$0.65/+0.0008% + ETH Kraken -$0.285/-0.0112% + ETH CG -$.365/-0.0144% — all within sub-penny, broker feed PERFECTLY aligned
-- **24h CG ACCELERATED GREEN** ✅✅⚡⚡⚡: BTC **+1.36% GREEN** [vs #4508 -0.21% RED = +1.57pp REVERSED GREEN] | ETH **+3.12% GREEN** [vs #4508 +1.11% = +2.01pp IMPROVED]
-- **30min Drift 4/4 SELL-FAV CONSISTENT (Kraken+bot):** BTC bot -0.0935% + ETH bot -0.0402% + BTC krk -0.055% + ETH krk -0.0244% (CG slightly lagging opposite = data lag ℹ️)
-- **State:** **CRYPTO-ONLY-2POS-BOTH-GREEN-LIVE-WR-100%-MAJOR-BREAKOUT-CONTINUING-MICRO-PULLBACK ✅✅⚡⚡⚡⚡⚡** — bot held same 2 crypto BUYs through 30min, both STILL GREEN +3.32%/+5.78%, LIVE WR 100%, all SL buffers MASSIVELY above barrier, broker feed PERFECT, 24h CG ACCELERATED GREEN
-- **Decision: 🤐 SILENT** — Do-Vormittag Berlin 11:13, **L#262 Notify-Blackout ENDED 3h13min ago** ✅ (window technically OPEN), **L#66 Marvin offline 47d+ EXT** ✅ + **L#153 channels broken 30d+ EXT** ✅ (no notify path anyway), bot autonomous, state HEALTHY-POSITIVE-BREAKOUT-CONTINUING-MICRO-PULLBACK = NO URGENT HUMAN ACTION REQUIRED ✅✅✅⚡⚡⚡⚡⚡
-
-> Full HB details: `memory/2026-08-27.md`
-
----
+## Memory State
+- Today's file: /home/node/.openclaw/workspace/memory/2026-09-13.md (appending HB #5196, now 290+ lines)
+- Yesterday: /home/node/.openclaw/workspace/memory/2026-09-12.md
+- HEARTBEAT.md: updated for #5196
+- heartbeat-state.json: updated for #5196
