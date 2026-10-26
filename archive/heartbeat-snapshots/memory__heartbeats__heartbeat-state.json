@@ -1,0 +1,22 @@
+{
+  "lastChecks": {
+    "tradingbot": 1790793931,
+    "memory_write": 1790793931,
+    "github_via_git": 1790793931,
+    "public_spot": 1790793931
+  },
+  "lastHB": "#5826",
+  "lastHBTime": "2026-09-30T18:45:31.967280Z",
+  "decision": "HEARTBEAT_OK",
+  "authWallActive": true,
+  "authWallSinceUTC": "2026-09-29T12:34:42Z",
+  "authWallDurationHM": "30H09M+",
+  "silentLogStreak": 32,
+  "lastVerifiedLive": "#5788",
+  "lastVerifiedLiveTime": "2026-09-29T12:13:00Z",
+  "dashboardLastModified": "2026-09-29T14:02:36Z",
+  "dashboardLastModifiedAgeHM": "28H41M+",
+  "mainHead": "573c6915 (Dev #60)",
+  "devHead": "1cb0916b (Dev #59)",
+  "notes": "Silent log + no deploys. Auth wall 30H09M+ \u2014 32 HBs consecutive silent log. /health 200, all data endpoints 401. Local repo in sync with origin/dev @ 1cb0916b (Dev #59). gh CLI missing (TODO). Berlin 20:43 Wed-EVENING. Combo flipped back RED (-$16.57) at #5826 after #5825 brief GREEN. ETH SL buffer tightening $58\u2192$35.68 (1.32%)."
+}

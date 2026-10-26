@@ -1,0 +1,157 @@
+{
+  "hb": 4485,
+  "timestamp_utc": "2026-08-26T15:13:00Z",
+  "timestamp_berlin": "2026-08-26 17:13 Berlin (Mi-Nachmittag Wednesday-afternoon)",
+  "decision": "SILENT",
+  "reasons": [
+    "L#262 NOTIFY-BLACKOUT 23:00-08:00 Berlin NOT ACTIVE (daytime)",
+    "L#66 Marvin offline 47d+ EXT (~1131h+ ~47d+)",
+    "L#153 channels broken 30d+ EXT (no notify path)",
+    "bot autonomous per strategy",
+    "60min post #4484 (cron slip)",
+    "broker feed 4/4 PERFECT cross-refs"
+  ],
+  "bot_state": {
+    "status": "ok",
+    "balance_usd": 8210.96,
+    "equity_usd": 8196.94,
+    "floating_pnl_usd": -14.02,
+    "open_positions": 4,
+    "leverage_x": 1.3962,
+    "leverage_pct_cap": 46.5,
+    "max_sl_risk_usd": 573.89,
+    "max_sl_risk_pct_bal": 6.99,
+    "live_wr": "1G/3R (25%)",
+    "gap_to_9k_usd": -803.06,
+    "gap_to_10k_pct": -18.03,
+    "metrics_total_trades": 1080,
+    "metrics_total_profit_usd": -2109.45,
+    "metrics_pf": 0.88,
+    "metrics_wr_pct": 35.9,
+    "day1_trades": 16,
+    "day1_pnl_eur": -199.6,
+    "day1_pf": 0.54,
+    "day1_wr_pct": 25.0,
+    "day2_trades": 37,
+    "day2_pnl_eur": -340.53,
+    "day2_pf": 0.56,
+    "day2_wr_pct": 21.6,
+    "sl_buffers": {
+      "BTCUSD_BUY": "+4.395% (-0.605pp BELOW 5% barrier)",
+      "ETHUSD_BUY": "+4.557% (-0.443pp BELOW 5% barrier)",
+      "META_BUY": "+5.236% (+0.236pp ABOVE 5% barrier)",
+      "NVDA_BUY": "+4.903% (-0.097pp BELOW 5% barrier)"
+    },
+    "sl_buffers_above_count": 1,
+    "sl_buffers_total": 4,
+    "asset_class_split": {
+      "crypto_pct": 30.4,
+      "equities_pct": 69.6
+    }
+  },
+  "positions": [
+    {
+      "sym": "ETHUSD",
+      "dir": "BUY",
+      "size": 0.724,
+      "entry": 2451.16,
+      "price": 2440.295,
+      "pnl_usd": -7.29,
+      "age_min": 163
+    },
+    {
+      "sym": "BTCUSD",
+      "dir": "BUY",
+      "size": 0.0221,
+      "entry": 78309.85,
+      "price": 77835.9,
+      "pnl_usd": -9.46,
+      "age_min": 163
+    },
+    {
+      "sym": "META",
+      "dir": "BUY",
+      "size": 6.57,
+      "entry": 583.56,
+      "price": 584.94,
+      "pnl_usd": 7.1,
+      "age_min": 18
+    },
+    {
+      "sym": "NVDA",
+      "dir": "BUY",
+      "size": 19.6,
+      "entry": 211.15,
+      "price": 210.945,
+      "pnl_usd": -4.37,
+      "age_min": 11
+    }
+  ],
+  "closures_60min": [
+    {
+      "sym": "MSTR",
+      "pnl_eur": -146.68,
+      "time": "2026-08-26T14:54:15"
+    },
+    {
+      "sym": "META_SELL",
+      "pnl_eur": -88.79,
+      "time": "2026-08-26T14:52:22"
+    },
+    {
+      "sym": "NVDA",
+      "pnl_eur": -43.27,
+      "time": "2026-08-26T14:24:22"
+    }
+  ],
+  "cross_refs": {
+    "BTC_vs_Kraken": {
+      "delta": -12.2,
+      "pct": -0.0157,
+      "verdict": "PERFECT"
+    },
+    "BTC_vs_CG": {
+      "delta": -52.1,
+      "pct": -0.0669,
+      "verdict": "NORMAL"
+    },
+    "ETH_vs_Kraken": {
+      "delta": -0.125,
+      "pct": -0.0051,
+      "verdict": "PERFECT"
+    },
+    "ETH_vs_CG": {
+      "delta": -1.535,
+      "pct": -0.0629,
+      "verdict": "NORMAL"
+    },
+    "yahoo_equity": "RATE-LIMITED 429, skipped this cycle"
+  },
+  "key_patterns": [
+    "60MIN-MAJOR-BOT-ACTIVITY-CLUSTER-3-CLOSURES-2-RE-ENTRIES",
+    "BOT-CHASING-PATTERN-RE-ENTERING-AT-HIGHER-SIZES",
+    "DAY-1-PF-0.54-DAY-2-PF-0.56-STRUCTURAL-DECLINE",
+    "60min-CRYPTO-SELL-FAV-DRIFT-BTC-0.722%-ETH-0.291%",
+    "BOT-LEVERAGE-DROPPED-2.10x\u21921.40x-EQUITY-CLOSURES-REDUCED-RISK",
+    "ALL-4-CRYPTO-CROSS-REFS-PERFECT"
+  ],
+  "watch_next": [
+    "BTC BUY continuation (close to SL barrier)",
+    "ETH BUY continuation (close to SL barrier)",
+    "META fresh 18min + NVDA fresh 11min (early evaluation)",
+    "Bot new entries / closures (4 SL buffers at barrier)",
+    "Equity recovery toward $9K (-$803.06 gap)",
+    "Day-1 PF evolution (16T -\u20ac199.60 \u2014 URGENT recovery)",
+    "Day-2 PF stability (0.56 \u2014 structural decline)",
+    "Losing streak monitor (3-closure cluster loss -\u20ac278.74)",
+    "Equity positions META + NVDA SL breaches",
+    "Yahoo Finance retry next cycle"
+  ],
+  "lessons_learned": [
+    "Bot is CHASING \u2014 re-entering NVDA at +14.5% bigger size after -\u20ac43.27 loss is concerning",
+    "META SELL was +\u20ac16.81 GREEN at #4483, closed -\u20ac88.79 = -\u20ac105.60 reversal \u2014 bot's bearish thesis failed",
+    "Day-1 PF 0.54 + Day-2 PF 0.56 = structural decline, bot BELOW break-even WR threshold (~40% needed)",
+    "LEV halved 2.10x\u21921.40x is positive risk reduction despite -$237.31 BAL drop",
+    "Bot's equity position count + high frequency (16 in 24h) = concentration risk + overtrading concerns"
+  ]
+}

@@ -1,0 +1,32 @@
+# 2026-09-24 — Thu Midday Log
+
+## 11:13 UTC (HB #5626) — Berlin 13:13 Thu-MIDDAY
+- Status: 🟡 BLEED ON BOUNCE (combo still GREEN +$12.75)
+- Open positions: 2 (DOUBLE-SHORT, both crypto — BTC SELL + ETH SELL)
+- Balance: $7,596.74 (was $7,600.39 #5625 → -$3.65)
+- Combo: +$12.75 GREEN (was +$16.42 #5625 → -$3.67 ↘, lost 22.3% in 30min)
+- Realized: 2190 trades, -$2,934.89 PnL (UNCH from #5625, L#488 EXT resolved at #5625)
+- Direction: 100% SHORT (BTC SELL +$14.86, ETH SELL -$2.11 FLIPPED RED)
+- 30min delta: BTC SELL -$1.40 giveback (BTC +$115.20/+0.138% bounce), ETH SELL -$2.27 FLIP RED (ETH +$6.15/+0.233% bounce broke above entry)
+- Live WR: 50% (1W/1L) (was 100% #5625 — flipped when ETH SELL went RED)
+- Drift $0.00 PERFECT 96+ cross-endpoint ✅
+- Concentration 0.298× LOW
+- No new positions, no new closes
+- ETH SELL flipped from barely-green (+$0.16 #5625) to RED (-$2.11) on small bounce
+- BTC SELL still very safe with +2.541% buffer ($865 to entry)
+- 100% SHORT correlated risk persists — small bounce already cost $3.67 in 30min
+- NO PUSH per L#262 EXT + L#5624 L#5 + L#5612 silent-log precedent (BTC GREEN / ETH RED combo GREEN)
+- Lessons: L#5626 ETH-SELL-FLIP-RED-$2.11-ON-SMALL-BOUNCE, L#5626 BTC-SELL-BUFFER-ABSORBED-BOUNCE, L#5626 CORRELATED-SHORT-BLEED-$3.67, L#5626 LIVE-WR-FLIP-100-TO-50, L#5626 COMBO-HOLDS-GREEN-DESPITE-FLIP
+- Market: BTC $83,509.45 ↗ small bounce, ETH $2,648.735 ↗ small bounce
+- Next HB #5627 ~11:43 UTC: ETH SELL direction critical — if ETH extends to $2,660+ → loss deepens; if ETH drops below $2,640 → SELL reclaims GREEN## 22:44 UTC (HB poll) — Berlin 00:44 Thu-LATE-NIGHT
+- Status: 🟢 QUIET, bot healthy, both positions small RED
+- Open: 2 (BTCUSD BUY -$5.84, ETHUSD BUY -$1.99) — both LONG crypto (flipped from prior SHORT combo)
+- Balance: $7,541.13
+- Unrealized: -$7.83
+- Realized: 2200 trades, -$2,968.28 all-time
+- 24h closed: 11 trades, -$52.58
+- 2d PF: 0.42 / WR 45.8% — BLEED continues
+- No new closes since last HB ~1.5h ago
+- Drift: $0 (last cross-endpoint check ✅)
+- Late-night Berlin 00:43 — silent per L#262 EXT
+- No push warranted

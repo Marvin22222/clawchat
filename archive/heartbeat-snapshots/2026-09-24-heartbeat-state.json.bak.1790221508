@@ -1,0 +1,59 @@
+{
+  "lastChecks": {
+    "tradingbot_health": 1790212440,
+    "tradingbot_trades": 1790212440,
+    "tradingbot_balance": 1790212440,
+    "tradingbot_overview": 1790212440,
+    "tradingbot_metrics": 1790212440,
+    "tradingbot_closed": 1790212440,
+    "tradingbot_closed_d2": 1790212440,
+    "market_btc_eth": 1790212440,
+    "email": null,
+    "calendar": null,
+    "weather": null,
+    "mentions": null,
+    "tradingbot": 1758674580,
+    "heartbeat": 1758674580
+  },
+  "lastHeartbeat": {
+    "hbNumber": 5611,
+    "timestamp": 1790212440,
+    "berlinTime": "03:14 Thu-DEEP-NIGHT (Marvin asleep)",
+    "status": "GREEN",
+    "balance": 7610.46,
+    "openPositions": 2,
+    "openPnlTotal_usd": 7.3,
+    "openPositions_detail": [
+      {
+        "symbol": "BTCUSD",
+        "dir": "SELL",
+        "pnl_pct": 1.016,
+        "pnl_usd": 5.94,
+        "entry": 84758.95,
+        "now": 84243.9
+      },
+      {
+        "symbol": "ETHUSD",
+        "dir": "BUY",
+        "pnl_pct": 0.21,
+        "pnl_usd": 1.36,
+        "entry": 2677.57,
+        "now": 2681.645
+      }
+    ],
+    "todayClosedCount_window2d": 25,
+    "realizedPnL_window2d": -386.0,
+    "allTime_metrics": {
+      "totalTrades": 901,
+      "winRate": 37.3,
+      "profitFactor": 0.89,
+      "totalProfit": -2297.19,
+      "avgWin": 54.63,
+      "avgLoss": -36.62,
+      "worstTrade": -167.47,
+      "bestTrade": 366.23
+    },
+    "deltaVsLastHB": "Quiet 1h drift. BTC SELL +$1.33 extended (BTC -$110 more in favor, now 84243.9). ETH BUY -$1.68 gave back gains (ETH -$3.95 from 2685.595\u21922681.645). Net combo -$0.35 \u2192 +$7.30. Balance $7,610.46 (-$0.34 fees/rounding). Both still GREEN. Pair-hedge intact.",
+    "notes": "\ud83d\udfe2 STABLE + BOTH GREEN \ud83d\udfe2 \u2014 1h quiet drift on pair-hedge. Late-night Berlin 03:14 \u2014 Marvin asleep. Per AGENTS.md late-night rule + L#262 EXT silent-log: HEARTBEAT_OK, NO PUSH."
+  }
+}

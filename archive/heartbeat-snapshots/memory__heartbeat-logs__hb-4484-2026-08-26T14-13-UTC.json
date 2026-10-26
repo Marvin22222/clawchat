@@ -1,0 +1,72 @@
+{
+  "hb": 4484,
+  "ts": "2026-08-26T14:13:00Z",
+  "ts_berlin": "2026-08-26 16:13 Berlin",
+  "trigger": "30min cron (post #4483 12:43 UTC \u2014 90min slip)",
+  "decision": "SILENT",
+  "state": "MAJOR STATE FLIP \u2014 2\u21925 positions, 3 fresh equity RED, LEV 2.10x, equity dropped",
+  "balance": 8448.27,
+  "equity": 8390.98,
+  "float_pnl": -57.29,
+  "open_positions": 5,
+  "live_wr": "2G/3R (40%)",
+  "lev_x": 2.0956,
+  "lev_cap_pct": 69.9,
+  "metrics_all_time": {
+    "trades": 1078,
+    "pnl": -1840.17,
+    "pf": 0.9,
+    "wr": 36.0,
+    "w": 388,
+    "l": 689
+  },
+  "day1_closed": {
+    "trades": 17,
+    "pnl_eur": 66.62,
+    "pf": 1.38,
+    "wr": 29.4,
+    "w": 5,
+    "l": 12
+  },
+  "gap_to_9k": -609.02,
+  "gap_to_10k_pct": -16.09,
+  "sl_buffers": {
+    "ETHUSD_BUY": "+5.289% ABOVE \u2705\u2705",
+    "BTCUSD_BUY": "+5.240% ABOVE \u2705\u2705",
+    "META_SELL": "+4.353% BELOW \u26a0\ufe0f\u26a0\ufe0f",
+    "NVDA_BUY": "+4.607% BELOW \u26a0\ufe0f\u26a0\ufe0f",
+    "MSTR_BUY": "+4.554% BELOW \u26a0\ufe0f\u26a0\ufe0f"
+  },
+  "cross_refs": "ALL PERFECT \u2705\u2705\u2705\u2705 (BTC/ETH aligned with Kraken+CG within 0.06%)",
+  "asset_split": "Crypto 19.9% / US Equities 80.1% (FLIPPED from 100% crypto #4483)",
+  "fresh_entries_90min": [
+    {
+      "sym": "NVDA",
+      "dir": "BUY",
+      "entry_utc": "2026-08-26T13:30:33",
+      "age_min": 42.5,
+      "pnl_pct": -1.878
+    },
+    {
+      "sym": "META",
+      "dir": "SELL",
+      "entry_utc": "2026-08-26T13:40:45",
+      "age_min": 32.2,
+      "pnl_pct": -2.8
+    },
+    {
+      "sym": "MSTR",
+      "dir": "BUY",
+      "entry_utc": "2026-08-26T13:46:13",
+      "age_min": 26.8,
+      "pnl_pct": -2.33
+    }
+  ],
+  "rules": {
+    "L262_notify_blackout": "NOT ACTIVE 8h13min after end \u2705",
+    "L66_marvin_offline": "EXT 47d+ \u2705",
+    "L153_channels_broken": "EXT 30d+ \u2705"
+  },
+  "max_drawdown_to_all_sls": 4283,
+  "equity_floor_worst_case": 4108
+}
