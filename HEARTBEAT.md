@@ -312,5 +312,5 @@ MEMORY.md + SESSION-STATE.md + Daily-File aktuell
   Zaehler weiter Richtung Auto-Disable.
 
 ---
-*Rev 20 (26.10. 07:15 Berlin): Memory-Maintenance STATE-AWARE - 7 stale Heartbeat-Files archiviert (Root + heartbeats/, stale Rest 0, Archiv 255), Daily-File 26.10 ergaenzt, MEMORY.md + SESSION-STATE.md aktualisiert, Job `memory-maintenance` von 5/10 Fehlern auf 0 zurueckgesetzt (Isolation greift, Timeout war Selbstverschulden, Payload jetzt mit Zeit-Budget + Timeout 1500 s). Trading-Report-Blackout unveraendert (AM seit 24.10., PM 5x Fehler - Ursache MiniMax Token-Plan, wartet auf Billing).*
+*Rev 20 (26.10. 07:15 Berlin): Memory-Maintenance STATE-AWARE - 7 stale Heartbeat-Files archiviert (Root + heartbeats/, stale Rest 0, Archiv 255), Daily-File 26.10 ergaenzt, MEMORY.md + SESSION-STATE.md aktualisiert, Job `memory-maintenance` von 5/10 Fehlern auf 0 zurueckgesetzt (Isolation greift, Timeout war Selbstverschulden, Payload jetzt mit Zeit-Budget; `--timeout-seconds` bei systemEvent-Jobs nicht setzbar). Trading-Report-Blackout unveraendert (AM seit 24.10., PM 5x Fehler - Ursache MiniMax Token-Plan, wartet auf Billing).*
 *Ersetzt Rev 19 (26.10. 03:20 Berlin).*

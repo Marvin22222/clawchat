@@ -38,7 +38,7 @@
 | 6 | GitHub-PAT rotieren + aus Remote-URL entfernen | offen | Marvin |
 
 ✅ **Erledigt 26.10.:** Memory-Maintenance-Tick 07:15 Berlin (STATE-AWARE) - **7 stale Heartbeat-Files archiviert**
-(`heartbeat-2718/2720/3399/3425.md`, `HEARTBEAT-HB5423.md`, `heartbeats/hb-0782.md`, `heartbeats/hb-5795.md` -> `archive/heartbeat-snapshots/`, Bestand 255, stale Rest 0) - Daily-File `memory/2026-10-26.md` ERGAENZT (existierte schon) - Job `memory-maintenance` (cf95e744) war bei **5/10** Fehlern (4x 429-Signatur + 1x 900-s-Timeout) -> **Isolation greift** (laeuft in `agent:main:main:heartbeat`, nicht in Marvins 692k-Token-Chat-Session) - Root-Cause des Timeouts war **die Arbeit im Tick selbst** -> Payload um **Zeit-Budget (max 8 Min)** ergaenzt + Job-Timeout 1500 s - Fehlerzaehler durch diesen Lauf **5 -> 0** zurueckgesetzt.
+(`heartbeat-2718/2720/3399/3425.md`, `HEARTBEAT-HB5423.md`, `heartbeats/hb-0782.md`, `heartbeats/hb-5795.md` -> `archive/heartbeat-snapshots/`, Bestand 255, stale Rest 0) - Daily-File `memory/2026-10-26.md` ERGAENZT (existierte schon) - Job `memory-maintenance` (cf95e744) war bei **5/10** Fehlern (4x 429-Signatur + 1x 900-s-Timeout) -> **Isolation greift** (laeuft in `agent:main:main:heartbeat`, nicht in Marvins 692k-Token-Chat-Session) - Root-Cause des Timeouts war **die Arbeit im Tick selbst** -> Payload um **Zeit-Budget (max 8 Min)** ergaenzt (`--timeout-seconds` ist bei systemEvent-Jobs nicht setzbar) - Fehlerzaehler 5 -> 0 bei Abschluss dieses Laufs.
    **Merksatz:** `memory/heartbeat-logs|heartbeats|heartbeat|logs` sind LEER - stale Heartbeat-Files liegen im **Workspace-Root** und in **`heartbeats/`**, nicht in `memory/`.
 
 ✅ **Erledigt 25.10.:** Memory-Index-Defekt gefunden + behoben (Port-Kollision CLI vs. Gateway auf 43823 ->

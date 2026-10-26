@@ -1274,7 +1274,9 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
 - Root-Cause des 900-s-Timeouts war **die Arbeit im Tick selbst** (zu viel Analyse in einem Lauf),
   nicht die Session-Groesse.
 - Gegenmassnahme: **Zeit-Budget in den Payload-Text** (max 8 Min, erst die 3 Checks, dann nur Aktionen,
-  keine Lang-Analyse) + Job-Timeout auf 1500 s.
+  keine Lang-Analyse). `--timeout-seconds` ist bei `systemEvent`-Jobs **nicht** setzbar
+  (`not supported for systemEvent jobs`) - der Prompt-Text ist der einzige Hebel.
 - Merksatz: Ein wiederkehrender Maintenance-Tick braucht ein **explizites Zeit-Budget im Prompt** -
   sonst frisst er das Scheduler-Ceiling und zaehlt als Fehler.
-- Merksatz 2: `consecutiveErrors` wird erst durch einen **erfolgreichen** Lauf zurueckgesetzt (5 -> 0 am 26.10.).
+- Merksatz 2: `consecutiveErrors` wird erst durch den **Abschluss eines erfolgreichen** Laufs zurueckgesetzt
+  (5 -> 0 am 26.10. 07:15 Berlin).
