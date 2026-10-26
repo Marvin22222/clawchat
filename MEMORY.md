@@ -1280,3 +1280,15 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
   sonst frisst er das Scheduler-Ceiling und zaehlt als Fehler.
 - Merksatz 2: `consecutiveErrors` wird erst durch den **Abschluss eines erfolgreichen** Laufs zurueckgesetzt
   (5 -> 0 am 26.10. 07:15 Berlin).
+
+## 429 ist nicht automatisch das Token-Plan-Limit (26.10.2026)
+- Am 26.10. liefen 3x `status=429` (06:01, 06:03, 07:01 UTC), **0x** "Token Plan usage limit reached".
+  Die Fehlerklasse war `overloaded_error` ("server is busy, please retry later") - transient, alle recovered, der Trading-AM-Lauf lief
+  trotz 429 um 07:01 erfolgreich durch und wurde zugestellt.
+- **Merksatz:** Bei jeder 429 zuerst die **Fehlerklasse** pruefen, nicht den Statuscode als Quota-Urteil lesen.
+  Nur `"Token Plan usage limit reached"` (Code 2056) heisst Kontenlimit; `overloaded_error` heisst Server-Auslastung -> warten genuegt.
+- Gegenbeispiel dazu: der Token-Plan-Blocker vom 24./25.10. war ein **Kontext-Problem** (Heartbeat lief in der 692k-Token-Chat-Session),
+  nicht die 429 selbst. Bei taeglich gleichem Quota-Bruchzeitfenster immer erst den mitgeschickten Kontext pruefen.
+- Nebenbefund: die Live-Heartbeat-Marker liegen in `memory/.last-heartbeat-*`, die gleichnamigen im Workspace-Root sind Legacy seit 28.09.
+  Marker-Dateien sind Betriebs-State, **keine** Log-Archive - bei Stale-Checks nicht wegraeumen.
+

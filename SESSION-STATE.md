@@ -2,8 +2,8 @@
 
 **Letzte interaktive Beobachtung:** 2026-10-19 23:55 UTC (01:55 Berlin Thu) — Marvin fragt nach Sprachnachricht
 **Agent:** Marvis (main) | Session: agent:main:main
-**Stand:** 2026-10-26 06:20 UTC (07:20 Berlin Mon)
-**Status:** BROKER-ROOT-CAUSE GEFUNDEN+BEHOBEN (MCP `minimax` entfernt); plain exec ohne `pty` bis Gateway-Neustart weiter blockiert
+**Stand:** 2026-10-26 08:15 UTC (09:15 Berlin Mon)
+**Status:** Broker-Root-Cause behoben (MCP `minimax` entfernt 24.10.) - plain exec laeuft wieder ohne `pty` (verifiziert 26.10. 06:40 UTC). memory-maintenance gruen (Fehlerzaehler 0 nach Lauf 07:15 Berlin). **Trading AM wieder im Normalbetrieb: Report 26.10. 08:00 Berlin erfolgreich und zugestellt - AM-Blackout beendet.** Offen: Trading PM (error=5, naechster Versuch 13:30 UTC / 14:30 Berlin) + MiniMax-Token-Plan-Billing (Marvin) + 5 Marvin-PENDING-Items. Maintenance-Tick 08:15 UTC: 0 stale Heartbeat-Files, Daily ergaenzt, PENDING unveraendert 6 offen.
 **Archiv:** Tick-Log 09.–11.10.2026 → `memory/archive/SESSION-STATE-2026-10-09-bis-2026-10-11.md` (1257 Z. / 51 KB, ausgelagert 22.10.)
 
 ---
@@ -26,16 +26,18 @@
 - **Nachts 23:00–07:00: alle 2h** (Cron `Heartbeat (night)` `5ddc7910…`, `0 23,1,3,5 * * *` Europe/Berlin)
 - Nacht-Ticks still — nur bei PENDING melden
 
-## 🟡 PENDING-Items (Stand 26.10. 06:20 UTC - 6 offen, davon 1 deeskaliert)
+## 🟡 PENDING-Items (Stand 26.10. 08:15 UTC - 6 offen, davon 1 deeskaliert)
 
 | # | Item | Status | Wer |
 |---|---|---|---|
-| 1 | **MiniMax Token-Plan** - **ZWEITER Ausfalltag in Folge**: 25.10. 06:43-09:47 UTC, 39x 429 (Code 2056), alle 3 Modelle betroffen -> `heartbeat:main` + `heartbeat:autotask` je **4-9 Fehler in Folge**. **Ursache mitgefunden: `heartbeat:main` lief im main-Session-Kontext (613k/524k Tokens) und verbrauchte ~600k Input-Tokens PRO TICK** - daher taeglich gleiche Quota-Abbruchzeit. **Behoben 25.10. 15:50 UTC:** `agents.defaults.heartbeat.isolatedSession: true` + `lightContext: true` + `timeoutSeconds: 900` (hot-reloaded, Backup `openclaw.json.bak-hb-isolated-20261025-154927`). **Upgrade weiterhin noetig** (Billing) | Marvin (Billing) |
+| 1 | **MiniMax Token-Plan** - **ZWEITER Ausfalltag in Folge**: 25.10. 06:43-09:47 UTC, 39x 429 (Code 2056), alle 3 Modelle betroffen -> `heartbeat:main` + `heartbeat:autotask` je **4-9 Fehler in Folge**. **Ursache mitgefunden: `heartbeat:main` lief im main-Session-Kontext (613k/524k Tokens) und verbrauchte ~600k Input-Tokens PRO TICK** - daher taeglich gleiche Quota-Abbruchzeit. **Behoben 25.10. 15:50 UTC:** `agents.defaults.heartbeat.isolatedSession: true` + `lightContext: true` + `timeoutSeconds: 900` (hot-reloaded, Backup `openclaw.json.bak-hb-isolated-20261025-154927`). **26.10.: Trading AM wieder ok (Report 08:00 Berlin zugestellt), heute 0x Token-Plan-Limit** - 3x 429 waren transienter `overloaded_error`. **08:15 UTC Maintenance-Tick: weiterhin 0x Token-Plan-Fenster, 3x 429 = transiente `overloaded_error` (kein Quota-Druck). Upgrade weiterhin noetig** (Billing) | Marvin (Billing) |
 | 2 | `docker restart openclaw-docker-openclaw-gateway-1` - **DEESKALIERT (bleibt so)**: RSS-Wachstum am 25.10. ist **Working-Set, kein Store-Leak** (sessions-Files konstant 1242, agent-DB konstant 637 MB; nachts flach 2.42-2.49 GiB, tagsueber ~70 MB/h). Ein Restart wuerde nichts reparieren, nur den Tages-Working-Set zuruecksetzen | Marvin (optional) |
 | 3 | **QW1+QW4 Trading-Bot deploy** | Go/No-go offen. Deploy-Paket repariert: neuer Wrapper deploy-qw1-qw4.sh (QW1+QW4, idempotent, gegen Kopie verifiziert) | Marvin |
 | 4 | Dashboard-Auth `DASHBOARD_PASSWORD` (nur in .env auf VPS) | unbeantwortet seit 14.10. | Marvin |
 | 5 | Cloudflare-Tunnel `coolify.marvinschwab.de` + DNS | manuell | Marvin |
 | 6 | GitHub-PAT rotieren + aus Remote-URL entfernen | offen | Marvin |
+
+✅ **Erledigt 26.10. (08:15 UTC Tick):** Memory-Maintenance-Tick 09:15 Berlin (STATE-AWARE) - Daily-File existierte bereits (nur ergaenzt) - Heartbeat-Files > 7 Tage: **0 stale** (Root/`heartbeats/`/`memory/heartbeat*/` leer, Archiv-Bestand 255) - Root-Marker `.last-heartbeat-*` (28.09.) als Legacy erkannt, Live-Marker in `memory/` (24.10.), **nicht** angefasst - PENDING unveraendert 6 offen (5x Marvin-Aktion, kein Agent-Fix) - MEMORY.md: neue Lehre "429 ist nicht automatisch das Token-Plan-Limit" - Job-Fehlerzaehler 0.
 
 ✅ **Erledigt 26.10.:** Memory-Maintenance-Tick 07:15 Berlin (STATE-AWARE) - **7 stale Heartbeat-Files archiviert**
 (`heartbeat-2718/2720/3399/3425.md`, `HEARTBEAT-HB5423.md`, `heartbeats/hb-0782.md`, `heartbeats/hb-5795.md` -> `archive/heartbeat-snapshots/`, Bestand 255, stale Rest 0) - Daily-File `memory/2026-10-26.md` ERGAENZT (existierte schon) - Job `memory-maintenance` (cf95e744) war bei **5/10** Fehlern (4x 429-Signatur + 1x 900-s-Timeout) -> **Isolation greift** (laeuft in `agent:main:main:heartbeat`, nicht in Marvins 692k-Token-Chat-Session) - Root-Cause des Timeouts war **die Arbeit im Tick selbst** -> Payload um **Zeit-Budget (max 8 Min)** ergaenzt (`--timeout-seconds` ist bei systemEvent-Jobs nicht setzbar) - Fehlerzaehler 5 -> 0 bei Abschluss dieses Laufs.
