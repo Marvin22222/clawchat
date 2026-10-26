@@ -1298,3 +1298,10 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
 - **Kein Datenverlust:** die 558 stecken in git HEAD (`git cat-file -e HEAD:<pfad>` = IN_HEAD) und sind ueber die Historie wiederherstellbar - sie wurden per `git rm` geloescht statt ins Archiv kopiert.
 - **Merksatz:** "Archiv-Bestand N" ist **kein** Vollstaendigkeitsnachweis. Vor dem Loeschen eines Stale-Files die Archiv-Kopie per Dateiname pruefen (`ls archive/heartbeat-snapshots/ | grep <name>`), sonst bleibt der Inhalt nur noch ueber git-Historie erreichbar. <!-- project: github.com/Marvin22222/clawchat -->
 - Nebenbefund: `git push` auf github.com ist weiterhin ueber den Egress-Proxy blockiert (`CONNECT tunnel failed, response 403`) - Commits bleiben lokal. <!-- project: github.com/Marvin22222/clawchat -->
+
+
+## Archiv-Kopien sind untracked - "Archiv" schuetzt nur, was versioniert ist (26.10.2026)
+- `git status --porcelain` im clawchat-Repo: **715 ` D`** (Loeschungen, Inhalt in HEAD) + **18 ` M`** (modifiziert) + **567 `??`** (untracked) + **0 staged**.
+- Von den 255 Dateien in `archive/heartbeat-snapshots/` sind nur **15 in git** - **238 sind untracked** (nicht gitignored, nur nie hinzugefuegt). <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: "Kein Datenverlust" hat zwei Seiten - deleted-in-Working-Tree ist durch HEAD gerettet, **untracked ist durch gar nichts gerettet** (nur lokale Platte; `git clean -fd` oder Container-Reset = weg). <!-- project: github.com/Marvin22222/clawchat -->
+- Praxis-Folge: vor dem naechsten Commit `git add archive/` pruefen, dann ist das Archiv wirklich persistent - `git push` blockiert weiterhin (Egress-Proxy 403).
