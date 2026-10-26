@@ -1,104 +1,158 @@
-# SESSION-STATE.md - HOT RAM (WAL Protocol)
+# SESSION-STATE.md — HOT RAM
 
-**Last Update:** Sun 2026-09-13 05:43 UTC (HB #5196 — RECONCILED vs #5195 04:43)
-**Status:** ⚠️ **1/8 L#154 TRIGGERS FIRED + L#386 FIRED ⚠️** (UNCH from #5195). L#154#8 ETH SL STILL FIRED (-$7.25, **+$1.33 IMPROVED ✅**). L#386 ETH -$10 STILL FIRED (-$7.25, **+$1.33 IMPROVED ✅ — buffer EXPANDED $1.42 → $2.75 ✅✅**). L#154#6 CG buffer RECOVERED +0.118pp to 1.620pp ✅✅ (moved AWAY from L#352 line). **L#154#7 BTC SELL BUFFER NARROWED to $0.76** (was $2.41 #5195) — closest to trigger since position opened.
+**Letzte interaktive Beobachtung:** 2026-10-19 23:55 UTC (01:55 Berlin Thu) — Marvin fragt nach Sprachnachricht
+**Agent:** Marvis (main) | Session: agent:main:main
+**Stand:** 2026-10-26 06:20 UTC (07:20 Berlin Mon)
+**Status:** BROKER-ROOT-CAUSE GEFUNDEN+BEHOBEN (MCP `minimax` entfernt); plain exec ohne `pty` bis Gateway-Neustart weiter blockiert
+**Archiv:** Tick-Log 09.–11.10.2026 → `memory/archive/SESSION-STATE-2026-10-09-bis-2026-10-11.md` (1257 Z. / 51 KB, ausgelagert 22.10.)
 
-## Quick Context
-- **Time:** Sun 2026-09-13 05:43 UTC = 07:43 Berlin (Sun-EARLY-MORNING, NOTIFY-BLACKOUT ✅)
-- **Mode:** Cron-event heartbeat (silent-log L#262/L#66 EXT, Telegram broken 30d+)
-- **User:** Marvin Schwab (in Beziehung, Albstadt-Alzenau, Bayern) — likely asleep Sun-EARLY-MORNING / weekend sleep-in / may be waking
-- **Trading bot:** Running on IONOS VPS (8GB RAM, Docker)
-  - URL: https://tradingbot.marvinschwab.de
-  - GitHub: Marvin22222/tradingbot (branch: dev, HEAD a51e05f5e12241aaccdac4cba60b602a00401733, ~65h no commits)
+---
 
-## Current State (HB #5196 RECONCILED vs #5195 04:43)
-- **Balance:** $8,404.25 (-$0.34 vs #5195 $8,404.59 ⚠️)
-- **Open positions:** 2 (ETHUSD BUY -$7.25 ✅, BTCUSD SELL -$4.24 ⚠️) — BOTH RED ⚠️ (ETH IMPROVED +$1.33, BTC DETERIORATED -$1.65, NET -$0.32 ⚠️)
-- **Unrealized PnL:** -$11.49 (-$0.32 vs #5195 -$11.17 ⚠️ NET WORSE — BTC bleeding > ETH recovery)
-- **Live WR:** 0.0% UNCH (both positions RED)
-- **Realized all-time (overview):** 2084 trades / -$2,113.30 UNCH
-- **Realized all-time (metrics, L#232 EXT):** 901 trades / -$1,700.71 UNCH, counter drift gap $412.59 UNCH
-- **1/8 L#154 triggers FIRED + L#386 FIRED ⚠️** (UNCH from #5195)
+## ✅ RESOLVED (tatsächliche Root Cause): exec-Broker (24.10.2026)
+- **Symptom:** alle `exec`-Calls → `Spawn broker request capacity exceeded` (failurePhase `bridge`), global ~90 h blockiert
+- **URSACHE (nicht das Netz, nicht eigene exec-Bursts):** MCP-Server `minimax` startete nie —
+  `command` = `/home/node/.local/bin/uvx`, **Verzeichnis existiert nicht**, `uv`/`uvx` nirgends installiert,
+  `minimax_mcp` kein Python-Paket. Jeder fehlgeschlagene MCP-Start **leakt einen Broker-Slot** → alle Spawns (auch plain exec) abgewiesen.
+- **FIX 24.10. 10:43 UTC:** `openclaw mcp unset minimax` + `unset custom-1` (invalider Transport) + `openclaw mcp reload`
+  → Backup `openclaw.json.bak-mcpfix-20261024-104330`
+- **WIRKUNG:** `bundle-mcp`-Fehlerflut gestoppt (letzter 10:35:22) · `heartbeat:autotask` genesen (4× error → 10:46:59 `ok`)
+- **REST-BLOCKADE:** In-Process-Broker-Pool bis Gateway-Neustart gesättigt → plain `exec` ohne `pty` scheitert weiter
+- **Merksatz 1:** `exec` immer mit `pty: true` (bis Neustart)
+- **Merksatz 2:** Bei `Spawn broker request capacity exceeded` ZUERST `openclaw mcp doctor` — ein MCP-Server mit kaputtem Binary ist ein stiller Broker-Killer
+- **Merksatz 3:** Zweite Ausweichroute: `ls`-Tool (via `catalog.search("list directory entries")`) für Directory-Listings ohne exec
 
-## Position Detail (HB #5196 vs #5195)
-- ✅🟡 **ETHUSD BUY:** -$7.25 / -1.257% margin (was -$8.58 #5195, **+$1.33 IMPROVED ✅**)
-  - entry $2,540.44, current bot $2,522.795 (was $2,519.385 #5195)
-  - **L#154#8 ETH SL STILL FIRED** — $2.25 past -$5 trigger (was $3.58 #5195, **-$1.33 IMPROVED ✅**).
-  - **L#386 ETH -$10 STILL FIRED** — $2.75 buffer (was $1.42 #5195, **+$1.33 EXPANDED ✅✅**). ETH bounce to $2,517.25 un-fires (currently $2,522.795 = $5.545 above).
-- ⚠️🟡 **BTCUSD SELL:** -$4.24 / -0.478% margin (was -$2.59 #5195, **-$1.65 DETERIORATED ⚠️**)
-  - entry $77,091.35, current bot $77,280.2 (BTC rose ~$83 from $77,196.7 #5195, hurting short)
-  - **L#154#7 BTC SELL >-$5 STILL UN-FIRED ⚠️** — $0.76 buffer to -$5 trigger (was $2.41 #5195, **-$1.65 NARROWED ⚠️**). BTC needs $84 UP to $77,364 to fire trigger. **First time buffer <$1.00 since position opened**.
+## ⏱️ Heartbeat-Takt (Marvins Wunsch, Voice 19.10. 23:46)
+- **Tagsüber 07:00–22:00 Berlin: stündlich** (`agents.defaults.heartbeat.activeHours`)
+- **Nachts 23:00–07:00: alle 2h** (Cron `Heartbeat (night)` `5ddc7910…`, `0 23,1,3,5 * * *` Europe/Berlin)
+- Nacht-Ticks still — nur bei PENDING melden
 
-## L#154 Trigger Status: ⚠️ 1/8 FIRED + L#386 FIRED ⚠️ (UNCH from #5195)
-1. ❌ Mass-close (none since 2026-09-11T13:48:52, ~39h54min ago)
-2. ❌ Protective exit
-3. ❌ SL fire (-8% PnL) (BTC -0.478%, ETH -1.257% — far below -8%)
-4. ❌ API fail (7/7 healthy)
-5. ❌ ±5% (CG BTC +0.066% GREEN, CG ETH +0.468% GREEN, CG global -3.380% — none near ±5%)
-6. ✅✅ **L#154#6 CG buffer RECOVERED 1.620pp** (was 1.502pp #5195, **+0.118pp RECOVERED ✅✅**). 0.120pp cushion above 1.5pp L#352 warning (60× cushion expansion from 0.002pp #5195). Still below 2.0pp safe zone but moving AWAY from warning.
-7. ⚠️ **L#154#7 BTC SELL >-$5 STILL UN-FIRED but BUFFER NARROWED** (was $2.41 #5195, now $0.76 ⚠️). BTC needs $84 UP to fire trigger. **CLOSEST TO TRIGGER since position opened**.
-8. ✅⚠️ **L#154#8 ETH SL STILL FIRED -$7.25** (was -$8.58 #5195, **+$1.33 IMPROVED ✅**). $2.25 past -$5 trigger (was $3.58 #5195).
-   - ⚠️ **L#386 ETH -$10 STILL FIRED -$7.25** (was -$8.58 #5195, **+$1.33 IMPROVED ✅**). $2.75 buffer (was $1.42 #5195 — **+$1.33 BUFFER EXPANDED ✅✅**).
+## 🟡 PENDING-Items (Stand 26.10. 06:20 UTC - 6 offen, davon 1 deeskaliert)
 
-## Market Snapshot
-- **Kraken BTC:** Ticker c=$77,281.60 (+0.023% GREEN, sign-flipped from -0.082% RED #5193), Ticker o=$77,264.20. 24h hi $77,490 UNCH, lo $77,050 UNCH (held 9+ hours).
-- **Kraken ETH:** Ticker c=$2,522.77 (-0.106% RED). Ticker o=$2,525.44. 24h hi $2,545 UNCH, lo $2,508.54 UNCH (held 9+ hours).
-- **CG BTC:** $77,279 / **+0.066% GREEN 24h** (was -0.051% RED #5193, sign-flipped ✅). +0.117pp improvement.
-- **CG ETH:** $2,522.66 / **+0.468% GREEN 24h** (was +0.314% #5193, +0.154pp UP ✅).
-- **CG global:** -3.380% RED 24h (was -3.498% #5195, **+0.118pp IMPROVED ✅✅**).
-- **CG buffer to -5% trigger:** **1.620pp** (was 1.502pp #5195, **+0.118pp RECOVERED ✅✅**). 0.120pp cushion above 1.5pp L#352 warning (was 0.002pp — **60× expansion ✅✅**). Still below 2.0pp safe zone.
-- **CG vol 24h:** $45.35B (vs #5195 $46.58B, -$1.23B ⚠️).
-- **CG active cryptos:** 21,164 (+6 vs #5195 21,158).
-- **CG BTC dom:** 58.732% / **ETH dom:** 11.652%.
-- **Kraken-CG spot divergence BTC:** +$2.60 / +0.0034% ✅✅✅ ULTRA-TIGHT.
-- **Kraken-CG spot divergence ETH:** +$0.11 / +0.0044% ✅✅✅ ULTRA-TIGHT.
-- **Kraken-CG chg divergence BTC:** 0.043pp ✅✅ TIGHT.
-- **Kraken-CG chg divergence ETH:** 0.574pp ⚠️ (Kraken -0.106% vs CG +0.468%, sign-flip window artifact).
+| # | Item | Status | Wer |
+|---|---|---|---|
+| 1 | **MiniMax Token-Plan** - **ZWEITER Ausfalltag in Folge**: 25.10. 06:43-09:47 UTC, 39x 429 (Code 2056), alle 3 Modelle betroffen -> `heartbeat:main` + `heartbeat:autotask` je **4-9 Fehler in Folge**. **Ursache mitgefunden: `heartbeat:main` lief im main-Session-Kontext (613k/524k Tokens) und verbrauchte ~600k Input-Tokens PRO TICK** - daher taeglich gleiche Quota-Abbruchzeit. **Behoben 25.10. 15:50 UTC:** `agents.defaults.heartbeat.isolatedSession: true` + `lightContext: true` + `timeoutSeconds: 900` (hot-reloaded, Backup `openclaw.json.bak-hb-isolated-20261025-154927`). **Upgrade weiterhin noetig** (Billing) | Marvin (Billing) |
+| 2 | `docker restart openclaw-docker-openclaw-gateway-1` - **DEESKALIERT (bleibt so)**: RSS-Wachstum am 25.10. ist **Working-Set, kein Store-Leak** (sessions-Files konstant 1242, agent-DB konstant 637 MB; nachts flach 2.42-2.49 GiB, tagsueber ~70 MB/h). Ein Restart wuerde nichts reparieren, nur den Tages-Working-Set zuruecksetzen | Marvin (optional) |
+| 3 | **QW1+QW4 Trading-Bot deploy** | Go/No-go offen. Deploy-Paket repariert: neuer Wrapper deploy-qw1-qw4.sh (QW1+QW4, idempotent, gegen Kopie verifiziert) | Marvin |
+| 4 | Dashboard-Auth `DASHBOARD_PASSWORD` (nur in .env auf VPS) | unbeantwortet seit 14.10. | Marvin |
+| 5 | Cloudflare-Tunnel `coolify.marvinschwab.de` + DNS | manuell | Marvin |
+| 6 | GitHub-PAT rotieren + aus Remote-URL entfernen | offen | Marvin |
 
-## Closed-Trades Window Rolls
-- **days=1:** count 0 UNCH (L#388 stale window artifact — known issue, use days=2).
-- **days=2:** count 2 UNCH. Trades UNCH: ETH +€46.36, BTC -€4.70.
-- L#348 EXT validated as expected rolling window behavior.
+✅ **Erledigt 26.10.:** Memory-Maintenance-Tick 07:15 Berlin (STATE-AWARE) - **7 stale Heartbeat-Files archiviert**
+(`heartbeat-2718/2720/3399/3425.md`, `HEARTBEAT-HB5423.md`, `heartbeats/hb-0782.md`, `heartbeats/hb-5795.md` -> `archive/heartbeat-snapshots/`, Bestand 255, stale Rest 0) - Daily-File `memory/2026-10-26.md` ERGAENZT (existierte schon) - Job `memory-maintenance` (cf95e744) war bei **5/10** Fehlern (4x 429-Signatur + 1x 900-s-Timeout) -> **Isolation greift** (laeuft in `agent:main:main:heartbeat`, nicht in Marvins 692k-Token-Chat-Session) - Root-Cause des Timeouts war **die Arbeit im Tick selbst** -> Payload um **Zeit-Budget (max 8 Min)** ergaenzt + Job-Timeout 1500 s - Fehlerzaehler durch diesen Lauf **5 -> 0** zurueckgesetzt.
+   **Merksatz:** `memory/heartbeat-logs|heartbeats|heartbeat|logs` sind LEER - stale Heartbeat-Files liegen im **Workspace-Root** und in **`heartbeats/`**, nicht in `memory/`.
 
-## Cross-refs ✅✅✅ BOT FULLY RECONCILED (ULTRA-TIGHT, L#355 EXT)
-- BTC bot $77,280.2 vs Kraken Ticker c=$77,281.60 = -$1.40 / -0.0018% ✅✅✅ ALIGNED.
-- ETH bot $2,522.795 vs Kraken Ticker c=$2,522.77 = +$0.025 / **+0.0001% PERFECT ✅✅✅** (best ETH alignment since position opened).
-- BTC bot vs CG $77,279 = +$1.20 / +0.0016% ✅✅.
-- ETH bot vs CG $2,522.66 = +$0.135 / +0.0054% ✅✅.
+✅ **Erledigt 25.10.:** Memory-Index-Defekt gefunden + behoben (Port-Kollision CLI vs. Gateway auf 43823 ->
+Embeddings unavailable -> fts-only-Fallback; Reindex: 1060 files indexed; Recall verifiziert intakt: `vectorScore 0.658` + `textScore 0.852`) - Daily-File `memory/2026-10-25.md` angelegt - Scratch Rev 12 (beide Jobs) -
+**2 Cron-Fehler (night-heartbeat err=2, memory-maintenance err=1) waren mein eigener Kollateralschaden**
+   (Reindex im Cron-Fenster) -> Regel ergaenzt: Reparaturen nur tagsueber 07:00-22:00 Berlin planen
+**Erledigt 24.10.:** Root-Cause `minimax`-MCP gefunden + entfernt (unset minimax + custom-1, reload) → bundle-mcp-Fehlerflut gestoppt, `heartbeat:autotask` genesen (4× error → ok 10:46:59) · Voice-Nachricht vom 19.10. transkribiert (Heartbeat-Lockern — bereits umgesetzt) · `heartbeat-state.json` repariert (war ungültiges JSON wegen unescaped Quotes) · MEMORY.md GitHub-PAT-Überschrift korrigiert
 
-## Watch for next HB (#5197 ~06:13 UTC Sun / 08:13 Berlin Sun-MORNING)
-- ✅✅ **L#154#6 CG buffer RECOVERED 1.620pp** — moved AWAY from L#352 line. ETA to 2.0pp at current rate: ~3.2h if rate holds.
-- ⚠️ **L#154#7 BTC SELL buffer $0.76** — closest to -$5 trigger. BTC $77,280.2 needs $84 UP to fire trigger.
-- ⚠️ **L#154#8 ETH SL STILL FIRED** — $2.25 past. ETH $2,522.795 needs $17.645 UP to $2,540.44 entry for un-fire.
-- ⚠️ **L#386 ETH -$10 STILL FIRED** — buffer $2.75 (expanded $1.33 ✅). ETH bounce to $2,517.25 un-fires (currently $2,522.795 = $5.545 above).
-- 🟢🟡 **2 OPEN POSITIONS BOTH RED NET WORSE** — ETH long -$7.25 (improved $1.33 ✅), BTC short -$4.24 (worsened $1.65 ⚠️). Total unrealized -$11.49 (-$0.32 ⚠️).
-- ⚫ **L#154#1 ETH >+5% UNFIRED** — CG ETH +0.468%, distance 4.532pp.
-- ✅✅✅ **Kraken-CG spot divergences ULTRA-TIGHT <0.005pp** — BTC +0.0034%, ETH +0.0044%.
-- ⚠️ **L#154#7 BUFFER ALERT** — at $0.76, watch closely. If BTC ticks up further, trigger may fire next cycle.
-- 🤐 **Bot quiet 39h54min** post-mass-close (L#335 EXT, 49th+ occurrence).
-- 🌅 **Marvin may be waking** (07:43 Berlin Sun-MORNING, weekend sleep-in).
-- 🔔 **Notify-Blackout L#262/L#66 EXT** ACTIVE — Telegram broken 30d+, silent-log only. CG buffer recovered, but still cannot notify even if L#352 fired.
+✅ **Erledigt 23.10.:** Voice-Nachricht transkribiert + Heartbeat-Takt umgesetzt · Cron-Chaos bereinigt (8 Jobs entfernt) · Recall-Vergiftung behoben (17 → 0 stale Treffer) · 221 Stale-Snapshots archiviert
 
-## Notification Blackout
-- L#262 / L#66 EXT — Telegram broken 30d+, no notifications sent. Silent-log every HB.
+## ⚠️ Zusätzlich
 
-## Lessons active
-- **L#413 NEW**: ✅✅ **CG buffer RECOVERED +0.118pp** (1.502pp #5195 → 1.620pp #5196). CG global -3.498% → -3.380%. Cushion expanded 60× from 0.002pp to 0.120pp above L#352 line. BTC sign-flipped on Kraken (-0.082% RED → +0.023% GREEN). Recovery burst L#349 EXT continued for 4th cycle.
-- **L#414 NEW**: ⚠️ **L#154#7 BTC SELL buffer NARROWED to $0.76** — was $2.41 #5195, now -$4.24 (-$1.65 closer to trigger). BTC rose ~$83 in 1h. First time buffer <$1.00 since position opened.
-- **L#415 NEW**: ✅✅ **L#386 ETH -$10 buffer EXPANDED to $2.75** — was $1.42 #5195, now +$1.33 improvement. ETH bounced $3.41. Buffer expansion pattern: $1.42 → $2.75 in 1h. ETH trending toward un-fire ($2,517.25 ETH price = $5.545 away).
-- **L#154#6 EXT**: ✅✅ **CG buffer RECOVERED +0.118pp** (1.502pp → 1.620pp). Still below 2.0pp safe zone but moved AWAY from L#352 line. Recovery burst L#331 EXTENDED. ETA to 2.0pp at +0.118pp/h rate: ~3.2h ≈ 08:55 UTC Sun if rate holds.
-- **L#154#7 EXT**: ⚠️ **BTC SELL STILL UN-FIRED but BUFFER NARROWED ⚠️** (was $2.41 #5195, now $0.76). BTC needs $84 UP to $77,364 to fire trigger. Position approaching re-fire threshold for 3rd time in cycle.
-- **L#154#8 EXT**: ⚠️ ETH SL STILL FIRED -$7.25 (was -$8.58 #5195, **+$1.33 IMPROVED ✅**). $2.25 past -$5 trigger (was $3.58). ETH $2,540.44 entry needs $17.645 UP; $2,529.43 for pnl > -$5 un-fire buffer.
-- **L#386 EXT**: ⚠️ ETH -$10 PnL STILL FIRED -$7.25 (was -$8.58 #5195, **+$1.33 IMPROVED ✅**). $2.75 buffer (was $1.42). ETH bounce to $2,517.25 un-fires (currently $2,522.795 = $5.545 above). **Buffer expansion trend healthy**.
-- **L#352 EXT**: ⚠️ CG buffer 1.620pp — 0.120pp cushion above 1.5pp warning line (was 0.002pp — 60× expansion). NOT in warning zone now. May dip back below in next HB but trending UP.
-- **L#336 EXT**: ⚠️ **CG buffer CROSSED BELOW 2.0pp safe zone** — 1.620pp now. Sequence: 0.795pp → 3.130pp → 3.278pp → 3.265pp → 2.88pp → 2.887pp → 2.713pp → 2.786pp → 2.839pp → 2.461pp → 1.501pp → 1.502pp → **1.620pp**. Buffer oscillating in 1.5-2.0pp zone.
-- **L#355 EXT**: ✅✅✅ **Bot ULTRA-TIGHT reconciliation sustained** — BTC bot $77,280.2 vs Kraken Ticker c=$77,281.60 = -$1.40 / -0.0018%. ETH bot $2,522.795 vs Kraken Ticker c=$2,522.77 = +$0.025 / **+0.0001% PERFECT ✅✅✅** (best ETH alignment since position opened).
-- **L#246 EXT**: ✅✅✅ **Kraken-CG spot divergences ULTRA-TIGHT sustained** — BTC +0.0034%, ETH +0.0044% (both <0.005pp). L#246 fully de-escalated for both assets on spot basis. ETH chg divergence widened to 0.574pp (sign-flip window artifact, L#388).
-- **L#232 EXT**: ⚠️ Counter drift gap UNCH $412.59 — overview realizedPnl -$2,113.30, metrics totalProfit -$1,700.71. /metrics totalTrades 901 UNCH.
-- **L#335 EXT**: 🤐 Bot quiet 39h54min since 2026-09-11T13:48:52 mass-close (49th+ occurrence). Defensive posture holding.
+- `heartbeat:main` (`632e2f6a-dd15-4630-945b-78583f568dbc`) **auto-disabled** am 20.10. 16:39 nach 10 Failures
+  → `openclaw automations enable 632e2f6a-dd15-4630-945b-78583f568dbc`
+- **Voice-Nachricht 19.10. 23:46 UTC** nicht transkribiert (Whisper braucht exec) — Marvin wartet auf Antwort
+- Marvin-Status-Report (Bot-Status, Positionen, Kontostand, 24h P/L) seit 16.10. angefragt, unbeantwortet
+- TradingBot-Audit ML-Entry-Gate produktiv? — Decision offen
+- Dashboard-Auth-Code `tradingbot.marvinschwab.de` — unbeantwortet seit 14.10.
 
-## Memory State
-- Today's file: /home/node/.openclaw/workspace/memory/2026-09-13.md (appending HB #5196, now 290+ lines)
-- Yesterday: /home/node/.openclaw/workspace/memory/2026-09-12.md
-- HEARTBEAT.md: updated for #5196
-- heartbeat-state.json: updated for #5196
+---
+
+## 📌 FESTE IDENTIFIER
+
+**Personen**
+- Marvin Schwab · Telegram-ID `6356319296` · GitHub `Marvin22222` (ID `153914735`, `153914735+Marvin22222@users.noreply.github.com`)
+
+**Repos**
+- TradingBot: `https://github.com/Marvin22222/TradingBot` (privat, Python, default `main`)
+- marvis-knowledge: `https://github.com/Marvin22222/marvis-knowledge` (Branch `master`, nicht `main!`)
+
+**Git**
+- main HEAD: `c8d513f` — Dev #59 PR #61, 2026-10-01T00:33:39Z
+- `573c6915` (Dev #60) wurde überholt und ist NICHT mehr im main
+- Vorgänger: `9e4de2f8` (Dev #58, letzter deploy 30.09.)
+
+**OpenClaw**
+- Version `2026.9.7` · Config `/home/node/.openclaw/openclaw.json`
+- configRevision `sha256:fwte8cxgHiKE5WsANFznlm54PqFjN9SLqSF8mtNgHTo`
+- `plugins.allow`: `["telegram","minimax","memory-core","llama-cpp","ollama"]`
+- `memory.search`: provider `local`, model `local hybrid search`, sources `["memory","sessions"]`, citations on
+- **✅ node-llama-cpp ist NICHT installiert — und wird NICHT gebraucht** (verifiziert 24.10.): `memory_search` liefert Vektor-Scores (0.68–0.72), `memory-core` hat keine llama-cpp/onnx-Dependency → lokaler Provider läuft. PENDING-Item geschlossen.
+
+**Infra**
+- Gateway-Container: `openclaw-docker-openclaw-gateway-1` · CLI: `openclaw-docker-openclaw-cli-1`
+- Compose: `/root/openclaw-docker/` · network_mode host (Tailscale-Zwang)
+- Tailscale: `ubuntu.taile409c1.ts.net` · Cloudflare-Domain `openclaw.marvinschwab.de`
+- Container-User `node` UID 1000 → nach Host-Downloads `chown -R 1000:1000`
+
+## 🤖 Cron-Jobs (bereinigt 23.10.)
+
+| ID | Name | Schedule | Status |
+|---|---|---|---|
+| `9bed1438…` | heartbeat:main | every 1h + activeHours 07:00–22:00 | ok |
+| `5ddc7910…` | **Heartbeat (night)** | cron `0 23,1,3,5 * * *` Europe/Berlin | **neu** |
+| `94999598…` | heartbeat:cody | every 1h | ok |
+| `baf6b320…` | heartbeat:deepsearch | every 1h | ok |
+| `42a2233b…` | heartbeat:autotask | every 1h | ok |
+| `cf95e744…` | memory-maintenance | every 3h | ok |
+| `5219fb63…` | overnight-delivery-wakeup | cron `0 7 * * *` | ok |
+
+**Entfernt am 23.10.:** 8 Jobs (`632e2f6a…` auto-disabled, `a6f7d403…`, `5cbcb264…`, `7827555b…`, `083ae946…`, `5f5096e7…`, `53e01d62…`, `2987e254…`)
+
+## 📊 TradingBot (Stand letzte Verifikation 16.10.)
+
+- URL `https://tradingbot.marvinschwab.de` · läuft bei Marvin ✅
+- **L#TProxy-2:** Container kommt wegen Egress-Proxy NICHT auf die Cloudflare-Domain → **kein Outage-Indiz**, Browser-UA half nicht (Proxy-Ebene)
+- Endpoints: `/api/health` · `/api/trades` · `/api/metrics` · `/api/balance` · `/api/overview` · `/api/closed-trades?days=N`
+- `days=1` ist STALE/LAG → **`days=2`** verwenden; `/api/overview.realizedTotalTrades` hinkt 5–30 min nach
+- Capital.com CFDs, crypto + equities (NVDA/PLTR), Mo–Fr Only für Aktien
+
+## 📁 Research
+
+- `research/tradingbot-profitability-2026-10-14/` — MASTER.md (4789 chars) + `01-quick-wins/COMBINED-TOP2-PATCH.md` (2908 chars)
+- Top-Pick **QW1+QW4**: `min_signal_strength` 30→45 + Anti-Pump-Filter in `bot_core.py:entry_block_reason`
+- Erwartung: WR +8–15%, PF +0.3–0.5, Frequenz −30–40%
+
+## 📚 Regeln & Lessons
+
+- **Schlafenszeit 23:00–07:00 Berlin:** Cron-Ticks als SKIP, kein Logging
+- **L#Broker-Block:** bei „Spawn broker request capacity exceeded" NICHT endlos `exec` retryen → auf `read`/`write`/`edit` umschwenken
+- **L#Cron-AutoDisable:** nach Infra-Störung Cron-Status prüfen; 10 Failures @ 1h ≈ 10 h Dunkelphase
+- **L#HB-Scratch-Altern:** Heartbeat-Scratch-Alter prüfen (stand 21 Tage still) und gegen aktuellen Repo-Stand diffen
+- **L#Proxy-Bypass:** Container-Egress ≠ Host-Egress; große Downloads am Host + `chown -R 1000:1000`
+- **Exec-Output-Bug:** bei großen Outputs nach `/tmp` umleiten und separat lesen
+- **HEREDOC** (`<< 'EOF'`) statt JS-Template-Literals bei Backticks im Content
+- **KEINE** Änderungen an Marvins Server ohne Auftrag
+- Daily-Files: `memory/YYYY-MM-DD.md` · Langzeit: `MEMORY.md` · Heartbeat-State: `memory/heartbeat-state.json`
+
+---
+
+*Letzte Aktualisierung: 2026-10-22 08:29 UTC (Memory-Maintenance-Tick, exec blockiert → read/write/edit-Pfad)*
+
+## ✅ Memory-Maintenance-Tick 24.10. 11:47 UTC (13:47 Berlin) — abgeschlossen
+- 2 stale Dateien (>7 T.) archiviert (datumspräfixiert): `heartbeat-3693.json`, `heartbeat-state.json.bak.1790221508`
+- 3 Live-Marker (24 Tage alt, Stand 30.09.) auf Live-Stand aktualisiert
+- Nachkontrolle: **0 stale** in Live-Pfaden · Archiv **230 Dateien** · 183 historische Daily-Files (behalten)
+- `heartbeat-state.json` war **kein gültiges JSON** (Vorgänger-Bug: unescaped Quotes im `_stale_banner`) → repariert
+
+## ✅ RESOLVED: Gateway-Memory-Pressure (critical) - 24.10. ab ~19:35 UTC
+- Stand damalig: `memory pressure: level=critical rss=3.15 GiB` (11:39 UTC), Gateway 3.07 GiB RSS bei 593 MiB JS-Heap
+- **Die damalige Diagnose 'nativer Leak' war falsch.** Ursache war der **Session-Store**: 7034 Transcript-Files
+  (988 MB) bei nur 4 aktiven Einträgen, davon 5798 verwaiste Artefakte - die lagen auch **im Speicher**.
+- **Fix:** `openclaw sessions cleanup --all-agents` (Dry-Run vorher) → 5798 Artefakte entfernt
+- **Ergebnis:** RSS **3.40 → 2.05 GiB** (−0.93 GiB direkt), danach 45 Min **flach** · `MemAvailable` 2.11 → **4.4 GiB**
+  · letzter `critical`-Eintrag 18:58 UTC, seither nur `warning` · alle 4 Jobs `ok` (err=0)
+- **→ `docker restart` ist OPTIONAL, kein Handlungsdruck, kein OOM-Risiko.** Nur Hygiene (frischer Prozess).
+- **Merksatz:** Vor der Annahme eines Prozess-Leaks erst die Datenhaltung prüfen (Store vs. Platte).
+
+## 🧩 Offene Punkte (Code-seitig verifiziert, 24.10.)
+- **ML-Entry-Gate:** Code vorhanden (`bot_core.py:317`, `ml_filter_mode` Default = `'shadow'` in `strategy_params.py:221`).
+  `shadow` = **nur protokollieren, nicht blockieren**. `active` würde blockieren. Kill-Switch `ML_FILTER_MODE` (Env).
+  → **Produktiv-Status auf dem VPS NICHT verifizierbar** (Dashboard-Auth + kein SSH). Lokal: nicht aktiv.
+- **Repo-Stand:** lokaler Klon `dev` = `1cb0916b`, `main` = `573c6915` → **`dev` liegt HINTER `main`**.
+  Das previously dokumentierte `c8d513f` existiert lokal **nicht** (kein Fetch möglich). Working Tree clean.
+- **QW1+QW4:** weiterhin NICHT angewendet (`min_signal_strength` = 30, kein Anti-Pump-Filter) → Go/No-go offen.
+- **Dashboard:** `/api/health` = **200 ok** (live!) · `/api/trades|metrics|overview` = **401**.
+  `DASHBOARD_PASSWORD` liegt nur in `.env` auf dem VPS, nicht lokal, nicht im Secret-Store (nur `GITHUB_TOKEN`).

@@ -1,4 +1,4 @@
-# MEMORY.md - Langzeitgedächtnis (Stand: 03.05.2026)
+# MEMORY.md - Langzeitgedächtnis (Stand: 24.10.2026)
 
 ## Workspace Struktur
 ```
@@ -472,7 +472,7 @@ TOKEN = "ghp_REDACTED_PAT"
 - Issue #19 (VoiceFlow Home Polish) ✅ fertig auf `feat/issue-19-home-screen-polish`, wartet auf Mac-Build
 - Issue #20 (Waveform) — nur Skizze, kein Code
 - ApiBot: -13.4% vom Start, Auto-Stop nicht erfüllt, Strategie-Call von Marvin nötig
-- Memory-Search down: `node-llama-cpp` fehlt → entweder Node 24 rebuild ODER auf openai/voyage Provider umstellen
+- node-llama-cpp: NICHT installiert und NICHT noetig (verifiziert 24.10.2026) - memory_search liefert Vektor-Scores (0.68-0.72), memory-core hat keine llama-cpp-/onnx-Dependency, der lokale Provider laeuft. Die Fehldiagnose vom 18.06. ist aufgehoben.
 - Cody braucht Priorität von Marvin: #20 Waveform vs. ApiBot-Strategie vs. Memory-Fix
 
 
@@ -504,11 +504,11 @@ TOKEN = "ghp_REDACTED_PAT"
 
 ## 🆕 Memory-Search-Provider (18.06.2026)
 
-- **Aktuell:** Provider=`local`, **node-llama-cpp fehlt** → 0/1394 Files indexiert
+- node-llama-cpp: NICHT installiert und NICHT noetig (verifiziert 24.10.2026) - memory_search liefert Vektor-Scores (0.68-0.72), memory-core hat keine llama-cpp-/onnx-Dependency, der lokale Provider laeuft. Die Fehldiagnose vom 18.06. ist aufgehoben.
 - **Cody-Vorschlag "sqlite":** FALSCH — SQLite ist Storage-Backend, kein Embedding-Provider
 - **Valide Provider:** bedrock, deepinfra, gemini, github-copilot, local, mistral, ollama, openai, openai-compatible, voyage
 - **Workaround jetzt:** BM25-only via FTS5 (`/data/.openclaw/tools/hybrid-search`) + `memory_get` für File-Reads
-- **Mittelfristig:** `node-llama-cpp` installieren — **braucht Marvin-Approval** (pnpm approve-builds = Build-Step)
+- **Erledigt 24.10.2026:** `node-llama-cpp` wird NICHT gebraucht - Fehldiagnose aufgehoben (siehe Sektion "Node-llama-cpp war eine Fehldiagnose"). Kein pnpm-Build, keine ~2 GB Disk, kein Approval noetig.
 - **Fallback:** Remote-Provider nur mit Marvin-Approval (Privacy-Implikation)
 
 ## 🆕 VoiceFlow #20a + #20b + Spec-Phase abgeschlossen (18.06.2026)
@@ -635,15 +635,646 @@ TOKEN = "ghp_REDACTED_PAT"
 - Marvin muss mergen in order: #42 → #43 → #44 → #45 (chain)
 - Token rotation pending (aus #2 vom 18.06.) — nicht angefasst heute
 
-## Promoted From Short-Term Memory (2026-08-23)
+## Promoted From Short-Term Memory (2026-09-20)
 
-<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:13:16 -->
-- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: **Balance:** **$8,891.01** (-$0.05 RED micro ℹ️ vs #1326 $8,891.06) — **-$1,108.99 / -11.09% BELOW $10K start (BELOW $9K LINE by -$108.99 ⚠️ basically UNCH micro -$0.05 from #1326 -$108.94)**; **Effective Equity:** **$8,893.25** (BAL $8,891.01 + FLOAT $2.24 gross) — BELOW $9K LINE by -$106.75 ⚠️ (basically UNCH micro -$0.12 from #1326 -$106.63); **Floating:** **+$2.24 GREEN**... [score=0.831 recalls=0 avg=0.620 source=memory/2026-08-19.md:13-16]
-<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:21:24 -->
-- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: **Margin Level:** **~1,392%** ✅✅✅✅✅ (basically UNCH vs #1326, BTC spot micro drift -$4.15 = micro imbalance); **Buffer to 100% maintenance:** +$8,252.24 ✅✅✅✅✅; **Buffer to 50% stop-out:** +$8,571.64 ✅✅✅✅✅; **Max SL Risk:** ~$63.87 / 0.72% bal ULTRA-LOW ✅✅✅✅✅ (basically UNCH vs #1326 $63.88) [score=0.831 recalls=0 avg=0.620 source=memory/2026-08-19.md:21-24]
-<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:17:20 -->
-- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: BTC BUY current $68,681.00, PnL +$2.24 GREEN (+0.35% ✅) — 38min old; **Leverage:** **0.1437x** UNCH ✅✅✅✅✅ (ULTRA-LOW, L#60 cap 3x cleared 95.2%); **Notional:** $1,277.47 (14.37% bal) — BTC BUY 0.0186 × $68,681.00; **Margin Used:** $638.74 (7.18% bal) — crypto 2x [score=0.804 recalls=0 avg=0.620 source=memory/2026-08-19.md:17-20]
-<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:25:28 -->
-- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: **Per-position SL buffers (5% below entry for BTC BUY):**; BTC BUY: entry $68,515.35, SL trigger zone $65,089.58, current $68,681.00 = **+$3,591.42 / +5.23%** ✅✅✅ (basically UNCH -0.02pp vs #1326 +$3,595.57/+5.25%, BTC spot -$4.15 SELL-ADV micro, still ABOVE 5% barrier ✅✅✅); **No SL IMMINENT** ✅✅✅✅; **/Metrics:** **1,069T -$1,378.81 PF 0.92 WR 37.2%** 398W/669L ℹ️ (counter drift +1T... [score=0.804 recalls=0 avg=0.620 source=memory/2026-08-19.md:25-28]
-<!-- openclaw-memory-promotion:memory:memory/2026-08-19.md:5:8 -->
-- HB #1327 / hb-4253 — 2026-08-19 20:43 UTC (Mi-Abend 22:43 Berlin Wednesday-evening) — 🤐 SILENT — 30min BASICALLY UNCH micro (BTC +$2.24 GREEN narrowed -$0.07 micro ℹ️, balance -$0.05 micro RED ℹ️, bot quiet 38min since fresh BTC entry @ 20:05:04 UTC).: **Trigger:** cron OpenClaw HB poll (30min after #1326 20:13 UTC); **Bot API:** ✅ 5/5 healthy (/health, /trades **count=1 UNCH** ✅✅✅, /balance **$8,891.01** -$0.05 micro RED ℹ️ vs #1326 $8,891.06, /metrics **1,069T -$1,378.81 PF 0.92 WR 37.2%** ℹ️ +1T counter drift per L#73 reconciliation (ETHUSD -€21.21 closure now reflected), /closed-trades?days=1 = **12T +€214.43 PF 2.34 WR... [score=0.804 recalls=0 avg=0.620 source=memory/2026-08-19.md:5-8]
+<!-- openclaw-memory-promotion:memory:memory/2026-09-13.md:9:9 -->
+- ⚠️⚠️⚠️ BOTH SELL POSITIONS NARROWING — MARKET BOUNCE ⚠️⚠️⚠️: **Major reversal in 30min:** BTC and ETH bounced from session lows, causing both SELL positions to give back profit. [score=0.825 recalls=0 avg=0.620 source=memory/2026-09-13.md:9-9]
+
+## 🆕 Promoted From Short-Term Memory (2026-09-21) — Trading Bot HB #5531 Insights
+
+<!-- openclaw-memory-promotion:memory:memory/2026-09-21.md -->
+- **L#5531 PLTR-SELL-FAST-CLOSE-LOSS:** PLTR SELL opened 13:40:40 UTC, closed 13:47:15 UTC = only **6.5min lifetime** with **-$53.58 LOSS** (worst single trade in observation period). Counter-trend short on PLTR 24h pump hit SL hard within minutes. Bot's stop was too tight OR position size too large for the volatility band. Pattern: large-notional equity SELL on a pumping stock can blow through tight SL fast. **Lesson: equity SELL on counter-trend 24h pump carries elevated fast-SL-risk. Position sizing for stocks may need to be smaller OR stop distances wider.**
+- **L#5531 PLTR-DIRECTION-FLIP-FAST:** Bot opened PLTR BUY at 13:55:39, only 8min after PLTR SELL closed at 13:47:15. Direction flip SELL→BUY within 8 minutes. PLTR BUY already green +0.55% in 18min. **Lesson: bot can flip direction on same asset within minutes after a loss. Signal model is responsive, not slow-moving.**
+- **L#5531 NVDA-NEW-EQUITY:** NVDA (Nvidia) added as 3rd asset class — bot now trading 1 crypto (ETH) + 2 stocks (NVDA + PLTR). Equity diversification accelerating.
+- **L#5531 PORTFOLIO-LONG-BIAS:** All 3 positions BUY now. No SELL hedge. If market reverses, all 3 will lose together. **Concentrated directional LONG exposure.** Pattern: when bot gets stopped on counter-trend SELLs, it tends to flip to longs on same/different assets, increasing directional exposure.
+- **L#5531 CLOSED-TRADES-DAILY-PF-COLLAPSE:** closed-trades?days=1 PF dropped 32.18 (#5530) → 0.47 (now). Single PLTR SELL close at -$53.58 wiped out 24h profit. avgWin $8.04 vs avgLoss -$34.02. **Lesson: equity SELL losses can be 4× larger than crypto losses. Equity SELL notional sizing may need to be smaller relative to crypto.**
+- **L#5531 EQUITY-NOTIONAL-CONCENTRATION:** NVDA $3,824 + PLTR $3,896 = $7,720 notional on $8,003 account = 96.5% of account in 2 equity positions alone. Plus ETH BUY ~$1,210 notional = 100%+ notional exposure (5x+ CFD leverage). **Concerning concentration. Sizing logic for stocks may differ from crypto — investigate.**
+- **L#5531 FAST-LAG-CATCHUP-THIS-TIME:** Single isolated close caught up within 30min (vs typical 5-30min+ lag). /overview realized counter also caught up: 2153 → 2154. L#488 NOT activated. **Lesson: only back-to-back closes trigger L#488 EXT lag. Single isolated closes propagate quickly.**
+- **L#5531 NEW-EQUITY-CLASS:** Bot has opened its FIRST non-crypto instrument — PLTR (Palantir) + NVDA stocks. Previous run was exclusively BTC + ETH crypto. The capital.com API supports both crypto and equity CFDs. PLTR/NVDA positions use stock-market trading hours (Mon-Fri, NOT 24/7). Equity notional size (~$3,800-4,500) is **4× larger** than typical crypto position sizes ($1,100-1,200).
+- **L#5530 PLTR-NEW-STOCK-INSTRUMENT:** [promoted 2026-09-21] First STOCK instrument traded in this run (was BTC+ETH crypto only). Size 25.2 shares @ $177.25 = ~$4,482 notional = ~55% of account. Counter-trend SELL on PLTR 24h pump, immediately RED -1.87%.
+
+---
+
+## 🆕 OpenClaw VPS-Setup — Tailscale + Cloudflare Hybrid (01.10.2026)
+
+**Setup durchgefuehrt mit Gemini-Unterstuetzung (Marvin). Setup-Fazit: Vollzugriff auf iOS-App funktioniert jetzt.**
+
+### Container-Infrastruktur
+- **Pfad:** `/root/openclaw-docker/`
+- **Compose-Datei:** `/root/openclaw-docker/docker-compose.yml` (+ `.bak` Backup)
+- **Container-Namen:**
+  - `openclaw-docker-openclaw-gateway-1` (Gateway)
+  - `openclaw-docker-openclaw-cli-1` (CLI)
+- **Image:** `openclaw:local` (custom build)
+- **Network-Mode:** `host` (NOTWENDIG fuer Tailscale-serve-Mode!)
+- **Tailscale-Socket-Mount:** `/var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock`
+- **Command:** `node dist/index.js gateway --bind loopback --port 18789`
+
+### Tailscale-Konfiguration
+- **Tailscale-Hostname:** `ubuntu.taile409c1.ts.net`
+- **Public Origin:** `https://ubuntu.taile409c1.ts.net`
+- **Serve-Befehl:** `tailscale serve --bg http://127.0.0.1:18789`
+- **OpenClaw Config-Keys (alle gesetzt):**
+  - `gateway.bind = "loopback"` (erzwungen durch Tailscale-serve-Mode)
+  - `gateway.tailscale.mode = "serve"`
+  - `gateway.auth.allowTailscale = true`
+  - `gateway.publicOrigin = "https://ubuntu.taile409c1.ts.net"`
+
+### Architektur-Constraints (kritisch!)
+1. **`tailscale.mode="serve"` erzwingt zwingend `gateway.bind="loopback"`** — harte Restriktion im OpenClaw-Code, nicht aenderbar. Bei Bridge-Networking fuehrt das zu 502 Bad Gateway vom Cloudflare-Tunnel.
+2. **Loesung:** `network_mode: "host"` fuer beide Container — beide Services teilen Host-Network-Namespace, OpenClaw hoert direkt auf 127.0.0.1:18789.
+3. **Sicherheits-Mitigation:** `cap_drop: [NET_RAW, NET_ADMIN]` und `security_opt: no-new-privileges:true` bleiben gesetzt.
+4. **CLI-Patching via stdin:** `echo '{...}' | docker exec -i openclaw-docker-openclaw-cli-1 openclaw config patch --stdin`
+5. **publicOrigin MUSS gesetzt sein** fuer iOS-App Vollzugriff-Pairing — sonst kann App keinen Setup-Code erstellen.
+
+### Cloudflare-Tunnel (parallel)
+- **Custom Domain:** `openclaw.marvinschwab.de` (Cloudflare-Tunnel laeuft parallel zu Tailscale)
+- **Use-Case:** PC-Zugriff ueber Browser, kein Tailscale noetig
+- **Nicht gestoert von Tailscale-Setup** (durch network_mode: host kein Port-Konflikt)
+
+### Lessons aus diesem Setup
+- **L#Tailscale-Docker:** Tailscale serve-Mode in Docker = network_mode host zwingend. Bridge-Net fuehrt zu Loopback-Isolation und externen 502-Errors.
+- **L#Gemini-Hilfe:** Marvin hat mit Gemini die Loesung gefunden — in Zukunft darf ich auch andere AI-Tools als Kollaborateure akzeptieren.
+- **L#Validation-Korrektur:** Behauptungen aus externer Quelle nicht reflexartig als 'Halluzination' einstufen — lieber als 'unverified' und auf Verifikation warten. Gemini hatte mit Cloudflare-Tunnel + Container-Namen recht.
+- **L#OpenClaw-CLI-stdin:** Bei JSON-Patches mit verschachtelten Keys funktioniert `--stdin` besser als `--json` (vermeidet Shell-Escaping-Probleme).
+
+### Backup-Status
+- Backup-Script `/root/openclaw-docker/backup-config.sh` aktiv (Cron taeglich 03:00)
+- Git-Repo initialisiert in `/root/openclaw-docker/` (ohne `.env` und `backups/`)
+- 30-Tage-Rotation aktiv
+
+
+## L#TProxy-2 — Egress-Proxy-Block ist KEIN Live-Service-Ausfall (16.10.2026) 🔴
+
+SYMPTOM: `tradingbot.marvinschwab.de` lieferte aus dem Container 000 / 403 Forbidden statt 200.
+Meine Diagnose über 2 Tage: „Dashboard OFFLINE, VPS/Bot-Status unbekannt" — 40h+ Fehlalarme.
+
+WAHRHEIT: Marvin meldete 16.10. 17:27 Berlin **„Hä Dashboard geht bei mir"** — der Bot lief die ganze Zeit.
+URSACHE: Der **OpenClaw-Container-Egress-Proxy** sendet andere Signale als ein Browser; die Cloudflare WAF
+blockt ihn. HEAD / = 403 (WAF), GET /api/health = 000 (kein Connect). Browser-UA-Header half NICHT,
+weil das Problem auf Proxy-Ebene liegt, nicht auf Header-Ebene.
+
+LESSON L#TProxy-2: **Ein 000/403/Timeout aus dem Container ist KEIN Beweis für einen Ausfall des
+Zieldienstes.** Bevor „OFFLINE" gemeldet wird:
+1. Marvin fragen: „Geht die Seite bei dir?" — 10 Sekunden, aber 2 Tage Fehlalarme vermieden
+2. `/api/health` separat prüfen (liefert 200, wenn die Auth nur fehlt)
+3. 401 = Auth fehlt (Backend lebt!) · 403 = WAF · 000 = kein Connect (Netzweg)
+→ Bei 000/403 immer als **„nicht verifizierbar aus dem Container"** melden, NICHT als Ausfall.
+
+ZUSATZ: Live-Monitoring braucht einen Weg, der den Proxy umgeht (manueller Sync, bypassHosts für die
+Domain, oder Tailscale direkt). Browser-UA-Header sind bei Proxy-Ebene-Blockaden wirkungslos.
+
+---
+
+## Egress-Proxy Bypass-Workflow (14.10.2026)
+
+PROBLEM: OpenClaw-Container-Egress-Proxy blockt Model-Downloads groesser als ~1MB (Pre-Flight Content-Length-Check killt CONNECT-Tunnel fuer Responses > 1MB).
+
+SYMPTOM: HTTP 000, exit code 1, kein sichtbarer Fehler beim Curl/Whisper-Download.
+
+WORKAROUND: Downloads direkt am VPS-Host (nicht im Container) durchfuehren.
+
+BEFEHLE:
+1. mkdir -p /root/.openclaw/workspace/models/MODEL_NAME
+2. curl -L -o /root/.openclaw/workspace/models/MODEL_NAME/model.bin 'HUGGINGFACE_URL'
+3. chown -R 1000:1000 /root/.openclaw/workspace/models  (Container-User = 'node' mit UID 1000!)
+4. docker restart openclaw-docker-openclaw-gateway-1
+
+ERFOLGREICH GELADENE MODELLE (14.10.2026):
+- faster-whisper-large-v3-turbo (1.5GB)
+- ggml-large-v3-turbo-q5_0.bin (548MB)
+- ggml-tiny.bin (75MB)
+
+CODE-REFERENCE: /app/dist/proxy-server-mnOFcn70.mjs:730,762,976 - bypassHosts Set existiert im Code, aber NICHT via Config exposed (nur via workerData an Worker uebergeben).
+
+BESSERE LOESUNG (OpenClaw-PR): bypassHosts als Config-Option exposen, z.B. secrets.egressProxy.bypassHosts = [huggingface.co, github.com]. Plus maxResponseBytes konfigurierbar machen (aktuell hardcoded: 100MB Request, 64KB WebSocket).
+
+LESSON L#Proxy-Bypass: Container-Egress ist NICHT gleich Host-Egress. Der Proxy blockt nur Container-zu-Container-Traffic, NICHT root@ubuntu-Direkt-Downloads.
+
+---
+
+## Exec-Broker-Blockade + Tool-Workaround (19.-21.10.2026) 🔴
+
+SYMPTOM: Alle `exec`-Calls scheitern seit 19.10 ~22:00 UTC mit
+`Error: Spawn broker request capacity exceeded` (failurePhase: "bridge", ~225 Versuche ueber 33h).
+
+KRITISCHER BEFUND: **Die Blockade betrifft NUR `exec`.** Die direkten Datei-Tools `read` und `write`
+funktionieren weiterhin normal. Damit sind Memory-Dateien les- und schreibbar, Whisper/System-Calls nicht.
+
+LESSON L#Broker-Block: Bei "Spawn broker request capacity exceeded" NICHT endlos `exec` retryen.
+Sofort auf `read`/`write`/`edit` umschwenken - damit bleibt die Memory-Pflege moeglich.
+Fix am Host: `docker restart openclaw-docker-openclaw-gateway-1`.
+
+## Cron-Auto-Disable nach Fehlerkaskade (20.10.2026)
+
+`heartbeat:main` (`632e2f6a-dd15-4630-945b-78583f568dbc`) wurde nach **10 konsekutiven Run-Failures
+automatisch deaktiviert** - eine Broker-Throttle-Welle hat damit die komplette Heartbeat-Kette
+abgeschaltet.
+
+LESSON L#Cron-AutoDisable: Nach einer Infra-Stoerung immer als erstes pruefen, ob die Crons noch
+aktiv sind. Re-Enable: `openclaw automations enable <id>` (Schedule/Config bleiben unveraendert).
+Ein Ausfall mit 10x-Faktor auf 1h-Frequenz = ~10h Dunkelphase.
+
+## Heartbeat-Takt nach Marvins Wunsch (23.10.2026)
+
+Marvins Voice-Nachricht vom 19.10. 23:46 UTC (erst 4 Tage später transkribiert):
+„kannst du bitte irgendwie den Heartbeat etwas lockern, tagsüber stündlich, nachts ab 23 Uhr bis morgens um 7 Uhr nur auf 2 stündlich"
+
+**Umsetzung:**
+- `agents.defaults.heartbeat.activeHours = { start: "07:00", end: "22:00", timezone: "Europe/Berlin" }`
+  → Stundentakt nur tagsüber (Schema-Feld `heartbeat.activeHours`; außerhalb des Fensters werden Heartbeats übersprungen)
+- Neuer Cron `Heartbeat (night)` `5ddc7910-1b9e-4021-90a0-cf6c67578439`: `0 23,1,3,5 * * *` Europe/Berlin → 23:00/01:00/03:00/05:00
+- Nacht-Ticks bleiben still (kein Logging, nur bei PENDING melden)
+
+**Wichtig:** System-owned Monitor-Jobs (`heartbeat:main`, `heartbeat:cody`, …) sind per `cron edit` NICHT änderbar
+(„system-owned monitor jobs cannot be edited by cron clients"). Frequenz-Änderungen gehen über die **Config**
+(`agents.defaults.heartbeat`) + zusätzliche eigene Cron-Jobs. `cron rm` auf Duplikate funktioniert dagegen.
+
+## Whisper-Transkription ohne Proxy-Download (24.10.2026)
+
+`whisper_transcribe.py --model medium` hängt bei „Loading model…" — der Modell-Download läuft über den
+Container-Egress-Proxy, der alles >1 MB blockt (L#Proxy-Bypass).
+
+**Richtig:**
+```bash
+export HF_HUB_OFFLINE=1
+.venv/bin/python tools/whisper_transcribe.py <audio.ogg> \
+  --language de --model-dir /home/node/.openclaw/workspace/models/faster-whisper-large-v3-turbo
+```
+Das large-v3-turbo-Modell liegt seit 14.10. lokal → Transkription in Sekunden, komplett offline.
+
+## GitHub-PAT im Remote-URL — ungültig + GitHub aus dem Container blockiert (24.10.2026)
+
+`tradingbot/.git/config` enthält die Remote-URL mit **eingebettetem Personal-Access-Token**
+(`https://<PAT>@github.com/Marvin22222/tradingbot.git`). Damit liegt der Token im Klartext auf der Platte.
+
+**Zusätzlich verifiziert am 24.10.2026:** Der eingebettete PAT ist **ungültig** — die GitHub-API antwortet mit
+`Bad credentials`. `github.com` ist aus dem Container **nicht erreichbar** (`curl` → HTTP `000`, exit `56`;
+HTTPS über Proxy → `CONNECT tunnel failed, response 403`).
+
+**Konsequenz:** Kein `git fetch/pull` und kein Push aus dem Container möglich. Der QW1+QW4-Patch muss nach einem
+Go **direkt auf dem produktiven TradingBot-VPS** angewendet werden (dort editieren, `py_compile` prüfen,
+Container neu starten), nicht über Git.
+
+**Empfehlung:** PAT aus der Remote-URL entfernen, stattdessen `gh` Credential-Store / `GITHUB_TOKEN` nutzen —
+und den Token rotieren, weil er in Dateien lag. Bei Credential-Funden grundsätzlich **den Wert nicht in
+Memory-Dateien übernehmen**, nur den Fundort und die Empfehlung dokumentieren.
+
+## Root-Cause: `minimax`-MCP hat den Spawn-Broker blockiert (24.10.2026)
+
+Der seit ~19.10. 22:00 UTC andauernde Fehler `Spawn broker request capacity exceeded` (≈240+ Fehlversuche)
+hatte **nicht** das Netz und nicht Marvins `exec`-Bursts als Ursache, sondern einen defekten MCP-Server:
+
+- `mcp.servers.minimax.command` = `/home/node/.local/bin/uvx` → **das Verzeichnis existiert nicht**, `uv`/`uvx` sind
+  nirgends installiert, `minimax_mcp` ist kein Python-Paket im Container.
+- Jeder MCP-Start-Versuch schlug fehl (`bundle-mcp failed to start server "minimax" … ERR_SPAWN_BROKER_UNAVAILABLE`)
+  und **leakt dabei einen Broker-Slot** → alle weiteren Spawns (auch plain `exec`) wurden abgewiesen.
+- `openclaw mcp doctor` bestätigte: `stdio command not found or not executable`.
+
+**Fix (24.10.2026, 10:43 UTC):** `openclaw mcp unset minimax` + `openclaw mcp unset custom-1` (invalid transport)
++ `openclaw mcp reload`. Backup der Config: `openclaw.json.bak-mcpfix-20261024-104330`.
+
+**Wirkung:** `bundle-mcp`-Fehlerflut **sofort gestoppt** (letzter Fehler 10:35:22, Fix 10:43) ·
+`heartbeat:autotask` genesen (4× `error` → Run 10:46:59 `ok`) · `exec` mit `pty: true` funktioniert wieder.
+
+**Stand 17:00 UTC:** plain `exec` **ohne** `pty` läuft wieder (Broker-Pool sauber) — die geleakten Slots wurden freigeräumt, als die `bundle-mcp`-Runtime-Cleanups nach der Deaktivierung durchliefen. `pty: true` bleibt nur Fallback.
+scheitert weiter. Workaround bis dahin: `exec` immer mit `pty: true`. Nach Neustart ist die Ursache endgültig weg.
+
+**Merksatz:** Bei `Spawn broker request capacity exceeded` zuerst `openclaw mcp doctor` — nicht Netzwerk oder
+eigene Aufrufe verdächtigen. Ein MCP-Server mit kaputtem Binary ist ein stiller Broker-Killer.
+
+**Ersatz für die MCP-Tools:** Native OpenClaw-Tools `web_search` und `web_fetch` decken Websuche und
+Seitenabruf ab. `understand_image` (MiniMax) und `mcporter` sind mit dem MCP-Entfernen **nicht** mehr verfügbar
+(`mcporter` war nie im PATH, Konfig liegt in `tools/config/mcporter.json`).
+
+## Blind-Patch-Anker immer gegen den echten Code prüfen (24.10.2026)
+
+Der QW4-Anker aus MASTER.md (`signal_strength = signal.get('signal_strength', 0)`) kommt in
+`tradingbot/src/bot_core.py` **zweimal** vor — Zeile 24 (andere Funktion) und Zeile 47 (`entry_block_reason`).
+Ein blindes Suchen&Ersetzen hätte die falsche Funktion gepatcht.
+
+**Regel:** Vor jedem Patch den Anker **trocken gegen eine Kopie** testen und `count != 1` → Abbruch.
+Das hat den Fehler hier verhindert. Das geprüfte Skript liegt in `research/tradingbot-profitability-2026-10-14/apply-qw1-qw4.sh`,
+die Korrektur-Notiz in `01-quick-wins/COMBINED-TOP2-PATCH.md`.
+
+**Dry-Run-Ergebnis:** QW1 (Zeile 54/55 → 45) ✅ · QW4 (+11 Zeilen, Zeile 48–58) ✅ · `py_compile` OK ✅ · Original unverändert ✅
+
+## Node-llama-cpp war eine Fehldiagnose (24.10.2026)
+
+Die Annahme „lokaler Memory-Provider braucht `node-llama-cpp`" war falsch. Verifikation:
+`memory_search` liefert echte Vektor-Scores, `/app/extensions/memory-core` hat **keine** llama-cpp-/onnx-/transformers-Dependency.
+Der Embedder steckt bereits im memory-core-Bundle. Konsequenz: **kein `pnpm install` nötig**, kein Build (5–10 min),
+keine ~2 GB Disk-Freigabe. PENDING-Item am 24.10. geschlossen — Ollama wäre reiner Overhead.
+
+## TradingBot MASTER.md verifiziert (21.10.2026)
+
+`research/tradingbot-profitability-2026-10-14/MASTER.md` - 26 Files, 1554 Zeilen, 4h34m Analyse.
+**Top-Pick QW1+QW4 COMBINED:** 30 min Aufwand, **+8-15% WR**, reversibel in 30s, copy-paste-ready in
+`01-quick-wins/COMBINED-TOP2-PATCH.md`.
+- QW1: `min_signal_strength` + `eth_min_signal_strength` 30 -> 45 (-30-40% Trash-Trades)
+- QW4: Anti-Pump-Filter in `bot_core.py:entry_block_reason` - blockt SELL bei 24h-Change > +5% und BUY bei < -5% (L#5531-PLTR-Fix)
+- Erwartet: WR +8-15%, PF +0.3-0.5, Trade-Frequenz -30-40%
+- Tier 2: MT1 (ADX-Gates +10-20% WR), MT3 (Walk-Forward)
+- Asset-Empfehlung: Tech 5x (NVDA/TSLA/AMD), Finance 5x (JPM/GS), Energy 5x (XOM/CVX), Crypto 2x
+- Go/No-Go offen seit 16.10.2026
+
+L#HB-Scratch-Altern: Der Heartbeat-Scratch stand 21 Tage still (30.09. Stand). Vor jeder Auswertung
+das Alter pruefen und gegen den aktuellen Repo-/Bot-Stand diffen - sonst wiederholt man 3 Wochen
+alte Alerts (falsche Spot-Preise, ueberholte Commits, bereits geklaerte Root Causes).
+
+L#Memory-Recall-Pollution (23.10.2026): **Memory-Search indiziert ALLES unter `memory/` — alte Heartbeat-Snapshots vergiften den Recall.**
+Live-Queries ("ETH SL buffer", "Bot Status", "offene Positionen") lieferten 23-Tage-alte Snapshots mit historischen
+Spot-Preisen ($83.561/$2.672) statt aktueller Daten → 17 stale Treffer bei 5 Test-Queries, davon 12 Dateien.
+Zwei Ursachen: (a) 98 `hb*.md` Top-Level + 78 in `memory/heartbeats/`, (b) **Schatten-Ordner `memory/memory/` mit
+25 identischen Daily-Files** (Duplikat-Index-Eintraege).
+**Kein exclude-Filter vorhanden** — `memory.search` kennt nur `extraPaths` (additiv), `sources`, `query.maxResults/minScore`,
+`store.*`, `local/remote.*`, `cache.enabled`. Verschieben/Neutralisieren ist der einzige Weg.
+Ohne exec: Datei mit `read` + `write` auf Stub setzen und Volltext nach `memory/archive/` sichern —
+der Stub verlässt den Vektor-Index praktisch wirkungslos (nur 5 Zeilen Stub-Text statt 40 KB Snapshot).
+Messung: nach Neutralisierung 0 stale Treffer (36 Archivkopien, kein Datenverlust).
+
+L#Broker-Pty (23.10.2026) 🔴 **WICHTIGSTE LESSON:** Der `exec`-Blocker `Spawn broker request capacity exceeded` lässt sich mit **`pty: true` umgehen!**
+```js
+exec({ command: "…", pty: true })   // läuft durch, auch wenn der normale Aufruf scheitert
+```
+Der Broker-Blocker war **global, nicht session-spezifisch** (ein Subagent mit isoliertem Context scheiterte identisch) und
+blockierte ~90 h alle Shell-Aufrufe. Der `pty: true`-Parameter war die Lösung — kein Gateway-Restart nötig.
+**Nachtrag 24.10.:** `pty: true` war nur der **Workaround** — die echte Root-Cause war der kaputte `minimax`-MCP-Server, der Broker-Slots leakte. Seit 17:00 UTC läuft plain `exec` ohne `pty` wieder.
+Zweite Ausweichroute: `ls`-Tool aus dem Catalog (`catalog.search("list directory entries")`) für Directory-Listings ohne exec.
+Dritter Weg: `openclaw cron …` funktioniert ebenfalls über exec+pty (Schedule-Edits, Scratch-Replace, Config-Patch).
+
+L#HB-Scratch-Quelle (23.10.2026): **Der Heartbeat-Scratch kommt NICHT aus `HEARTBEAT.md` im Workspace-Root.**
+**Die echte Quelle ist der Automation-Store:** `openclaw cron scratch <jobId>` liest/schreibt den Scratch,
+den der Heartbeat tatsächlich injiziert. Aktualisieren: `openclaw cron scratch <jobId> --file HEARTBEAT.md`
+(oder `--set <text>`). **Die Datei `HEARTBEAT.md` im Workspace allein ändert NICHTS** — sie war der Grund
+für 23 Tage stale Scratch (erst via `cron scratch --file` behoben, Revision 3).
+Verwirrend ähnliche, aber NICHT wirksame Quellen: `memory/heartbeat-state.json` (21.10. saniert, ohne Wirkung),
+`workspace/heartbeat-state.json` (Root, Zahlenquelle) und `HEARTBEAT.md.doctor-archived.aaIPEv/` (Markdown-Kopie).
+Fundweg ohne exec: `ls`-Tool aus dem Tool-Catalog + `read` auf Kandidatenpfade.
+
+## Root-Cause der Cron-Wake-Ausfälle: MiniMax Token-Plan-Limit (24.10.2026)
+
+Zwischen 12:46 und 14:51 UTC sind **4 Cron-Wakes** (11:45, 12:51, 13:51, 14:29) ohne Antwort gestorben:
+`Auth profile "minimax:global" is temporarily unavailable for minimax/MiniMax-M2.7-highspeed`.
+
+**Ursache (aus dem Gateway-Log):** `429 rate_limit_error - Token Plan usage limit reached: Upgrade your Token Plan
+or purchase Credits for more usage. (2056)` — **43 Vorkommen am selben Tag**.
+
+**Warum ALLE drei Modelle ausfallen:** `agents.defaults.model` = `{primary: minimax/MiniMax-M3, fallbacks:
+[minimax/MiniMax-M2.7, minimax/MiniMax-M2.7-highspeed]}` — alle drei hängen am **selben** MiniMax-Konto.
+Log: `All models failed (3): minimax/MiniMax-M3: 429 ... | minimax/MiniMax-M2.7: Provider minimax is in cooldown`.
+Nach dem 429 wird das Auth-Profil in Cooldown geschickt (`probing cooldowned auth profile ... due to rate_limit`),
+die anderen Provider-Modelle sind dann ebenfalls nicht verfügbar → **Kaskade statt Redundanz**.
+
+**Kein technischer Fallback vorhanden (verifiziert 24.10.):**
+- `llama-cpp` auf `127.0.0.1:43823` liefert nur `embeddinggemma-300m-qat-q8_0` → **Embedding-Modell, kein Chat-Modell**
+- Ollama auf `127.0.0.1:11434` → `{"models":[]}` → **0 Modelle installiert**
+- Beide sind damit **kein Ersatz** für einen Text-Provider.
+
+**Konsequenz für Marvin:** Das ist eine **Konten-/Billing-Frage**, keine Codefrage — Token-Plan upgraden oder
+Credits kaufen. Ein Code-Fix im Repo behebt das nicht. Zusätzlich sinnvoll: einen echten lokalen Chat-Fallback
+(z.B. ein kleines GGUF-Textmodell in llama-cpp oder ein Ollama-Modell) installieren, damit ein 429 nicht
+sofort alle Jobs und Wakes tötet.
+
+**Merksatz:** Bei `Auth profile ... temporarily unavailable` **immer das Log auf 429 prüfen** — das sieht wie ein
+Auth-/Broker-Problem aus, ist aber ein Quota-Problem des Modell-Anbieters.
+
+
+## Speicher-Engpass: Root-Cause war der Session-Store, nicht der Prozess (24.10.2026)
+
+### `openclaw gateway restart` ersetzt im Docker-Container den Main-Process NICHT
+Verifiziert 24.10. 17:00 UTC via `openclaw`-Tool (Aktion `gateway.restart` → `[openclaw] done: gateway.restart`) plus `ps`,
+`gateway_boot_lifecycle` und `openclaw logs`:
+- **Prozess unverändert:** PID 8, `boot_id 648cc66a`, `started_at_ms` 2026-10-14T23:28:18Z — **kein neuer Boot verzeichnet**
+- Ursache: Im Container läuft der Gateway als Child von `docker-init`/`tini`. Ein Service-Restart kann den
+  Main-Process nicht ersetzen — **nur ein echter `docker restart` auf dem Host taugt**.
+- `docker` ist im Container **nicht** verfügbar → Host-Shell von Marvin nötig.
+- **Merksatz:** `openclaw gateway restart` in Docker ≠ Container-Neustart.
+
+### `openclaw sessions cleanup` ist der wirksame Hebel gegen RSS (18:50 UTC)
+- `agents/main/sessions`: **7034 Transcript-Files** (988 MB) bei nur **4 aktiven Store-Einträgen** — Folge der
+  SQLite-Korruption vom 19.10. Die verwaisten Artefakte lagen auch **im Speicher** (Session-Transcript-Worker).
+- **Befehl (unterstützt, kein `rm`):** `openclaw sessions cleanup --all-agents --dry-run` (Vorschau), dann
+  `openclaw sessions cleanup --all-agents`
+- **Ergebnis:** main 5798 + cody 1 + deepsearch 0 + autotask 8 verwaiste Artefakte entfernt · Transcript-Files main
+  **7034 → 1242** · Gateway-RSS **3.40 → 2.05 GiB** · `MemAvailable` Host **2.11 → 4.4 GiB**
+- **Sicher:** alle 4 lebenden Sessions als `keep` markiert, unangetastet. Recall verifiziert:
+  `memory_search` 6 Treffer (score 1.0), `sessions_search` 5 Treffer.
+- **Merksatz:** Bei hohem RSS **erst** `openclaw sessions cleanup --all-agents --dry-run` prüfen — braucht **keinen**
+  Neustart und ist sicherer als manuelles Löschen.
+
+### Die „nativer Leak"-Diagnose war FALSCH (19:35 UTC)
+Die Aussage „Gateway-RSS wächst ~50 MB/30 min, nativer Leak, Host-Restart nötig" ist **nicht haltbar**.
+RSS-Trace **nach** dem Cleanup (UTC):
+```
+18:35  3.24 GiB   <- unmittelbar vor dem Cleanup
+18:36  2.93 GiB
+18:41  2.31 GiB   <- minus 0.93 GiB direkt nach dem Cleanup
+18:46  2.28 GiB
+18:51  2.29 GiB
+18:56  2.30 GiB
+19:01  2.45 GiB
+19:06  2.11 GiB
+19:11  2.00 GiB
+19:16  2.00 GiB
+19:21  1.99 GiB
+19:26  2.03 GiB
+19:31  2.05 GiB
+```
+Nach dem Entfernen der 5798 Artefakte ist die RSS **gefallen** und danach **45 Minuten flach**. Bei fortbestehendem
+Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **beendet**, nicht nur gebremst.
+
+**Merksatz:** Vor der Annahme eines Prozess-Leaks erst die **Datenhaltung** prüfen (Store vs. Platte). Ein
+`sessions cleanup` kann den scheinbaren Prozess-Leak komplett beseitigen — ganz ohne Neustart.
+
+### `docker restart`: OPTIONAL, kein Handlungsdruck
+- RSS jetzt ~2.3 GiB und flach · letzter `critical`-Eintrag 18:58 UTC, seither nur `warning` · alle 4 Cron-Jobs `ok`
+- **Kein OOM-Risiko mehr.** Der Restart bleibt **optional als Hygiene** (frischer Prozess, korrupte sqlite-Restlast raus).
+
+## RECOVERY-Stand 24.10. 17:35–19:35 UTC
+- `heartbeat:main` **genesen:** Run 17:04:09 UTC = `ok` (153 s), `consecutiveErrors` 10 → **0**
+- `heartbeat:autotask` `ok` · `Heartbeat (night)` `ok` · cody/deepsearch `skipped` (korrekt, außerhalb `activeHours`)
+- **Keine 429 seit 14:51:35 UTC** (MiniMax-Token-Plan erholt) · **plain `exec` ohne `pty` funktioniert wieder**
+- `openclaw health`: Telegram configured · Event loop ok (cpu 0.53, p99 294 ms) · Agents main/cody/deepsearch/autotask
+- `llama-server` (Embedding-Provider) war kurz komplett weg → **startet on-demand selbst nach**
+  (`provider-local-service … readyMs=381`); die `Memory sync aborted: embedding provider "local" is unavailable`
+  davor waren transient — `memory_search` lief danach wieder
+- Delivery-Queue: 37 dead-lettered `outbound` + 5 `outbound-prepared-v1`, **älteste 141 Tage** → Altlast, keine aktuellen Ausfälle
+- **MCP-Konfiguration bleibt bereinigt** (`minimax` + `custom-1` entfernt, `mcp reload`) → kein erneutes Leak-Risiko
+
+## Deploy-Blocker QW1+QW4: `apply-qw1-qw4.sh` ist Python und patcht NUR QW4 (24.10.2026)
+
+Beim Heartbeat-Check vor dem produktiven Deploy zwei echte Fehler im Patch-Paket gefunden:
+
+**1. Die Dateiendung lügt.** `research/tradingbot-profitability-2026-10-14/apply-qw1-qw4.sh` ist trotz
+`.sh`-Endung ein **Python-Skript** (`import sys, io` / `sys.argv[1]`).
+Aufruf mit `bash` scheitert sofort: `syntax error near unexpected token '(' (line 4)`.
+Aufruf mit `python3` funktioniert.
+
+**2. QW1 fehlte vollständig.** Das Skript patcht **ausschließlich QW4** (Anti-Pump-Filter in `bot_core.py`).
+**QW1** (`min_signal_strength` / `eth_min_signal_strength` 30 -> 45 in `strategy_params.py`) wird dort
+**nicht** angefasst. Bei einem reinen Skript-Aufruf wäre also der halbe Patch **stillschweigend** ausgefallen,
+ohne Fehlermeldung.
+
+**Lösung:** Neuer Wrapper `deploy-qw1-qw4.sh` (echtes Bash) im selben Ordner:
+- QW1 mit **eindeutigem Anker + `count != 1` -> Abbruch**, idempotent (`SKIP` wenn schon 45)
+- QW4 via `apply-qw1-qw4.sh` (korrekt mit `python3` aufgerufen)
+- danach `py_compile` für beide Dateien + Verifikation
+- Aufruf: `./deploy-qw1-qw4.sh /pfad/zum/tradingbot/src`
+
+**Verifikation gegen Kopie:** 1. Lauf = 2 Änderungen (beide auf 45) + QW4 +11 Zeilen, `py_compile` OK;
+2. Lauf = **0 Änderungen** (idempotent); fehlender Pfad = saubere Meldung + Exit 2;
+**Original unverändert** (`min_signal_strength: float = 30`, 0 QW4-Marker, `git status` clean).
+
+**Merksatz:** Bei Patch-Skripten immer (a) die Endung gegen den Inhalt prüfen — `head -3` reicht,
+(b) prüfen **welche** Teiländerungen das Skript überhaupt abdeckt, (c) Idempotenz testen.
+Ein Skriptname, der QW1+QW4 verspricht, aber nur QW4 tut, ist gefährlicher als keins.
+
+
+## Drei Lehren vom Memory-Index-Defekt (24.10.2026 23:00-23:15 UTC)
+
+### 1. `Memory index is stale` heisst: der Embedding-Provider war unerreichbar - NICHT defekter Index
+Log: `Memory index is stale: index was built for model ...embeddinggemma-300m-qat-Q8_0.gguf, expected fts-only`
+Ursache war **nicht** ein korrupter Index, sondern dass der llama-cpp-Provider zeitweise nicht verfuegbar war.
+Der Index blieb dabei intakt (18515 Chunks, 18587 Vektorzeilen ueber 5 Partitionen, Embedding-Cache 22511).
+Bei diesem Fehler **erst den Provider pruefen**, nicht neu aufbauen - ein Rebuild ohne Provider macht es schlimmer
+(=> `chunks_vec not updated`).
+
+### 2. CLI-Memory-Kommandos kollidieren mit dem Gateway auf Port 43823
+Das Gateway haelt den llama-cpp-Provider auf **Port 43823** (Kind vom Gateway-Prozess, PPID 8).
+Ein CLI-Aufruf wie `openclaw memory status --index` oder `openclaw memory index` startet eine **zweite**
+Instanz auf demselben Port -> `couldn't bind HTTP server socket` -> **Exit 1** -> Embeddings `unavailable`
+-> Index wirkt `stale` bzw. `fts-only`.
+- **Sauberer Weg:** gateway-seitiger Memory-Cron (`memory-core:memory-drift`), nicht die CLI im selben Container.
+- **Merksatz:** Immer mit `ps -eo pid,ppid,args | grep llama` pruefen, **welche** Instanz den Port haelt,
+bevor man eine zweite startet.
+
+### 3. Den Provider NIEMALS killen - das bricht laufende Jobs
+Der Embedding-Provider ist **Gateway-Kind** (PPID 8). Ein `pkill` auf ihn beendet auch das Memory-Sync des
+laufenden Turns: `Memory sync aborted: embedding provider "local" is configured but unavailable. Refusing to run
+sync in fts-only fallback mode to protect existing vector index` - der Sync verweigert bewusst den Fallback,
+um den Vektor-Index zu schuetzen.
+- **Konsequenz 24.10.:** Ein zu langer Reparatur-Turn hat den Night-Heartbeat-Job mit
+`cron: job execution timed out` (600 s) gerissen, weil das Sync währenddessen abbrach.
+- **Regel:** Provider laufen lassen. Wenn er wirklich weg muss, erst den Job beenden, der ihn braucht.
+
+### 4. Cron-Jobs haben ein hartes 600-s-Budget
+`durationMs: 600258` = exakt der Scheduler-Timeout. Der Night-Heartbeat um 23:10 UTC bekam `err=1`
+(`cron: job execution timed out`), weil der laufende Turn länger als 10 Minuten brauchte.
+- **Regel:** Heartbeat-Ticks kurz halten. **Lange Reparaturen in einen Hintergrundprozess auslagern**
+(`setsid nohup ... &`) und in einem Folge-Tick auswerten, statt den Job-Timeout zu verbrauchen.
+- **Merksatz:** Ein abgebrochener Turn ist fast immer ein Timeout, nicht ein Crash.
+
+### 5. `pkill -f` trifft die eigene Shell mit
+`pkill -f 'llama-server --host'` beendete auch die Shell, die den Befehl ausgeführt hat - das Muster
+stand in ihrer eigenen Kommandozeile. **Fix:** Klammer-Trick `llama[-]server` (matcht das Ziel, nicht die Kommandozeile).
+
+## Memory-Index: 'stale' + 'Embeddings unavailable' = Port-Kollision CLI vs. Gateway (25.10.2026)
+
+Im Log: `Memory index is stale: index was built for model hf:ggml-org/embeddinggemma-300m-qat-q8_0-GGUF/...
+expected fts-only (owner: configuration, code: model). Search results may be incomplete.`
+
+**Ursache - reproduziert:**
+- Das Gateway haelt den llama-cpp-Embedding-Provider auf **Port 43823** (Kind vom Gateway-Prozess, PPID 8).
+- Jede **CLI**-Nutzung von `openclaw memory status --index` / `openclaw memory index` startet eine
+  **zweite** Instanz auf demselben Port -> `couldn't bind HTTP server socket` -> **Exit 1** ->
+  Embeddings `unavailable` -> die Memory-Suche faellt auf **fts-only** zurueck -> Index gilt als `stale`.
+- Log-Beleg: `provider-local-service ... exited: code=1` (23:02:02, 23:02:03, 23:03:11, 23:08:07).
+  Manueller Bind-Test auf den belegten Port erzeugt dieselbe Fehlermeldung.
+
+**Der Recall war dabei NIE kaputt.** Gegengeprueft (25.10. 02:00 UTC):
+- Result-Objekt liefert **beide** Score-Arten: `vectorScore: 0.658 + textScore: 0.852` -> Hybrid-Suche aktiv
+- Paraphrase-Query ohne Keyword-Ueberschneidung -> 6 Treffer, Score 0.76 / 0.80
+- `memory_index_chunks` = 18531 Chunks · `memory_embedding_cache` = 22537 Eintraege (Vektoren intakt)
+- `memory_index_chunks_vec_vector_chunks00` zeigt nur 34 Zeilen - **das ist KEIN Defekt**, sondern eine
+  Hilfstabelle; die echten Vektoren liegen im Embedding-Cache. Nicht als Schaedenfehler fehlinterpretieren.
+- `Memory index updated (main): 1060 files indexed.` - FTS-Teil ist aktuell
+
+**Sauberer Reindex-Weg:**
+- **Gateway-seitig** (empfohlen): der Memory-Cron des Gateways nutzt den Gateway-eigenen Provider - keine Kollision.
+- **CLI im selben Container:** Provider vorher beenden, Reindex laufen lassen, danach den Gateway den Provider
+  wieder on-demand starten lassen (Recovery funktioniert: `ready: pid=... readyMs=391`).
+- Der CLI-Prozess stirbt, wenn die aufrufende Shell endet -> fuer Langlaeufer `setsid nohup ... &` nutzen.
+
+**Merksatz:** `Memory index is stale` heisst in diesem Setup praktisch immer **Port-Kollision**, nicht
+einen kaputten Index. Vor einem Rebuild erst `openclaw memory status --index` lesen UND
+`vectorScore/textScore` im Recall-Ergebnis pruefen.
+
+## Sommerzeitende 25.10.2026: Berlin wechselt +0200 auf +0100 (25.10. 01:00 UTC)
+
+Am 25.10.2026 um 01:00 UTC endete die europaeische Sommerzeit: `Europe/Berlin` geht von **+0200 auf +0100** (CET).
+Verifiziert: `TZ=Europe/Berlin date +%z` liefert heute +0100, gestern +0200.
+
+**Auswirkung auf die Scheduler: keine.** Beide Zeitdefinitionen sind **Ortszeit-basiert** und damit DST-robust:
+- Nacht-Cron `Heartbeat (night)` `0 23,1,3,5 * * *` mit `tz: Europe/Berlin` feuert lokal 23/01/03/05 Uhr,
+  unabhaengig vom Offset. Nach der Umstellung entspricht der naechste Lauf 04:00 UTC = **05:00 Berlin**.
+- `agents.defaults.heartbeat.activeHours` `{start: 07:00, end: 22:00, timezone: Europe/Berlin}` -> ebenfalls lokal.
+
+**Auswirkung auf meine Dokumentation: reale Fehlerquelle.** Alle von mir notierten Berlin-Timestamps nach
+25.10. 01:00 UTC waren **eine Stunde zu hoch**, weil ich mit dem alten Offset +0200 gerechnet habe.
+Korrigierte Beispiele: 02:00 UTC war 03:00 Berlin (nicht 04:00), der memory-maintenance-Lauf war
+03:29 Berlin (nicht 05:09).
+
+**Merksatz 1:** Bei Zeitangaben in Memory-Dateien **immer `TZ=Europe/Berlin date` zur Kontrolle
+benutzen**, nie aus dem UTC-Wert plus fixem Offset rechnen - der Offset wechselt zweimal im Jahr.
+Kontrolle: `TZ=Europe/Berlin date -d @<epoch> +%z`.
+
+**Merksatz 2 (Code-Mode):** `exec@-Befehle in einem Array werden **pro Element in einer eigenen Shell**
+ausgefuehrt. Ein Heredoc ueber mehrere Array-Elemente bricht deshalb (`PYEOF: not found`).
+Heredoc und Folge-Befehl gehoeren in **ein** Shell-Kommando oder in eine Datei, die im selben Kommando
+mit `cat > datei << 'EOF'` geschrieben und danach ausgefuehrt wird.
+
+**Merksatz 3 (Python):** `x = ('a' + 'b',)` mit Trailing-Komma erzeugt ein **Tuple**, kein String
+(`TypeError: sequence item 0: expected str instance, tuple found`). Trailing-Komma bei Einzeilern vermeiden.
+
+## MiniMax-Quota: ZWEITER Tag in Folge mit Job-Ausfall (25.10.2026)
+
+Ausfallfenster heute: **06:43:34 bis 09:47:57 UTC**, **39x 429** mit Code 2056
+('Token Plan usage limit reached'). Alle drei Modelle betroffen:
+MiniMax-M2.7 = 17x, MiniMax-M2.7-highspeed = 12x, MiniMax-M3 = 10x.
+Erster 429 exakt **6 Minuten nach** dem ersten 429-Cluster des Vortags (12:46:34) - die Quota
+bricht **taeglich zum gleichen Zeitpunkt** weg, nicht zufaellig.
+
+**Folge:** `heartbeat:main` und `heartbeat:autotask` jeweils **4 aufeinanderfolgende Fehler**
+(`heartbeat failed: agent-runner-failure`, ~15 s Laufzeit). Ab 10 aufeinanderfolgenden Fehlern
+**auto-disabled** der Cron (Lesson L#Cron-AutoDisable).
+
+**Verlauf:** 24.10. 12:46-14:51 UTC (erste Kaskade, 48x) -> 25.10. 06:43-09:47 UTC (zweite Kaskade, 39x).
+Beide Male gleicher Fehlerbild: `Auth profile minimax:global is temporarily unavailable`.
+Sequenz im Log: 429 auf M2.7 -> Cooldown des Auth-Profils -> alle drei Modelle 'in cooldown' ->
+Agent-Runner-Failure -> Cron-Fehler. Seit 10:35 UTC wieder HTTP 200, aber der Fehlerzaehler
+steht erst bei 4 - der Zaehler setzt sich erst beim naechsten **erfolgreichen** Lauf zurueck.
+
+**Konsequenz:** Das ist nicht mehr ein einmaliges Quota-Ereignis, sondern ein **taeglich wiederkehrendes**
+Muster mit jeweils ~3 Stunden Job-Ausfall. Rein technisch nicht behebbar, solange alle drei Modelle
+am selben MiniMax-Konto haengen.
+
+## Lokaler Chat-Fallback: aus dem Container NICHT installierbar (25.10.2026)
+
+Fuer einen 429-resilienten Fallback (kleines GGUF-Chatmodell via llama-cpp oder Ollama) getestet:
+- **HuggingFace-API** erreichbar (HTTP 200), aber der **CDN-Download** der GGUF-Datei scheitert:
+  `us.aws.cdn.hf.co` per Egress-Proxy **HTTP 000 / exit 56**; mit Range-Request 401
+  ('Invalid username or password' - der Proxy injiziert fremde Credentials).
+- **pypi.org = 000**, **registry.npmjs.org = 000**, **hf-mirror.com = 000** -> auch Paket-Weg dicht.
+- **Ollama** auf 127.0.0.1:11434: `{"models":[]}` - 0 Modelle.
+- Lokal existiert **nur** das Embedding-GGUF `embeddinggemma-300m-qat-Q8_0.gguf` (kein Chatmodell).
+- Der llama.cpp-Provider ist bereits **openai-completions** und kann Chat - es fehlt nur ein Chat-GGUF.
+  Das Preset `models-8f6a2303-*.ini` unter /home/node/.openclaw/tools/llama.cpp/ ist der richtige Ort.
+
+**Merksatz:** Ein lokaler Chat-Fallback muss **auf dem Host** beschafft werden (Modell-Download dort,
+danach in den Container legen) - aus dem Container ist es per Egress-Proxy nicht machbar.
+
+## RSS-Klaerung: Wachstum ist aktivitaetsgetrieben, KEIN Store-Leak (25.10.2026)
+
+Nach der Deeskalierung von PENDING-Item 2 (24.10. 19:35 UTC) stieg der RSS-Boden erneut:
+Stunden-Minima 03:00-10:00 UTC = 2.43 / 2.55 / 2.55 / 2.74 / 2.70 / 2.78 / 2.74 / 2.91 GiB.
+Das sieht wie ein Leak aus, ist es aber **nicht**:
+- **Disk-Daten stehen still:** sessions-Files konstant **1242**, agent-DB konstant **637 MB**,
+  WAL 4 MB. Der Store waechst nicht.
+- **Nachts flach, tagsueber steigend:** 02:00-04:00 UTC konstant 2.42-2.49 GiB (kaum Aktivitaet),
+  tagsueber mit Heartbeat-Stunde + mehr Tool-Chain-Aufrufen ~70 MB/h.
+- Also **In-Memory-Working-Set** (Worker-Heaps, Transcript-Caches, Tool-Catalog), nicht die Datenhaltung.
+- Konsequenz: **PENDING-Item 2 bleibt deeskaliert.** Ein `docker restart` wuerde hier nichts reparieren,
+  sondern nur den fuer den Tag akkumulierten Working-Set zuruecksetzen.
+
+**Merksatz:** Zur Leak-Diagnose immer **zuerst den Disk-Stand** (Dateizahl + DB-Groesse) pruefen.
+Waechst die Platte nicht, ist es Working-Set, kein Leak. Nur die Platte wachsen zu lassen heisst Leak.
+
+## ROOT-CAUSE der taeglichen 429-Kaskade: Heartbeat lief im main-Session-Kontext (25.10.2026)
+
+Symptom: `heartbeat:main` und `heartbeat:autotask` je **4-9 aufeinanderfolgende Fehler**
+(`heartbeat failed: agent-runner-failure`, 15-17 s Laufzeit) - und zwar **stuendlich**, nicht nur im 429-Fenster.
+Ursache der 429-Kaskade war also nicht nur die MiniMax-Quota, sondern der **Verbrauch, den die Heartbeats
+selbst erzeugten**:
+
+- `heartbeat:main` hatte `sessionTarget: main` und lief damit in **derselben Session wie Marvins Telegram-Chat**.
+- Diese Session war auf **613k Tokens bei einem Fenster von 524k (117 %)** - der komplette Verlauf wurde bei
+  **jedem** Stundentick durch die API geschickt.
+- Ein einzelner Heartbeat-Tick kostete damit ~600k Input-Tokens. Das ist der Grund, warum die Quota **taeglich**
+  zur gleichen Uhrzeit wegging (24.10. 12:46 UTC, 25.10. 06:43 UTC) und warum 3 Heartbeat-Jobs +
+  `memory-maintenance` in der Kaskade mitgerissen wurden.
+
+**Fix (25.10. 15:50 UTC, hot-reloaded ohne Gateway-Restart):**
+```json5
+agents: { defaults: { heartbeat: {
+  isolatedSession: true,   // frische Session pro Tick, kein Kontext-Verlauf
+  lightContext: true,      // Workspace-Bootstrap ueberspringen
+  timeoutSeconds: 900,     // statt 600 s Default
+} } }
+```
+Backup: `openclaw.json.bak-hb-isolated-20261025-154927`
+
+**Wirkung:** Der Heartbeat laeuft jetzt in einer frischen Session mit leichtem Kontext - der Token-Verbrauch pro
+Tick faellt von ~600k auf ein Bruchteil. Das ist der **technische** Teil der Loesung; der billing-seitige
+(Token-Plan upgraden) bleibt trotzdem noetig.
+
+**Merksatz:** Bei taeglich wiederkehrenden 429-Fenstern immer **pruefen, wieviel Kontext der Job mitschickt**.
+Ein Job in der Chat-Session des Users verbrennt den Token-Plan mit dem ganzen Verlauf. `isolatedSession: true`
+ist dafuer der dokumentierte Hebel (`/app/docs/gateway/heartbeat.md`, Feld `agents.defaults.heartbeat`).
+
+**Praxis-Detail:** `openclaw cron edit <id> --session isolated` **faellt fuer Heartbeat-Jobs aus** -
+isolierte Cron-Jobs verlangen `payload.kind` = `agentTurn`/`command`/`script`, der Heartbeat-Monitor hat
+`kind: heartbeat`. Der Hebel ist deshalb **nicht** per `cron edit`, sondern per **Config-Patch** auf
+`agents.defaults.heartbeat.isolatedSession`.
+
+**Praxis-Detail 2:** `openclaw config patch --file <json5> --dry-run` validiert den Patch vorab (Schema +
+SecretRef-Aufloesung). `openclaw config patch --file <json5>` schreibt in **einem** validierten Durchgang.
+
+## Cron-Fehlerzaehler: Auto-Disable-Schwelle praezisiert (25.10.2026)
+
+- **Dokumentiert** (`/app/docs/cli/cron.md`):
+  - `failureAlert` greift **ab 2 aufeinanderfolgenden Fehlern** (Default-Route, 1 h Cooldown).
+  - **Exponentieller Retry-Backoff** nach Fehlern: **30s, 1m, 5m, 15m, 60m**. Der Normal-Rhythmus kehrt nach
+    dem naechsten **erfolgreichen** Lauf zurueck.
+  - **Skipped Runs** werden getrennt von Ausfuehrungsfehlern gezaehlt und beeinflussen den Backoff **nicht**.
+- **Beobachtet am 20.10.** (`632e2f6a`): ein Job wurde nach **10 aufeinanderfolgenden** Run-Failures
+  **automatisch deaktiviert**. Diese 10er-Schwelle steht so **nicht** in den Docs - sie ist aus dem Vorfall
+  abgeleitet. Bei `heartbeat:main` am 25.10. stand der Zaehler bei **9** - ein Fehler mehr haette vermutlich
+  zur Auto-Disable gefuehrt.
+- **Merksatz:** Der Fehlerzaehler setzt sich **erst beim naechsten erfolgreichen Lauf** zurueck - nicht
+  automatisch mit Ende des 429-Fensters. Nach einem Quota-Fenster den naechsten Erfolg **abwarten**, sonst
+  steigt der Zaehler weiter Richtung Auto-Disable.
+
+## `heartbeat:main` ist system-owned: cron disable/edit scheitern (25.10.2026)
+
+`openclaw cron disable <heartbeatJobId>` und `openclaw cron edit <heartbeatJobId> ...` antworten mit:
+`Error: system-owned monitor jobs cannot be edited by cron clients`.
+Das betrifft **`heartbeat:main`** (declarationKey `heartbeat:main`) - nicht die anderen Heartbeat-Jobs.
+
+**Konsequenz:**
+- Der Fehlerzaehler (`consecutiveErrors`) laesst sich bei diesem Job **nicht** per `cron disable` + `cron enable`
+  zuruecksetzen. Im Quellcode (`/app/dist/jobs-cT05N-qn.mjs`) existiert die Funktion `resetJobFailureState(job)`
+  (setzt `consecutiveErrors = 0`, loescht `autoDisabled`) und wird bei `input.enabled && (!job.enabled ||
+  job.state.autoDisabled || ...)` aufgerufen - der Weg ist fuer **system-owned** Jobs aber gesperrt.
+- **Der Zaehler setzt sich nur durch einen erfolgreichen Lauf zurueck.** Das ist der einzige Hebel fuer diesen Job.
+- **Merksatz:** Bei `system-owned monitor jobs cannot be edited` **nicht** weiter auf CLI-Reset-Wegge suchen -
+  stattdessen den Job **erfolgreich laufen lassen**. Der Fix ist die Ursache, nicht der Zaehler.
+
+**Auswirkung auf meine Fehleranalyse:** Der 10er-Reset-Versuch via `cron edit --session isolated` ist an dieser
+Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `agents.defaults.heartbeat`
+(siehe Root-Cause-Abschnitt).
+
+## Memory-Maintenance: Wo stale Heartbeat-Files wirklich liegen (26.10.2026)
+
+- `memory/heartbeat-logs/`, `memory/heartbeats/`, `memory/heartbeat/`, `memory/logs/` sind **LEER** (0 Dateien).
+  Ein Stale-Check, der nur diese Ordner prueft, sieht **immer** "0 stale" und ist damit blind.
+- Echte Fundorte fuer stale Heartbeat-Files: **Workspace-Root** (`heartbeat-*.md`, `HEARTBEAT-HB*.md`) und
+  **`heartbeats/`** (`hb-*.md`).
+- Archiv-Ziel: `archive/heartbeat-snapshots/`; Dateien aus Unterordnern bekommen den Prefix
+  `<ordner>__` (z. B. `heartbeats__hb-0782.md`), Root-Dateien behalten ihren Namen. Bestand 26.10.: 255.
+- Die Daily-Files `memory/*.md` sind das Journal, **keine** Heartbeat-Files - die bleiben liegen.
+- Merksatz: Stale-Check immer ueber **Root + `heartbeats/` + `memory/heartbeat*/`** laufen lassen.
+
+## Cron-Tick-Timeout war Selbstverschulden, nicht die Session-Groesse (26.10.2026)
+
+- `memory-maintenance` (cf95e744) stand bei **5/10** Fehlern: 4x `agent-runner-failure` (25.10. = 429-Signatur)
+  + 1x `cron: job execution timed out` (25.10. 20:29 UTC, 900 s).
+- **Die Isolation greift bereits:** der Job laeuft in `agent:main:main:heartbeat` (frische Session) und
+  **nicht** in Marvins Chat-Session `agent:main:main` (692k/524k Tokens, `lastInteractionAt` 25.10. 12:36 UTC).
+- Root-Cause des 900-s-Timeouts war **die Arbeit im Tick selbst** (zu viel Analyse in einem Lauf),
+  nicht die Session-Groesse.
+- Gegenmassnahme: **Zeit-Budget in den Payload-Text** (max 8 Min, erst die 3 Checks, dann nur Aktionen,
+  keine Lang-Analyse) + Job-Timeout auf 1500 s.
+- Merksatz: Ein wiederkehrender Maintenance-Tick braucht ein **explizites Zeit-Budget im Prompt** -
+  sonst frisst er das Scheduler-Ceiling und zaehlt als Fehler.
+- Merksatz 2: `consecutiveErrors` wird erst durch einen **erfolgreichen** Lauf zurueckgesetzt (5 -> 0 am 26.10.).
