@@ -1292,3 +1292,9 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
 - Nebenbefund: die Live-Heartbeat-Marker liegen in `memory/.last-heartbeat-*`, die gleichnamigen im Workspace-Root sind Legacy seit 28.09.
   Marker-Dateien sind Betriebs-State, **keine** Log-Archive - bei Stale-Checks nicht wegraeumen.
 
+
+## Stale-Datei loeschen: Archiv-Kopie vorher pruefen (26.10.2026)
+- Der Working Tree des clawchat-Repos hatte **715 uncommittete Loeschungen**, davon **610 heartbeat-bezogen** - nur **52** davon sind ueber den Dateinamen im `archive/heartbeat-snapshots/` (255 Dateien) auffindbar, **558 fehlen**.
+- **Kein Datenverlust:** die 558 stecken in git HEAD (`git cat-file -e HEAD:<pfad>` = IN_HEAD) und sind ueber die Historie wiederherstellbar - sie wurden per `git rm` geloescht statt ins Archiv kopiert.
+- **Merksatz:** "Archiv-Bestand N" ist **kein** Vollstaendigkeitsnachweis. Vor dem Loeschen eines Stale-Files die Archiv-Kopie per Dateiname pruefen (`ls archive/heartbeat-snapshots/ | grep <name>`), sonst bleibt der Inhalt nur noch ueber git-Historie erreichbar. <!-- project: github.com/Marvin22222/clawchat -->
+- Nebenbefund: `git push` auf github.com ist weiterhin ueber den Egress-Proxy blockiert (`CONNECT tunnel failed, response 403`) - Commits bleiben lokal. <!-- project: github.com/Marvin22222/clawchat -->

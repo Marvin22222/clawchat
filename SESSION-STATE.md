@@ -2,8 +2,8 @@
 
 **Letzte interaktive Beobachtung:** 2026-10-19 23:55 UTC (01:55 Berlin Thu) — Marvin fragt nach Sprachnachricht
 **Agent:** Marvis (main) | Session: agent:main:main
-**Stand:** 2026-10-26 08:15 UTC (09:15 Berlin Mon)
-**Status:** Broker-Root-Cause behoben (MCP `minimax` entfernt 24.10.) - plain exec laeuft wieder ohne `pty` (verifiziert 26.10. 06:40 UTC). memory-maintenance gruen (Fehlerzaehler 0 nach Lauf 07:15 Berlin). **Trading AM wieder im Normalbetrieb: Report 26.10. 08:00 Berlin erfolgreich und zugestellt - AM-Blackout beendet.** Offen: Trading PM (error=5, naechster Versuch 13:30 UTC / 14:30 Berlin) + MiniMax-Token-Plan-Billing (Marvin) + 5 Marvin-PENDING-Items. Maintenance-Tick 08:15 UTC: 0 stale Heartbeat-Files, Daily ergaenzt, PENDING unveraendert 6 offen.
+**Stand:** 2026-10-26 10:15 UTC (12:15 Berlin Mon)
+**Status:** Broker-Root-Cause behoben (MCP `minimax` entfernt 24.10.) - plain exec laeuft wieder ohne `pty` (verifiziert 26.10. 06:40 UTC). memory-maintenance gruen (Fehlerzaehler 0 nach Lauf 07:15 Berlin). **Trading AM wieder im Normalbetrieb: Report 26.10. 08:00 Berlin erfolgreich und zugestellt - AM-Blackout beendet.** Offen: Trading PM (error=5, naechster Versuch 13:30 UTC / 14:30 Berlin) + MiniMax-Token-Plan-Billing (Marvin) + 5 Marvin-PENDING-Items. Maintenance-Tick 08:15 UTC: 0 stale Heartbeat-Files, Daily ergaenzt, PENDING unveraendert 6 offen. Maintenance-Tick 10:15 UTC: ebenfalls 0 stale Heartbeat-Files, Daily ergaenzt, PENDING unveraendert 6 offen, **NEU: 715 uncommittete Loeschungen im Working Tree** (610 heartbeat-bezogen, davon 558 ohne Archiv-Kopie - Inhalt nur noch in git-Historie) - Details im Daily-File.
 **Archiv:** Tick-Log 09.–11.10.2026 → `memory/archive/SESSION-STATE-2026-10-09-bis-2026-10-11.md` (1257 Z. / 51 KB, ausgelagert 22.10.)
 
 ---
@@ -26,7 +26,7 @@
 - **Nachts 23:00–07:00: alle 2h** (Cron `Heartbeat (night)` `5ddc7910…`, `0 23,1,3,5 * * *` Europe/Berlin)
 - Nacht-Ticks still — nur bei PENDING melden
 
-## 🟡 PENDING-Items (Stand 26.10. 08:15 UTC - 6 offen, davon 1 deeskaliert)
+## 🟡 PENDING-Items (Stand 26.10. 10:15 UTC - 6 offen, davon 1 deeskaliert)
 
 | # | Item | Status | Wer |
 |---|---|---|---|
@@ -36,6 +36,8 @@
 | 4 | Dashboard-Auth `DASHBOARD_PASSWORD` (nur in .env auf VPS) | unbeantwortet seit 14.10. | Marvin |
 | 5 | Cloudflare-Tunnel `coolify.marvinschwab.de` + DNS | manuell | Marvin |
 | 6 | GitHub-PAT rotieren + aus Remote-URL entfernen | offen | Marvin |
+
+✅ **Erledigt 26.10. (10:15 UTC Tick):** Memory-Maintenance-Tick 12:15 Berlin (STATE-AWARE) - Daily-File `memory/2026-10-26.md` existierte bereits (09:43 UTC) -> nur ergaenzt - Heartbeat-Files > 7 Tage: **0 stale** (Root/`heartbeats/`/`memory/heartbeat*/` leer, Archiv-Bestand 255) - PENDING unveraendert 6 offen (5x Marvin-Aktion, kein Agent-Fix) - **NEUER Befund: 715 uncommittete Loeschungen im Working Tree**, davon 610 heartbeat-bezogen; nur 52 per Dateiname im Archiv auffindbar, 558 fehlen dort - **kein Datenverlust** (alle in git HEAD, ueber Historie wiederherstellbar) - MEMORY.md: Lehre "Archiv-Bestand ist kein Vollstaendigkeitsnachweis - vor dem Loeschen Archiv-Kopie pruefen" - `git push` weiterhin blockiert (Egress-Proxy 403) - Job-Fehlerzaehler 0.
 
 ✅ **Erledigt 26.10. (08:15 UTC Tick):** Memory-Maintenance-Tick 09:15 Berlin (STATE-AWARE) - Daily-File existierte bereits (nur ergaenzt) - Heartbeat-Files > 7 Tage: **0 stale** (Root/`heartbeats/`/`memory/heartbeat*/` leer, Archiv-Bestand 255) - Root-Marker `.last-heartbeat-*` (28.09.) als Legacy erkannt, Live-Marker in `memory/` (24.10.), **nicht** angefasst - PENDING unveraendert 6 offen (5x Marvin-Aktion, kein Agent-Fix) - MEMORY.md: neue Lehre "429 ist nicht automatisch das Token-Plan-Limit" - Job-Fehlerzaehler 0.
 
@@ -158,3 +160,8 @@ Embeddings unavailable -> fts-only-Fallback; Reindex: 1060 files indexed; Recall
 - **QW1+QW4:** weiterhin NICHT angewendet (`min_signal_strength` = 30, kein Anti-Pump-Filter) → Go/No-go offen.
 - **Dashboard:** `/api/health` = **200 ok** (live!) · `/api/trades|metrics|overview` = **401**.
   `DASHBOARD_PASSWORD` liegt nur in `.env` auf dem VPS, nicht lokal, nicht im Secret-Store (nur `GITHUB_TOKEN`).
+
+## Heartbeat-Tick-Regel (26.10. 10:35 Berlin, Rev 23)
+- **Kein Abruf-Loop im Heartbeat-Tick:** Der 08:35-UTC-Lauf (09:35 Berlin) lief in den 900-s-Timeout, weil der Tick wiederholt `cron.runs` / `logs.tail` abriefte. Regel: max 1x `automations list` + 1x `runs` je relevantem Job, Log einmalig greppen, Rest in den Folge-Tick. <!-- project: github.com/Marvin22222/clawchat -->
+- Ein verlorener Tick ist kein Systemdefekt. Timeout-Meldung ging automatisch an Marvin (08:50:23 UTC, Telegram messageId 7640). <!-- project: github.com/Marvin22222/clawchat -->
+- Trading AM delivered; Trading PM error=5 (Billing, bereits gemeldet), naechster Versuch 13:30 UTC / 14:30 Berlin. Host unauffaellig (MemAvailable 4,0 GiB, 1242 Session-Files). <!-- project: github.com/Marvin22222/clawchat -->
