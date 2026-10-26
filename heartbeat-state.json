@@ -1,70 +1,45 @@
 {
   "lastChecks": {
-    "tradingbot_health": 1789278288,
-    "tradingbot_balance": 1789278288,
-    "tradingbot_trades": 1789278288,
-    "tradingbot_metrics": 1789278288,
-    "tradingbot_overview": 1789278288,
-    "tradingbot_closed_1d": 1789278288,
-    "tradingbot_closed_2d": 1789278288,
-    "kraken_xbt_ticker": 1789278288,
-    "kraken_eth_ticker": 1789278288,
-    "kraken_xbt_ohlc": 1789278288,
-    "kraken_eth_ohlc": 1789278288,
-    "coingecko_global": 1789278288,
-    "coingecko_simple": 1789278288
+    "tradingbot_health": 1793052181,
+    "tradingbot_auth": 1793052181,
+    "tradingbot_spot": 1793052181,
+    "tradingbot_deploy": 1793052181,
+    "note": "VERIFIED 2026-10-26 22:03 UTC: /api/health = 200 ok (116 ms). /api/overview = 401, /api/metrics = 401 (Dashboard-Passwort liegt nur in .env auf dem VPS). Spot/Combo-Zahlen bleiben ohne Auth nicht abrufbar. exec-Broker laeuft wieder (Broker-Root-Cause 24.10. behoben)."
   },
-  "lastHB": {
-    "id": 5196,
-    "timestamp": "2026-09-13T05:43:00Z",
-    "berlin": "07:43 Sun-EARLY-MORNING",
-    "balance": 8404.25,
-    "unrealized": -11.49,
-    "openPositions": 2,
-    "liveWinRate": 0.0,
-    "l154fired": 1,
-    "l154triggers": ["L#154#8"],
-    "l154deescalated": ["L#154#7"],
-    "l386Fired": true,
-    "ethLong": {
-      "pnl": -7.25,
-      "pnlPercent": -1.257,
-      "size": 0.454,
-      "entry": 2540.44,
-      "current": 2522.795,
-      "buffer_to_minus5": 2.25,
-      "buffer_to_minus10": 2.75,
-      "trigger_minus5_price": 2529.43,
-      "trigger_minus10_price": 2517.25,
-      "unfire_l154_8_price": 2540.44,
-      "unfire_l386_price": 2517.25
-    },
-    "btcShort": {
-      "pnl": -4.24,
-      "pnlPercent": -0.478,
-      "size": 0.023,
-      "entry": 77091.35,
-      "current": 77280.2,
-      "buffer_to_minus5": 0.76,
-      "trigger_minus5_price": 77364.79,
-      "unfire_l154_7_price": 77091.35
-    },
-    "cgBuffer": 1.620,
-    "cgGlobal": -3.380,
-    "cgBtcChange24h": 0.066,
-    "cgEthChange24h": 0.468,
-    "krakenCgBtcSpotDiv": 0.0034,
-    "krakenCgEthSpotDiv": 0.0044,
-    "krakenCgBtcChgDiv": 0.043,
-    "krakenCgEthChgDiv": 0.574,
-    "botQuietHours": 39.90,
-    "realizedTrades": 2084,
-    "realizedPnl": -2113.30,
-    "metricsDriftGap": 412.59
+  "currentState": {
+    "hb_number": 5828,
+    "hb_number_note": "Letzter echter Live-HB. Danach 23 Tage stale Scratch - Ursache: heartbeat-state.json (Root) + HEARTBEAT.md.doctor-archived waren nie aktualisiert.",
+    "auth_wall_up": false,
+    "auth_wall_root_cause": "Egress-Proxy im OpenClaw-Container blockt Cloudflare WAF - NICHT der Bot. Dashboard laeuft bei Marvin (verifiziert 16.10.).",
+    "last_modified": "2026-10-01T00:33:39Z",
+    "last_modified_note": "Letzter bekannter Deploy: c8d513f (Dev #59 PR #61). Dev #60 573c6915 wurde ueberholt. Live-Stand nicht verifizierbar ohne exec.",
+    "combo_estimate_usd": "UNKNOWN_BROKER_BLOCK",
+    "btc_spot": "UNKNOWN_BROKER_BLOCK",
+    "eth_spot": "UNKNOWN_BROKER_BLOCK",
+    "eth_sl_buffer_usd": "UNKNOWN_BROKER_BLOCK",
+    "eth_sl_buffer_pct": "UNKNOWN_BROKER_BLOCK",
+    "eth_sl_status": "UNKNOWN_BROKER_BLOCK",
+    "btc_position_age_hours": "UNKNOWN_BROKER_BLOCK",
+    "eth_position_age_hours": "UNKNOWN_BROKER_BLOCK",
+    "realized_streak_hours": "UNKNOWN_BROKER_BLOCK",
+    "silent_log_streak": 0,
+    "hb_pattern": "STALE-SCRATCH-FIXED-2026-10-23",
+    "open_positions": "UNKNOWN_BROKER_BLOCK",
+    "live_wr": "UNKNOWN_BROKER_BLOCK",
+    "profit_factor": "UNKNOWN_BROKER_BLOCK",
+    "balance": "UNKNOWN_BROKER_BLOCK"
   },
-  "nextHB": {
-    "id": 5197,
-    "expectedTime": "2026-09-13T06:13:00Z",
-    "berlin": "08:13 Sun-MORNING"
-  }
+  "active_blockers": [
+    "exec-broker blockiert seit 2026-10-19 ~22:00 UTC - Fix: docker restart openclaw-docker-openclaw-gateway-1",
+    "heartbeat:main 632e2f6a auto-disabled 20.10. - Fix: openclaw automations enable 632e2f6a-dd15-4630-945b-78583f568dbc",
+    "Live-Dashboard-Monitoring unmoeglich aus dem Container (L#TProxy-2) - Marvin-Checks noetig"
+  ],
+  "pending_items": [
+    "QW1+QW4 Trading-Bot deploy - Go/No-go",
+    "Llama/Local-Memory-Setup - node-llama-cpp vs Ollama",
+    "3 heartbeat:main-Duplikate loeschen (a6f7d403, 5cbcb264, 7827555b)",
+    "Cloudflare-Tunnel coolify.marvinschwab.de",
+    "Overnight-Drive-Reminder Cron 5219fb63 - Empfehlung: loeschen"
+  ],
+  "lastUpdate": "2026-10-26T22:05:00Z"
 }

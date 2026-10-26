@@ -1,6 +1,214 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-26 03:20 Berlin** (Scratch-Revision 19)
+**Aktualisiert 2026-10-26 23:00 Berlin** (Scratch-Revision 34)
+
+## Nacht-Tick 26.10. 23:00 Berlin (22:00 UTC): alles unauffaellig, kein Report (Rev 34)
+
+- **Heartbeat-Lauf 20:35 UTC = ok, 130,3 s** (Ende 20:37:33 UTC); der 21:35-Tick wurde **skipped (quiet-hours)** = by design, kein Fehler. Der 22:00-Tick ist der laufende (Nacht-Rhythmus 23:00-07:00 Berlin, 2h-Takt).
+- **Lauf-Start mit transientem 429:** dieser Nacht-Tick startete um 22:02:21 UTC mit `overloaded_error` ("server is busy, please retry later", httpCode 429, `failoverReason: rate_limit`, runId 96d1fcd4) -> Gateway recovered mit "transient same-model retry 1/9" (delayMs 1203), der Lauf laeuft normal weiter. **Kein Konto-/Plan-Limit.**
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 20:00-22:03 UTC (228 Zeilen): 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "agent-runner-failure", 0x "job execution timed out", 0x "critical". Die 1x "overloaded_error" / 1x "status=429" / 2x "rate_limit" sind **alle derselbe eigene Lauf** (siehe oben).
+- **Autotask-Finalization:** 0x "settled post-tool turn lacked a final answer" im Fenster (Rev 33 hatte den 2. Tagesfall um 19:47 UTC gemeldet) - keine Wiederholung.
+- **Memory-Rauschen (kein Defekt):** 2x "memory sync failed" (PluginInstanceUnavailableError: Plugin llama-cpp was reloaded or disabled) = bekannte Variante, Index-Schutz greift, 0x "Memory index is stale".
+- **memory-maintenance (cf95e744) = ok**, letzter Lauf 20:15 UTC (90,5 s), naechster 22:15 UTC / 23:15 Berlin.
+- **Host 22:03 UTC:** MemAvailable 4071 MB (3,97 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,35 GiB (PID 8, ELAPSED 11d 22:35) = bekannter Working-Set, kein Store-Leak; Disk 30% (164G frei), Load 0.16; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 22:02 UTC):** heartbeat-night = running (dieser Lauf), heartbeat-main = skipped (quiet-hours), heartbeat:cody/deepsearch/autotask = skipped (leeres Scratch = by design), memory-maintenance = ok, Daily News / Daily Trading Bot Analysis (20:00 UTC) / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, Trading AM/PM = ok + delivered, skill-collection-review cffd94c6 = error (3x, naechster in 2 h) und d87beecd = error (3x, in 6 d) = kein Nacht-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **TradingBot /api/health = 200 ok** (116 ms).
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin **kein Plan-Fenster** - die einzige 429 ist transiente Server-Auslastung, Dringlichkeit der Billing-Empfehlung weiter gesunken.
+- **AKTION - Archiv-Kopien jetzt versioniert (das offene Datenrisiko aus MEMORY.md ist behoben):** `git add archive/` -> 238 Dateien (237 Heartbeat-Snapshots + `archive/SESSION-STATE-2026-10-09-bis-2026-10-11.md`) in **Commit a4e46be** aufgenommen. `git ls-files archive/` = **253**; die 3 verbleibenden Snapshot-Dateien sind `*.log` und per `.gitignore:3` bewusst ausgenommen. Working Tree: 715 ` D` + 21 ` M` + **329 `??`** (vorher 567) - die untracked-Klasse, die "durch gar nichts gesichert" war, ist damit in git gesichert.
+- **Push weiterhin blockiert:** `git push --dry-run origin dev` = "CONNECT tunnel failed, response 403" (Egress-Proxy), dev jetzt **21 Commits ahead** - Commits und Archiv bleiben lokal, ein Container-Reset wuerde sie mitnehmen. Das ist der einzige Restpunkt, der Marvins Seite braucht (PENDING-Item 6 GitHub-PAT).
+- **NEU - Merksatz 12: eine 429 im Log-Fenster kann vom laufenden Check selbst stammen.** Die Zeile mit `subsystem: gateway/channels/telegram`, `event: embedded_run_agent_end` und eigener `runId` = der eigene Lauf, kein Fremdsystem. Vor jeder Interpretation gegen die eigene runId pruefen, sonst zaehlt man den eigenen Retry als Systembefund.
+- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss - das Archiv-Risiko wurde agentseitig behoben (nicht nur dokumentiert). Kein Report, NO_REPLY.
+
+## Tag-Tick 26.10. 21:35 Berlin (20:35 UTC): alles unauffaellig, kein Report (Rev 33)
+
+- **Heartbeat-Lauf 19:35 UTC = ok, 90,1 s** (Ende 19:36:53 UTC), der 20:35-Tick ist der laufende. Laufzeiten heute: 12:35 = 145,2 s, 14:35 = 454,4 s, 15:35 = 184,5 s, 16:35 = 204,3 s, 17:35 = 143,6 s, 18:35 = 116,1 s, 19:35 = 90,1 s - alle deutlich unter dem 900-s-Budget.
+- **Trading PM (daf7f8f3) = ok + delivered** (Lauf 13:30 UTC, 422,9 s, Token-Usage 1.156.174 gesamt davon 1.002.556 cache_read) - naechster 27.10. 13:30 UTC / 14:30 Berlin. **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC, 525,7 s) - naechster 27.10. 07:00 UTC / 08:00 Berlin.
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 19:00-20:36 UTC (195 Zeilen): 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "overloaded_error", 0x "agent-runner-failure", 0x "job execution timed out", 0x "status=429", 0x "rate_limit", 0x "critical".
+- **memory-maintenance (cf95e744) = ok**, letzter Lauf 20:15 UTC (90,5 s), naechster 27.10. 06:15 UTC / 07:15 Berlin.
+- **Host 20:36 UTC:** MemAvailable 4038 MB (3,94 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,36 GiB (PID 8) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 20:35 UTC):** heartbeat-main = running (dieser Lauf), heartbeat:autotask = ok (10,8 s, 19:47 UTC), memory-maintenance = ok, heartbeat-night = ok, Daily News / Daily Trading Bot Analysis (20:00 UTC) / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review cffd94c6 = error (3x, naechster Lauf in 3 h) und d87beecd = error (3x, in 6 d) = kein Tag-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **NEU - Merksatz 10: auch `openclaw cron runs` in der CLI braucht die vollstaendige UUID.** Der 8-stellige Kurz-Id (z.B. 9bed1438) wird abgelehnt: "Automation not found: 9bed1438" - dieselbe Regel wie bei automations list/get (Merksatz 1). Die vollstaendigen Job-IDs stehen in der Ausgabe von `openclaw cron list`.
+- **NEU - Merksatz 11: "settled post-tool turn lacked a final answer" ist zum 2. Mal heute aufgetreten (19:47:05 UTC, runId beb19a8c, sessionId 2486c57a) - diesmal beim autotask-Lauf (19:46:55 UTC, 10,8 s, Status ok).** Das Muster ist damit als wiederkehrend bestaetigt, nicht mehr einmalig: der Gateway zieht eine isolierte Finalisierung nach, der Job endet trotzdem ok, Delivery unauffaellig. Bisher 2x am Tag (10:47 und 19:47 UTC), jeweils selbst heilend. Weiter beobachten, aber kein Ticket.
+- **Embedding-Provider-Rauschen (bekannt, kein Defekt):** 2x "memory sync failed" (20:09:14 und 20:09:23 UTC) in einer neuen Variante: "PluginInstanceUnavailableError: Plugin llama-cpp was reloaded or disabled" statt der bekannten Port-Kollision. Folge wie immer: fts-only-Fallback wird verweigert, Index-Schutz greift, Recall faellt auf Hybrid/BM25 zurueck. 0x "Memory index is stale".
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
+- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report, NO_REPLY.
+
+## Tag-Tick 26.10. 20:35 Berlin (19:35 UTC): alles unauffaellig, kein Report (Rev 32)
+
+- **Heartbeat-Lauf 18:35 UTC = ok, 116,1 s** (Ende 18:37:19 UTC), der 19:35-Tick ist der laufende. Laufzeiten heute: 12:35 = 145,2 s, 14:35 = 454,4 s, 15:35 = 184,5 s, 16:35 = 204,3 s, 17:35 = 143,6 s, 18:35 = 116,1 s - alle deutlich unter dem 900-s-Budget.
+- **Trading PM (daf7f8f3) = ok + delivered** (Lauf 13:30 UTC, 422,9 s, Fehlerzaehler 5 => 0) - naechster 27.10. 13:30 UTC / 14:30 Berlin. **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC, 525,7 s) - naechster 27.10. 07:00 UTC / 08:00 Berlin.
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 18:00-19:36 UTC (53 Zeilen): 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "overloaded_error", 0x "agent-runner-failure", 0x "job execution timed out", 0x "status=429", 0x "rate_limit".
+- **memory-maintenance (cf95e744) = ok**, letzter Lauf 18:15 UTC (150,5 s), naechster 20:15 UTC / 21:15 Berlin.
+- **Host 19:36 UTC:** MemAvailable 4070 MB (3,97 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,36 GiB (PID 8) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 19:36 UTC):** heartbeat-main = running (dieser Lauf), heartbeat:autotask = ok (6,3 s, 18:46 UTC), memory-maintenance = ok, heartbeat-night = ok, Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review cffd94c6 = error (3x, naechster Lauf in 4 h) und d87beecd = error (3x, in 6 d) = kein Tag-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **Autotask-Finalization / Memory-Rauschen:** im Fenster 18:00-19:36 UTC 0x "settled post-tool turn lacked a final answer", 0x "memory sync failed", 0x "Memory index is stale".
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
+- **NEU - Merksatz 9: "openclaw cron runs" braucht zwingend eine Job-ID.** Ein Aufruf ohne Argument (nur --limit) bricht mit "Missing job id. Pass it positionally or with --id." ab. Korrekt: "openclaw cron runs <jobId> --limit 4" - die Ausgabe ist JSON mit "entries" (neuester Run zuerst) und liefert je Run status, durationMs, runAtIso, deliveryStatus und Token-Usage.
+- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
+
+## Tag-Tick 26.10. 19:35 Berlin (18:35 UTC): alles unauffaellig, kein Report (Rev 31)
+
+- **Heartbeat-Lauf 17:35 UTC = ok, 143,6 s** (Ende 17:37:46 UTC), der 18:35-Tick ist der laufende. Laufzeiten heute: 12:35 = 145,2 s, 14:35 = 454,4 s, 15:35 = 184,5 s, 16:35 = 204,3 s, 17:35 = 143,6 s - alle deutlich unter dem 900-s-Budget.
+- **Trading PM (daf7f8f3) = ok + delivered** (Lauf 13:30 UTC, 422,9 s, Fehlerzaehler 5 => 0) - naechster 27.10. 13:30 UTC / 14:30 Berlin. **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC, 525,7 s) - naechster 27.10. 07:00 UTC / 08:00 Berlin.
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 17:00-18:36 UTC (65 Zeilen): 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "overloaded_error", 0x "agent-runner-failure", 0x "job execution timed out", 0x "status=429", 0x "rate_limit".
+- **memory-maintenance (cf95e744) = ok**, letzter Lauf 18:15 UTC (ca. 21 min her), naechster 20:15 UTC / 21:15 Berlin.
+- **Host 18:36 UTC:** MemAvailable 4166 MB (4,07 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,31 GiB (PID 8) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 18:35 UTC):** heartbeat-main = running (dieser Lauf), heartbeat:autotask = ok (49 min), memory-maintenance = ok, heartbeat-night = ok, Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review cffd94c6 = error (3x, naechster Lauf in 5 h) und d87beecd = error (3x, in 6 d) = kein Tag-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **Autotask-Finalization / Memory-Rauschen:** im Fenster 17:00-18:36 UTC 0x "settled post-tool turn lacked a final answer", 0x "memory sync failed", 0x "Memory index is stale".
+- **TradingBot /api/health = 200 ok**.
+- **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
+- **NEU - Merksatz 8: `openclaw cron runs --limit N` listet die NEUESTEN Runs ZUERST.** Mit `tail -40` sieht man dadurch die aelteren Eintraege und glaubt, der letzte Lauf fehle. Deshalb entweder `head`/Grep auf `runAtIso` nutzen oder das Limit passend waehlen (hier: 8 fuer den ganzen heutigen Tagesverlauf).
+- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
+## Tag-Tick 26.10. 18:35 Berlin (17:35 UTC): alles unauffaellig, kein Report (Rev 30)
+
+- **Heartbeat-Lauf 16:35 UTC = ok, 204,3 s**, der 17:35-Tick ist der laufende. Laufzeiten heute: 12:35 = 145,2 s, 14:35 = 454,4 s, 15:35 = 184,5 s, 16:35 = 204,3 s - alle deutlich unter dem 900-s-Budget.
+- **Trading PM (daf7f8f3) = ok + delivered** (Lauf 13:30 UTC) - naechster 27.10. 13:30 UTC / 14:30 Berlin. **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC) - naechster 27.10. 07:00 UTC / 08:00 Berlin.
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 16:00-17:59 UTC (74 Zeilen): 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "overloaded_error", 0x "agent-runner-failure", 0x "job execution timed out", 0x "status=429", 0x "rate_limit".
+- **memory-maintenance (cf95e744) = ok**, letzter Lauf 16:15 UTC (150,0 s), naechster 18:15 UTC.
+- **Host 17:36 UTC:** MemAvailable 4019 MB (3,92 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,34 GiB (PID 8) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 17:36 UTC):** heartbeat-main = running (dieser Lauf), heartbeat:autotask = ok (49 min), memory-maintenance = ok, heartbeat-night = ok, Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review cffd94c6 = error (3x, naechster Lauf in 6 h) und d87beecd = error (3x, in 6 d) = kein Tag-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **Tages-Bilanz "job execution timed out" (16 Treffer heute):** ausschliesslich fruehe Stunden (00:15, 02:10, 02:20, 06:23, 08:50 UTC) = Nacht-/Frueh-Cluster, **kein neuer Timeout im aktuellen Fenster**.
+- **Autotask-Finalization / Memory-Rauschen:** im Fenster 16:00-17:59 UTC 0x "settled post-tool turn lacked a final answer", 0x "memory sync failed", 0x "Memory index is stale".
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
+- **NEU - Merksatz 7: Rev 28/29 hatten die Berlin-Zeit um +1 h zu hoch (CEST statt CET).** Verifiziert per TZ=Europe/Berlin date: 16:35 UTC = 17:35 Berlin, 15:35 UTC = 16:35 Berlin. Labels der Rev 28/29 korrigiert.
+- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
+
+## Tag-Tick 26.10. 17:35 Berlin (16:35 UTC): alles unauffaellig, kein Report (Rev 29)
+
+- **Heartbeat-Lauf 15:35 UTC = ok, 184,5 s** (Ende 15:38:27 UTC), der 16:35-Tick ist der laufende. Laufzeiten heute: 12:35 = 145,2 s, 14:35 = 454,4 s, 15:35 = 184,5 s - alle deutlich unter dem 900-s-Budget.
+- **Trading PM (daf7f8f3) = ok + delivered** (Lauf 13:30 UTC, 422,9 s, Fehlerzaehler 5 => 0) - naechster Lauf 27.10. 13:30 UTC / 14:30 Berlin. **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC) - naechster Lauf 27.10. 07:00 UTC / 08:00 Berlin.
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 15:00-16:36 UTC: 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "overloaded_error", 0x "agent-runner-failure", 0x "job execution timed out", 0x "status=429". Der einzige 429 des Tages (13:31:58 UTC, status=429, transient, recovered) ist der bereits in Rev 27 gemeldete aus dem PM-Lauf.
+- **memory-maintenance (cf95e744) = ok**, Lauf 16:15 UTC = 150,0 s (Ende 16:17:30 UTC), naechster 18:15 UTC. Vorlaeufer 14:15 UTC = 89,9 s und 12:15 UTC = 143,2 s.
+- **Host 16:36 UTC:** MemAvailable 3802 MB (3,71 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,30 GiB (ps) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert. Log-Memory-Pressure-Warnings 2,12-2,15 GiB (Schwelle 1,5 GiB) = bekannter Working-Set.
+- **Cron-Gesamtbild (1x openclaw cron list, 16:36 UTC):** heartbeat-main = running (dieser Lauf), heartbeat:autotask = ok (49 min), memory-maintenance = ok, heartbeat-night = ok, Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review cffd94c6 = error (3x, naechster Lauf heute 23:46 UTC, Wochen-Job) und d87beecd = error (3x, in 6 d) = kein Tag-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **NEU - Merksatz 6: das Gateway-Log nutzt jetzt JSON-Zeilen.** Junge Eintraege in /tmp/openclaw/openclaw-YYYY-MM-DD.log sind JSON (subsystem in "0", Message in "1", Zeitstempel in _meta.date), aeltere Zeilen bleiben plain ("2026-10-26T07:21:32.107Z info ..."). Zeitfenster-Filter daher ueber `grep -E "2026-10-26T1[456]:"` (matcht _meta.date) statt ueber einen Zeilenanfangs-Anker. Nachrichteninhalte bleiben mit grep -F durchsuchbar; der alte Befehl `openclaw logs --limit 5000` liefert weiterhin die gemischten Zeilen und einen Truncation-Hinweis.
+- **NEU - kosmetisch:** "[typing] TTL exceeded (60000ms), auto-stopping typing indicator" (16:36:23 UTC, Telegram) = Tastatur-Indikator abgelaufen, kein Health-Signal, kein Ticket.
+- **Autotask-Finalization:** keine Wiederholung - im Fenster 15:00-16:36 UTC 0x "settled post-tool turn lacked a final answer".
+- **Memory-Rauschen (kein Defekt):** 0x "memory sync failed" und 0x "Memory index is stale" im Fenster 15:00-16:36 UTC.
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
+- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) => NO_REPLY.
+
+## Tag-Tick 26.10. 16:35 Berlin (15:35 UTC): alles unauffaellig, kein Report (Rev 28)
+
+- **Trading PM (daf7f8f3) = ok + delivered** (Lauf 13:30 UTC, 422,9 s, Fehlerzaehler 5 => 0) - naechster Lauf 27.10. 13:30 UTC / 14:30 Berlin. **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC) - naechster Lauf 27.10. 07:00 UTC / 08:00 Berlin. Beide Trading-Reports liefern wieder.
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster bis 15:35 UTC: 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "overloaded_error", 0x "agent-runner-failure", 0x "job execution timed out". Die 16 "429"-Treffer sind **False Positives** aus Byte-Werten in den Memory-Pressure-Zeilen (z.B. 2415742976) - keine echten 429.
+- **Host 15:36 UTC:** MemAvailable 4129 MB (4,03 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,32 GiB (PID 2433896) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 15:36 UTC):** heartbeat-main = running (dieser Lauf), letzter Lauf 14:35 UTC = **ok, 454,4 s** = wieder deutlich unter dem 900-s-Budget; heartbeat:autotask = ok (5,3 s, 14:47 UTC); memory-maintenance = ok (14:15 UTC, naechster 16:15 UTC); heartbeat-night = ok; Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok; heartbeat:cody/deepsearch = skipped (leeres Scratch = by design); skill-collection-review cffd94c6 = error (3x, naechster Lauf heute 23:46 UTC / 01:46 Berlin, Wochen-Job) und d87beecd = error (3x, in 6 d) = kein Tag-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **Heartbeat-Laufzeiten heute:** 11:35 = 897,2 s (knapp am Budget), 12:35 = 145,2 s, **14:35 = 454,4 s (ok)**. Die 13:35-Luecke ("cron-in-progress") bleibt dokumentiert, keine Wiederholung.
+- **Autotask-Finalization:** keine Wiederholung - nur der bekannte Eintrag 10:47:06 UTC (runId 74e50967).
+- **Memory-Rauschen (kein Defekt):** 2x "memory sync failed (session update)" + 2x "Memory index is stale" = bekanntes Provider-Idle-Stop/Port-Kollisions-Rauschen.
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft weiter beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
+- **NEU - Merksatz 5: "grep -c 429" ist als Quota-Messung unbrauchbar.** Byte-Werte in Memory-Pressure-Zeilen enthalten zufaellig die Ziffernfolge 429. Auf "status=429", "rate_limit", "Token Plan usage limit reached" filtern, nicht auf die nackte Zahl.
+- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) -> NO_REPLY.
+
+## Tag-Tick 26.10. 15:35 Berlin (14:35 UTC): TRADING-PM-RECOVERY - Blackout beendet (Rev 27)
+
+- **Trading PM (daf7f8f3) = ERFOLG + delivered:** Lauf 13:30 UTC (14:30 Berlin) = ok, 422,9 s, **consecutiveErrors 5 => 0** (Fehlerzaehler zurueckgesetzt), deliveryStatus=delivered (Telegram 6356319296, outbound messageId 2147 um 13:37:02 UTC, chunkCount 5, plus 2148). **Erster PM-Report seit 23.10.** - das Trading-Report-Blackout (23.10.-26.10.) ist beendet. Naechster Lauf 27.10. 13:30 UTC / 14:30 Berlin.
+  - Im Lauf 1x transienter 429 (13:31:58 UTC, status=429, elapsedMs=101355, reason=rate_limit) mit automatischem same-model retry 1/9 nach 759 ms, danach durchgehend 200. Also **kein** Token-Plan-Abbruch, sondern kurzzeitige Serverlast.
+- **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC, 525,7 s) - naechster Lauf 27.10. 08:00 Berlin / 07:00 UTC.
+- **Quota: weiterhin KEIN Token-Plan-Fenster.** Log-Fenster 07:05-14:35 UTC: 0x 'Token Plan usage limit reached', 0x 'temporarily unavailable', 0x 'overloaded_error'; nur 1x status=429 (13:31:58, transient, recovered).
+- **Host 14:36 UTC:** MemAvailable 3958 MB (3,87 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,32 GiB (ps) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 14:35 UTC):** heartbeat-main = running (dieser Lauf), heartbeat:autotask = ok (13:46 UTC, 5,3 s), memory-maintenance = ok (Lauf 14:15 UTC, 89,9 s), heartbeat-night = ok, Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok (teils delivered), heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review cffd94c6 = error (3x, Wochen-Job 26.10. 23:46 UTC) und d87beecd = error (3x, Wochen-Job 01.11.) = kein Tag-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **NEU - Heartbeat-Stunde 13:35 UTC ausgefallen:** Lauf 13:35:23 UTC = skipped, Grund 'heartbeat skipped: cron-in-progress' (257 ms) - der Scheduler sah den Job noch als laufend (12:35-Lauf endete 12:37:46). Ergebnis: **eine Stunde Heartbeat-Luecke** (13:35-14:35 UTC). Kein Fehlerzaehler-Effekt (err=0), aber: eine Luecke ist keine ok-Meldung.
+- **NEU - Tick-Dauer nahe am 900-s-Budget:** Laeufe 09:35 = 500,4 s, 11:35 = 897,2 s (nur 2,8 s Reserve!), 12:35 = 145,2 s. Der 11:35-Tick haette den Timeout (08:35 = 900,3 s error) knapp gerissen. **Merksatz: Diagnose-Arbeit im Heartbeat ist selbst der Timekiller** - pro Tick 1x cron list + 1x Logs ziehen + 1x greppen, Rest in den naechsten Tick.
+- **Memory-Rauschen (bekannt, kein Defekt):** 4x 'Memory index is stale' (07:06-07:20 UTC) + 3x 'memory sync failed (session update)' (07:08, 08:53, 13:37 UTC) = bekannte Port-Kollision CLI vs. Gateway bzw. Idle-Stop des Embedding-Providers. Hybrid-Recall laeuft.
+- **Autotask-Finalization:** die einzige Warnung 'settled post-tool turn lacked a final answer' im Fenster ist weiterhin die bekannte um 10:47:06 UTC (runId 74e50967) = **keine Wiederholung**, kein Ticket.
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft wieder beidseits (AM + PM delivered, Fehlerzaehler 5 => 0). Billing-Empfehlung an Marvin bleibt (kein technischer Fix moeglich), Dringlichkeit weiter gesunken.
+- **Merksatz 4: 'kein Report' heisst nicht 'stille'.** Auch ein als 'alles unauffaellig' formulierter Tick geht als normale Telegram-Nachricht raus (Rev 26: messageId 7646 um 12:37:46 UTC). Echte Stille gibt es nur mit 'NO_REPLY' am Ende der Antwort.
+- **Outbound-Lage:** default 7645 (12:17:23), 7646 (12:37:46 = Rev-26-Tick), autotask 2142 (12:47), **2147 (13:37:02 = PM-Report an Marvin)**, 2149 (13:47).
+
+## Tag-Tick 26.10. 13:35 Berlin (12:35 UTC): alles unauffaellig, kein Report (Rev 26)
+
+- **Trading PM (daf7f8f3) = unveraendert 'error (5x)'**, letzter Versuch 25.10. 13:30 UTC, naechster **13:30 UTC / 14:30 Berlin** (in ca. 54 Min). Auth-Profil verfuegbar (dieser Tick laeuft auf M3, Modell-Requests 200) = gute Recovery-Chance; der Fehlerzaehler setzt sich erst beim naechsten Erfolg zurueck. **Weiterhin kein PM-Report seit 23.10.**
+- **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC, 525,7 s) - naechster Lauf morgen 08:00 Berlin / 07:00 UTC.
+- **Quota: weiterhin KEIN Token-Plan-Fenster.** Log-Fenster 06:58-12:35 UTC: 0x 'Token Plan usage limit reached', 0x 'temporarily unavailable', 0x 'overloaded_error'; nur der bekannte transiente 429 um 07:01:38 UTC (rate_limit, recovered).
+- **Host 12:36 UTC:** MemAvailable 4033 MB (3,94 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,32 GiB (ps) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 12:36 UTC):** heartbeat-main = running (dieser Lauf), heartbeat:autotask = ok (49 min), memory-maintenance = ok (Lauf 12:15 UTC), heartbeat-night = ok, Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review cffd94c6 = error (3x, Wochen-Job ~01:11 UTC) und d87beecd = error (3x, Wochen-Job in 6 d) = kein Tag-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **Autotask-Finalization:** die einzige Warnung 'settled post-tool turn lacked a final answer' im Fenster ist weiterhin die bekannte um 10:47:06 UTC (runId 74e50967) = **keine Wiederholung**, kein Ticket.
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Billing-Empfehlung an Marvin bleibt (kein technischer Fix moeglich), Dringlichkeit heute weiter gesunken.
+## Tag-Tick 26.10. 12:35 Berlin (11:35 UTC): alles unauffaellig, kein Report (Rev 25)
+
+- **Trading PM (daf7f8f3) = unveraendert 'error (5x)'**, letzter Versuch 25.10. 13:30 UTC, naechster **13:30 UTC / 14:30 Berlin** (in ca. 2 h). Auth-Profil verfuegbar (dieser Tick laeuft auf M3, Modell-Requests 200) = gute Recovery-Chance; der Fehlerzaehler setzt sich erst beim naechsten Erfolg zurueck. **Weiterhin kein PM-Report seit 23.10.**
+- **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC, 525,7 s) - naechster Lauf morgen 07:00 UTC.
+- **Quota heute weiterhin KEIN Token-Plan-Fenster:** 0x 'Token Plan usage limit reached', 0x 'temporarily unavailable', 0x 'usage limit'. Nur 3x transientes 'rate_limit'/'overloaded_error' (06:01, 06:03, 07:01 UTC), alle recovered - kein neues Fenster seit 07:01 UTC.
+- **Host 11:36 UTC:** MemAvailable 3939 MB (3,85 GiB), Session-Files 1241 (1242 zu 1241, kein Wachstum), Gateway-RSS 2,34 GiB (ps) bzw. 2,09-2,32 GiB (Log-Warnings) = bekannter Working-Set, **kein Store-Leak**; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 11:36 UTC):** heartbeat-main = running (dieser Lauf; letzter Lauf 10:35 UTC = ok, 229,9 s, consecutiveErrors 0), heartbeat:autotask = ok (49 min), heartbeat-night = ok (7 h), memory-maintenance = ok (Lauf 10:15 UTC, 251,6 s, naechster 12:15 UTC), Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review cffd94c6 = error (3x, Wochen-Job ~01:11 UTC) und d87beecd = error (3x, Wochen-Job in 6 d) = kein Tag-Reparaturbedarf; die beiden anderen Wochen-Varianten 8b53ee6a und 7c3c1e83 = ok.
+- **NEU - Autotask-Lauf ohne Final Answer (10:47:06 UTC):** Log-WARN 'settled post-tool turn lacked a final answer ... running isolated finalization' (runId 74e50967, session 03b379c7) beim heartbeat:autotask-Lauf. Gateway hat die isolierte Finalisierung nachgezogen, Outbound 2140 (10:47:11 UTC) ging trotzdem raus, Job-Status = ok. Einmalig und selbst heilend, **kein Ticket** - nur im Auge behalten, falls es wiederholt auftritt.
+- **NEU - Merksatz 3: 'deliveryStatus: not-requested' heisst bei Heartbeat-Cron-Jobs NICHT 'keine Telegram-Nachricht'.** Der Session-Reply des Heartbeat-Laufs (sessionKey agent:main:main:heartbeat) geht als normale Telegram-Nachricht an Marvin raus: Rev-24-Lauf = messageId 7643 um 10:39:11 UTC, Rev-23-Lauf = messageId 7641 um 09:43:41 UTC, jeweils exakt der Run-tsIso. Wer still bleiben will, muss die Antwort mit 'NO_REPLY' beenden (dann greift die OpenClaw-Suppression).
+- **Kontext fuer kuenftige Ticks:** der heartbeat:autotask-Agent schickt ebenfalls ~stuendlich eine Nachricht an Marvin (heute 13x, gestern 16x, meist gegen :46/:47 UTC, accountId=autotask). Diese sind **keine** Alerts, sondern seine normalen Session-Replies - nicht als neuer Befund werten.
+- **Outbound-Lage:** default 7643 (10:39:11 UTC = Abschluss des Rev-24-Ticks), autotask 2140 (10:47:11 UTC). Kein neuer Report-Bedarf an Marvin; der PM-Lauf um 13:30 UTC entscheidet.
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Billing-Empfehlung an Marvin bleibt (kein technischer Fix moeglich), Dringlichkeit heute weiter gesunken.
+
+## Tag-Tick 26.10. 11:35 Berlin (10:35 UTC): PM-Watch, Host ok, kein Quota-Fenster (Rev 24)
+
+- **Trading PM (daf7f8f3) = unveraendert 'error (5x)'**, letzter Versuch 25.10. 13:30 UTC, naechster **13:30 UTC / 14:30 Berlin** (Cron '30 13 * * *' ohne tz = Host-Zeit UTC, im cron list als 'cron 30 13 * * * (exact)'). Auth-Profil verfuegbar (dieser Tick laeuft auf M3, Modell-Requests 200) = gute Recovery-Chance; der Fehlerzaehler setzt sich erst beim naechsten Erfolg zurueck. **Weiterhin kein PM-Report seit 23.10.**
+- **Trading AM (1071b2bb) = ok + delivered** (Lauf 07:00 UTC, 525,7 s) - AM-Blackout bleibt beendet, naechster Lauf morgen 07:00 UTC.
+- **Quota heute weiterhin KEIN Token-Plan-Fenster:** im abgerufenen Log-Fenster nur 1x 429 (07:01:38 UTC, transient, recovered); im Fenster 09:xx-10:xx **0x** 'Token Plan usage limit reached' und **0x** 'temporarily unavailable'.
+- **Host 10:36 UTC:** MemAvailable 4175 MB (4,08 GiB), Session-Files 1242 konstant, Gateway-RSS 2,30 GiB (ps) bzw. 2,13-2,32 GiB (Log-Warnings, Schwelle 1,5 GiB) = bekannter Working-Set, **kein Store-Leak**; PENDING-Item 2 bleibt deeskaliert.
+- **Cron-Gesamtbild (1x openclaw cron list, 10:36 UTC):** heartbeat-main = running (dieser Lauf), heartbeat:autotask = ok (49 min), heartbeat-night = ok (7 h), memory-maintenance = ok (Lauf 10:15 UTC, naechster 12:15 UTC), Daily News = ok, Daily Trading Bot Analysis = ok, Memory Dreaming Promotion = ok, heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), skill-collection-review (cffd94c6) = error (3x) Wochen-Job mit naechstem Lauf ~01:11 UTC = kein Tag-Reparaturbedarf.
+- **TradingBot /api/health = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Billing-Empfehlung an Marvin bleibt (kein technischer Fix moeglich), Dringlichkeit heute weiter gesunken.
+- **Outbound-Lage:** 08:22:51 (7639), 08:50:23 (7640 = Timeout-Automatik des verlorenen Ticks), 09:43:41 (7641 = Report des Rev-23-Ticks), 10:19:11 (7642 = memory-maintenance). Dieser Tick meldet **nicht** erneut, da seit 09:43 kein neuer Befund vorliegt; der PM-Lauf um 13:30 UTC entscheidet.
+
+**NEU - Merksatz 1: kurze Job-IDs funktionieren nicht.** automations (list/runs/get) und openclaw cron scratch/runs akzeptieren nur die **vollstaendige UUID**; '1071b2bb' oder '9bed1438' ergeben 'Automation not found'. Dazu ist die **automations list im Heartbeat-Kontext scoped** (scope=caller) und zeigt nur 4 Jobs (heartbeat-main, memory-maintenance, heartbeat-night, Memory Dreaming Promotion) - die Trading-Jobs fehlen dort, obwohl sie global existieren. **Fuer den globalen Stand deshalb openclaw cron list (CLI) nutzen, nicht automations list.**
+**NEU - Merksatz 2: Logs einmal ziehen, dann lokal greppen.** 'openclaw logs --limit 6000' scheitert (limit muss <= 5000 sein), funktionierend: 'openclaw logs --limit 5000 --max-bytes 900000 --utc --plain > /tmp/hb-logs.txt'. Zeile 1 nennt die echte Log-Datei (/tmp/openclaw/openclaw-YYYY-MM-DD.log), die direkt grepbar ist. Unter /home/node/.openclaw/logs liegen KEINE *.log (nur stability/support/config-audit) - dort nicht suchen.
+
+## Tag-Tick 26.10. 10:35 Berlin (09:35 UTC): ein Tick verloren (Selbstverschulden) + PM-Watch (Rev 23)
+
+- **NEU - Heartbeat-Tick verloren, Selbstverschulden:** Lauf 08:35 UTC (09:35 Berlin) endete nach 900 s mit `cron: job execution timed out` (beendet 08:50:21 UTC, retryCategory=timeout, backoff 30 s). Der Retry 08:50:53 UTC = skipped (`cron-in-progress`). **Ursache:** der Tick pollerte im Log-Fenster 08:35-08:50 wiederholt `cron.runs` und `logs.tail` via gateway/ws statt einmalig zu pruefen und verbrauchte damit das 900-s-Budget. `telegram outbound send` 08:50:23 UTC (messageId 7640) = automatische Timeout-Meldung an Marvin. **Merksatz:** pro Tick genau 1x `automations list` + 1x `runs` pro relevantem Job, **kein** Abruf-Loop; Logs einmalig greppen; Rest in den naechsten Tick.
+- **Trading AM (1071b2bb):** weiterhin ok + delivered (Lauf 07:00 UTC, 525,7 s) - kein Handlungsbedarf, AM-Blackout bleibt beendet.
+- **Trading PM (daf7f8f3):** unveraendert `error`, consecutiveErrors=5, lastDeliveryStatus=unknown; naechster Versuch **13:30 UTC / 14:30 Berlin** (Cron `30 13 * * *` ohne tz = Host-Zeit UTC). Auth-Profil verfuegbar, Token-Plan heute 0x, also gute Recovery-Chance; der Fehlerzaehler setzt sich erst beim naechsten Erfolg zurueck.
+- **Quota heute weiterhin KEIN Token-Plan-Fenster:** 0x `Token Plan usage limit reached`, 0x `temporarily unavailable`, 3x `overloaded_error` (transient, alle recovered).
+- **Host 09:36 UTC:** MemAvailable 4093 MB (4,0 GiB), Session-Files 1242 konstant, Log-RSS 2,05-2,25 GiB (warning, bekannter Working-Set) = **kein Store-Leak**; PENDING-Item 2 bleibt deeskaliert.
+- **memory-maintenance (cf95e744):** Lauf 08:15 UTC = ok, 471 s, err=0. `heartbeat:autotask` = ok (387 s). `heartbeat-night` 04:00 UTC = ok. `Daily Trading Bot Analysis` (21:00 Berlin) = ok + delivered. `Daily News` = ok.
+- **NEU im Status: `skill-collection-review-autotask` (cffd94c6) = err=3**, letzter Lauf nur 13,7 s (kurzer Agent-Runner-Fehler) - im Scratch war bisher nur `skill-collection-review-deepsearch` (d87beecd, err=3) vermerkt. Beide sind Wochen-Jobs (`every 604800000 ms`), naechster Lauf ~01.11. = kein Tag-Reparaturbedarf, kein neues Ticket.
+- **TradingBot `/api/health` = 200 ok.**
+- **PENDING-Item 1 (MiniMax Token-Plan):** Billing-Empfehlung an Marvin bleibt (kein technischer Fix moeglich), Dringlichkeit heute weiter gesunken.
+
+## Tag-Tick 26.10. 08:35 Berlin (07:35 UTC): Trading-AM-BLACKOUT BEENDET + PM-Watch (Rev 22)
+- **Trading AM (1071b2bb) = ERFOLG:** Lauf 07:00 UTC (08:00 Berlin) = ok, 525.7 s, **deliveryStatus=delivered** (Telegram 6356319296, resolved.ok=true).
+  **Erster Pre-Market-Report seit 24.10.** - AM-Blackout beendet. Inhalt plausibel (S&P-Futures, Brent/WTI, Gold, QQQ an der 700er-Marke).
+- **PM unveraendert:** `Trading PM` (daf7f8f3) weiter error, consecutiveErrors=5, letzter Fehler 25.10. 13:30 UTC.
+  **Korrektur der Zeitangabe:** PM-Cron ist `30 13 * * *` OHNE tz, also Gateway-Host-Zeit = **UTC** = **14:30 Berlin** (nicht 13:30 Berlin).
+  Der Payload bestaetigt das: "Pre-US-Market-Open Update um 14:30 Uhr Berlin (13:30 UTC)". Naechster Versuch heute 13:30 UTC / 14:30 Berlin;
+  Auth-Profil war heute verfuegbar, daher gute Chance auf Recovery und Fehlerzaehler-Reset.
+- **Quota heute KEIN Token-Plan-Fenster:** 0x "Token Plan usage limit reached", 0x "temporarily unavailable".
+  3x `status=429` (06:01:40, 06:03:40, 07:01:38 UTC), aber Fehlerklasse `overloaded_error` / "server is busy, please retry later" - transient, alle recovered
+  (der Trading-AM-Lauf lief trotz des 429 um 07:01 erfolgreich durch und lieferte).
+  **Merksatz:** 429 ist nicht automatisch das Token-Plan-Limit. Fehlerklasse separat pruefen (`Token Plan usage limit` vs `status=429`).
+- **Host 08:35 Berlin:** MemAvailable 4257 MB (ca 4,16 GiB), Session-Files 1242 konstant, Gateway-RSS 2,31 GiB; Log 07:12-07:27 meldet
+  memory-pressure warning bei 2,18-2,26 GiB (Schwelle 1,5 GiB) = bekannter Working-Set, **PENDING-Item 2 bleibt deeskaliert**. Kein Store-Leak.
+- `memory-maintenance` (cf95e744): letzter Lauf 06:15 UTC = ok, err=0, naechster 08:15 UTC. `heartbeat-night` 04:00 UTC = ok, err=0.
+  `heartbeat:autotask` 06:46 UTC = ok. `cody`/`deepsearch` = skipped by design (leeres Scratch).
+- `skill-collection-review-deepsearch` (d87beecd): err=3, letzter Lauf 25.10. 22:3x UTC, naechster ~01.11. nachts = kein Tag-Reparaturbedarf, kein neues Ticket.
+- TradingBot `/api/health` = 200 ok.
+- **PENDING-Item 1 (MiniMax Token-Plan):** kein technischer Fix moeglich, aber heute **kein** Token-Plan-Fenster - Billing-Empfehlung an Marvin bleibt, Dringlichkeit gesunken.
+- **Watch Trading-AM:** Lauf verbrauchte 1.135.675 Tokens (1.006.756 cache_read) fuer 525 s. Die Cron-Session ist eigenstaendig isoliert,
+  der hohe cache_read ist aber auffaellig - beim naechsten Lauf gegenpruefen, ob er wieder so hoch liegt.
+
+## Tag-Tick 26.10. 07:35 Berlin (06:35 UTC): memory-maintenance Recovery + Trading-Watch (Rev 21)
+- **memory-maintenance (cf95e744) = RECOVERY:** Lauf 07:15 Berlin (06:15 UTC) = ok, 578 s, **consecutiveErrors 5 => 0** (per cron get verifiziert).
+  Daily-File `memory/2026-10-26.md` existiert, 7 stale Heartbeat-Files archiviert, MEMORY.md + SESSION-STATE.md aktualisiert.
+  **Isolation wirkt real:** Marvins Chat-Session `agent:main:main` unberuehrt (updatedAt 25.10. 15:56 UTC, lastInteractionAt 25.10. 12:36 UTC).
+  Kein 600k-Token-Burn mehr, Timeout war Selbstverschulden (Payload hat jetzt Zeit-Budget max 8 Min).
+  => **PENDING-Item 7 geschlossen.**
+- `heartbeat-night` (5ddc7910): 05:00-Berlin-Slot (04:00 UTC) = ok, err=0. `heartbeat-main`: 06:35 UTC (dieser Lauf) in Session `agent:main:main:heartbeat` = Isolation aktiv.
+- **Trading-Watch:** `Trading AM` (1071b2bb) startet 08:00 Berlin (07:00 UTC), also in ca 20 min. Heute **0x** 429/Token-Plan im Gateway-Log, Auth-Profil verfuegbar (dieser Tick laeuft auf M3) = gute Chance auf Report.
+  `Trading PM` (daf7f8f3) 13:30 Berlin, err=5. Ursache bleibt **MiniMax Token-Plan (Billing, Marvin)** - kein Code-Fix moeglich.
+  Naechster Tick 08:35 Berlin prueft das AM-Ergebnis; bei Erfolg ist der AM-Blackout beendet.
+- `skill-collection-review-deepsearch` (d87beecd): err=3, letzte Fehler 25.10. 22:24/22:25 UTC (Quota-Fenster + 27-Min-Lauf), naechster Lauf ~01.11. nachts => kein Tag-Reparaturbedarf, kein neues Ticket.
+- Host 07:40 Berlin: MemAvailable ca 4 GiB, Session-Files 1242 konstant, RSS 2.06-2.14 GiB (Working-Set, Item 2 deeskaliert), TradingBot `/api/health` = 200 ok.
+- **Scratch-Sync:** Rev 21 wird in BEIDE Jobs geschrieben (`heartbeat:main` 9bed1438 + `Heartbeat (night)` 5ddc7910). Store stand noch auf Rev 19, die Workspace-Datei auf Rev 20.
+
+
 
 ## Nacht-Tick 26.10. 03:00 Berlin (02:00 UTC): Trading-Report-Blackout + memory-maintenance 5/10 (Rev 19)
 - heartbeat-night (5ddc7910): 23:00-Berlin-Slot = TIMEOUT nach 900 s (00:15 UTC), Backoff-Retry 01:15 Berlin
@@ -146,15 +354,16 @@
 - Im Code-Mode: **keine Backticks und kein `->` in JS-Strings** (Parser bricht ab). ASCII oder
   Backtick-freie Formulierungen nutzen.
 
-## PENDING-Items (7, Stand 26.10. 03:20 Berlin - 1 deeskaliert)
-1. **MiniMax Token-Plan** - **ZWEITER Ausfalltag in Folge**: 25.10. 06:43-09:47 UTC, 39x 429 (Code 2056), alle 3 Modelle betroffen -> `heartbeat:main` + `heartbeat:autotask` je **4-9 Fehler in Folge**. **Ursache mitgefunden: `heartbeat:main` lief im main-Session-Kontext (613k/524k Tokens) und verbrauchte ~600k Input-Tokens PRO TICK** - daher taeglich gleiche Quota-Abbruchzeit. **Behoben 25.10. 15:50 UTC:** `agents.defaults.heartbeat.isolatedSession: true` + `lightContext: true` + `timeoutSeconds: 900` (hot-reloaded, Backup `openclaw.json.bak-hb-isolated-20261025-154927`). **Upgrade weiterhin noetig** (Billing) | Marvin (Billing)
+## PENDING-Items (6, Stand 26.10. 17:35 Berlin - 1 deeskaliert)
+1. **MiniMax Token-Plan** - **ZWEITER Ausfalltag in Folge**: 25.10. 06:43-09:47 UTC, 39x 429 (Code 2056), alle 3 Modelle betroffen -> `heartbeat:main` + `heartbeat:autotask` je **4-9 Fehler in Folge**. **Ursache mitgefunden: `heartbeat:main` lief im main-Session-Kontext (613k/524k Tokens) und verbrauchte ~600k Input-Tokens PRO TICK** - daher taeglich gleiche Quota-Abbruchzeit. **Behoben 25.10. 15:50 UTC:** `agents.defaults.heartbeat.isolatedSession: true` + `lightContext: true` + `timeoutSeconds: 900` (hot-reloaded, Backup `openclaw.json.bak-hb-isolated-20261025-154927`). **Upgrade weiterhin noetig** (Billing) | Marvin (Billing) - **STAND 26.10. 17:35 Berlin: Pipeline laeuft weiter beidseits (AM 07:00 UTC + PM 13:30 UTC delivered, Fehlerzaehler 5 => 0, erster PM-Report seit 23.10.), Billing-Empfehlung bleibt, Dringlichkeit weiter gesunken**
 2. **`docker restart openclaw-docker-openclaw-gateway-1`** - **DEESKALIERT (bleibt so)**: RSS-Wachstum am 25.10. ist **Working-Set, kein Store-Leak** (sessions-Files konstant 1242, agent-DB konstant 637 MB; nachts flach 2.42-2.49 GiB, tagsueber ~70 MB/h). Restart wuerde nichts reparieren, nur den Tages-Working-Set zuruecksetzen | Marvin (optional)
 3. **QW1+QW4 Trading-Bot deploy** - Go/No-go offen. Deploy-Paket repariert: `deploy-qw1-qw4.sh` | Marvin
 4. **Dashboard-Auth `DASHBOARD_PASSWORD`** - nur in `.env` auf dem VPS, unbeantwortet seit 14.10. | Marvin
 5. **Cloudflare-Tunnel** `coolify.marvinschwab.de` - Creds liegen unter `/root/.cloudflared/` = Permission denied
    fuer uid 1000, also nur mit Root/Host-Shell lesbar + DNS-Route noetig | Marvin
 6. **GitHub-PAT rotieren** + aus `tradingbot/.git/config` entfernen (liegt im Klartext, ist bereits ungueltig) | Marvin
-7. **memory-maintenance auf isolierte Session umstellen + Fehlerstreak zuruecksetzen** - 5 Fehler in Folge (Rev 19), naechster Versuch 07:15 Berlin = erstes Reparaturfenster (07:00-22:00 Berlin). Fix-Pfad: `openclaw cron edit cf95e744 --session isolated` (Payload = systemEvent -> vermutlich abgelehnt), sonst Config-Patch in `openclaw.json` (Backup + Reload wie 25.10. 15:50 UTC). | Agent (tagsueber - kein Marvin-Blocker)
+
+**Erledigt 26.10. (Rev 21):** PENDING-Item 7 = memory-maintenance isoliert + Fehlerstreak 5 => 0 (Lauf 07:15 Berlin ok, 578 s); Daily-File 26.10. angelegt, 7 stale Heartbeat-Files archiviert, MEMORY.md + SESSION-STATE.md aktualisiert; Marvins Chat-Session dabei unberuehrt.
 
 **Erledigt 24.10.:** Root-Cause `minimax`-MCP gefunden + entfernt (Broker-Flut gestoppt, plain `exec` laeuft wieder) -
 429-Token-Plan-Blockade analysiert - Voice-Nachricht transkribiert (Heartbeat-Lockern war schon umgesetzt) -
@@ -312,5 +521,13 @@ MEMORY.md + SESSION-STATE.md + Daily-File aktuell
   Zaehler weiter Richtung Auto-Disable.
 
 ---
-*Rev 20 (26.10. 07:15 Berlin): Memory-Maintenance STATE-AWARE - 7 stale Heartbeat-Files archiviert (Root + heartbeats/, stale Rest 0, Archiv 255), Daily-File 26.10 ergaenzt, MEMORY.md + SESSION-STATE.md aktualisiert, Job `memory-maintenance` von 5/10 Fehlern auf 0 zurueckgesetzt (Isolation greift, Timeout war Selbstverschulden, Payload jetzt mit Zeit-Budget; `--timeout-seconds` bei systemEvent-Jobs nicht setzbar). Trading-Report-Blackout unveraendert (AM seit 24.10., PM 5x Fehler - Ursache MiniMax Token-Plan, wartet auf Billing).*
-*Ersetzt Rev 19 (26.10. 03:20 Berlin).*
+
+*Rev 31 (26.10. 19:35 Berlin): alles unauffaellig, kein Report - Heartbeat-Lauf 17:35 UTC = ok 143,6 s, memory-maintenance 18:15 UTC = ok, Trading PM/AM weiter ok + delivered, kein Quota-Fenster (0x Token Plan / temporarily unavailable / overloaded / agent-runner-failure / Timeout / status=429 im Fenster 17:00-18:36 UTC), Host ok (MemAvailable 4,07 GiB, 1242 Session-Files, RSS 2,31 GiB), alle Jobs ok ausser den bekannten Wochen-Job-Streaks, TradingBot 200 ok. NEU Merksatz 8: `openclaw cron runs` listet die neuesten Runs zuerst - mit `tail` sieht man die alten Eintraege und faelschlich keinen letzten Lauf.*
+*Rev 32 (26.10. 20:35 Berlin): alles unauffaellig, kein Report - Heartbeat-Lauf 18:35 UTC = ok 116,1 s, memory-maintenance 18:15 UTC = ok 150,5 s, Trading PM/AM weiter ok + delivered, kein Quota-Fenster (0x Token Plan / temporarily unavailable / overloaded / agent-runner-failure / Timeout / status=429 im Fenster 18:00-19:36 UTC, 53 Log-Zeilen), Host ok (MemAvailable 3,97 GiB, 1242 Session-Files, RSS 2,36 GiB), alle Jobs ok ausser den bekannten Wochen-Job-Streaks, TradingBot 200 ok. NEU Merksatz 9: "openclaw cron runs" ohne Job-ID bricht mit "Missing job id" ab - Job-ID zwingend mitgeben.*
+*Ersetzt Rev 31 (26.10. 19:35 Berlin).*
+
+*Ersetzt Rev 30 (26.10. 18:35 Berlin).*
+
+*Rev 30 (26.10. 18:35 Berlin): alles unauffaellig, kein Report - Heartbeat-Lauf 16:35 UTC = ok 204,3 s, memory-maintenance 16:15 UTC = ok 150,0 s, Trading PM/AM weiter ok + delivered, kein Quota-Fenster (0x Token Plan / temporarily unavailable / overloaded / agent-runner-failure / Timeout / status=429 im Fenster 16:00-17:59 UTC), Host ok (MemAvailable 3,92 GiB, 1242 Session-Files, RSS 2,34 GiB), alle Jobs ok ausser den bekannten Wochen-Job-Streaks, TradingBot 200 ok. NEU Merksatz 7: Rev 28/29 hatten die Berlin-Zeit um +1 h zu hoch (CEST statt CET).*
+*Rev 33 (26.10. 21:35 Berlin): alles unauffaellig, kein Report - Heartbeat-Lauf 19:35 UTC = ok 90,1 s, memory-maintenance 20:15 UTC = ok 90,5 s, Trading PM/AM weiter ok + delivered, kein Quota-Fenster (0x Token Plan / temporarily unavailable / overloaded / agent-runner-failure / Timeout / status=429 im Fenster 19:00-20:36 UTC, 195 Log-Zeilen), Host ok (MemAvailable 3,94 GiB, 1242 Session-Files, RSS 2,36 GiB), alle Jobs ok ausser den bekannten Wochen-Job-Streaks, TradingBot 200 ok. NEU Merksatz 10: openclaw cron runs braucht auch in der CLI die vollstaendige UUID. NEU Merksatz 11: "settled post-tool turn lacked a final answer" zum 2. Mal heute (19:47:05 UTC, autotask-Lauf) - Muster wiederkehrend bestaetigt, selbst heilend.*
+*Ersetzt Rev 32 (26.10. 20:35 Berlin).*
