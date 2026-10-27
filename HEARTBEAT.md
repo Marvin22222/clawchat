@@ -1,6 +1,34 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-27 01:00 Berlin** (Scratch-Revision 35)
+**Aktualisiert 2026-10-27 03:30 Berlin** (Scratch-Revision 37)
+
+## Nacht-Tick 27.10. 03:00 Berlin (02:00 UTC) RETRY: erster Lauf TIMEOUT (MiniMax 529), zweiter Lauf ok (Rev 37) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **WICHTIG - der 02:00-UTC-Slot ist in einen Timeout gelaufen.** 00:00-UTC-Lauf = ok, 222,6 s (Ende 00:03:42 UTC). Der 02:00-Lauf (runAtIso 02:00:00 UTC) endete nach **900,259 ms = TIMEOUT** ('cron: job execution timed out', errorReason=timeout, 02:15:00 UTC); der Scheduler zog den Slot auf 02:15:30 UTC nach, dieser Lauf (gestartet ~02:26:30 UTC) ist der Retry und laeuft normal.
+- **Ursache: MiniMax-Provider-Overload (HTTP 529), KEIN Token-Plan-Limit.** 6x 'The AI service is temporarily overloaded' (failoverReason=overloaded, provider=minimax, model=MiniMax-M3, rawErrorPreview 'peak-hour surge / 529') zwischen 02:03:42 und 02:11:03 UTC, alle runId a989da72, danach 02:26:34 'embedded run timeout, timeoutMs=900000'. Der Lauf hat Rev 36 noch in die Datei geschrieben (HEARTBEAT.md mtime 02:03:41) und danach nur noch Fehlversuche produziert -> Timeout. Der Retry laeuft mit normalen 200-Modell-Requests.
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 00:00-02:30 UTC (201 Zeilen): 0x 'Token Plan usage limit reached', 0x 'temporarily unavailable', 0x 'agent-runner-failure', 0x 'critical', 0x 'settled post-tool turn lacked a final answer', 0x 'memory sync failed', 0x 'Memory index is stale', 0x 'status=429', 0x 'rate_limit'. Die 2x 'job execution timed out' = **derselbe** Timeout (Doppel-Log aus Cron-Store + Scheduler), die 6x overloaded_error = eigener Lauf (Merksatz 12/16).
+- **AKTION - Scratch-Lag erneut behoben (Merksatz 14, zweite Auspraegung):** der Timeout-Lauf hat Rev 36 in die Workspace-Datei geschrieben, aber weder committet noch in die Cron-Scratchs geschrieben - beide Scratchs standen noch auf **Rev 35** (letzter Commit 251b8e5 = Rev 35), die Datei auf Rev 36. Beide Jobs stehen jetzt auf Rev 37 (Datei + Scratch synchron).
+- **Cron-Gesamtbild (1x openclaw cron list, 02:27 UTC):** heartbeat-night = running (dieser Lauf), heartbeat-main / cody / deepsearch / autotask = skipped (quiet-hours bzw. leeres Scratch = by design), memory-maintenance = ok (letzter Lauf 20:15 UTC, naechster 27.10. 06:15 UTC / 07:15 Berlin), Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, Trading AM/PM = ok + delivered, skill-collection-review cffd94c6 = ok (vor 3 h), d87beecd = error (3x, naechster in 6 d) = kein Nacht-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **Host 02:27 UTC:** MemAvailable 4044 MB (3,95 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,30 GiB (PID 8, ELAPSED 12d 02:59), Disk 30% (164G frei), Load 0.36; PENDING-Item 2 bleibt deeskaliert.
+- **TradingBot /api/health = 200 ok** (127.0.0.1:8000, 9 ms).
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin **kein Plan-Fenster** - die 529er sind Provider-Auslastung, kein Billing-Druck; Dringlichkeit der Billing-Empfehlung weiter gesunken.
+- **Git:** dev **23 Commits ahead**, Working Tree 715 deleted / 17 modified / 329 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab. Rev 37 ist committet.
+- **NEU - Merksatz 17: ein 900-s-Timeout kann einen bereits geschriebenen Stand 'halb' hinterlassen.** Datei geschrieben, aber Commit + Scratch-Sync fehlen, weil der Lauf danach nur noch in Fehlversuchen steckte. Nach jedem Timeout den Job-Store pruefen (openclaw cron runs <uuid>) und den Stand selbst nachziehen (Datei lesen, committen, beide Scratchs setzen) - der getoetete Lauf kann das nicht mehr.
+- **NEU - Merksatz 18: MiniMax 529 (overloaded_error, 'peak-hour surge', httpCode 529) ist eine dritte Fehlerklasse** neben 429/rate_limit und dem Token-Plan-Limit. Am Logtext klar unterscheidbar: 529 = Server-Auslastung, kein Plan-/Billing-Problem, kein Ticket - aber ab ~6 Fehlversuchen in einem Lauf kippt der Tick in den 900-s-Timeout.
+- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss (PENDING unveraendert, kein Plan-Fenster, Night-Job-Fehlerzaehler 1 ohne Auto-Disable-Risiko). Kein Report, NO_REPLY.
+
+## Nacht-Tick 27.10. 03:00 Berlin (02:00 UTC): alles unauffaellig, kein Report (Rev 36)
+
+- **Heartbeat-Lauf 00:00 UTC = ok, 222,6 s** (Ende 00:03:42 UTC), der 02:00-Tick ist der laufende (Nacht-Rhythmus 23:00-07:00 Berlin, 2h-Takt).
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 00:00-02:05 UTC (67 Zeilen): 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "agent-runner-failure", 0x "job execution timed out", 0x "critical", 0x "settled post-tool turn lacked a final answer", 0x "memory sync failed", 0x "Memory index is stale", 0x "overloaded_error", 0x "status=429", 0x "rate_limit". Die 2x "error"-Treffer sind die mitgeloggte Ausgabe des eigenen cron list (kein Systemfehler).
+- **Cron-Gesamtbild (1x openclaw cron list, 02:00 UTC):** heartbeat-night = running (dieser Lauf), heartbeat-main / cody / deepsearch / autotask = skipped (quiet-hours bzw. leeres Scratch = by design), memory-maintenance = ok (letzter Lauf 20:15 UTC, naechster 27.10. 06:15 UTC / 07:15 Berlin), Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, Trading AM/PM = ok + delivered, skill-collection-review cffd94c6 = ok, d87beecd = error (3x, naechster in 6 d) = kein Nacht-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **Host 02:01 UTC:** MemAvailable 3828 MB (3,74 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,34 GiB (PID 8, ELAPSED 12d 02:33), Disk 30% (164G frei), Load 0.39; PENDING-Item 2 bleibt deeskaliert.
+- **TradingBot /api/health = 200 ok** (97 ms).
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin **kein Plan-Fenster** - Dringlichkeit der Billing-Empfehlung weiter gesunken.
+- **Git:** dev **23 Commits ahead**, Working Tree 715 deleted / 16 modified / 329 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
+- **NEU - Merksatz 15: `openclaw cron runs <uuid>` liefert den Vor-Tick direkt mit `runAtMs` + `durationMs`** (222562 ms = 222,6 s fuer den 00:00-UTC-Lauf) - damit ist die Laufzeit des letzten Laufs ohne Log-Parse verifizierbar. Erste Zeile im Ergebnis = juengster Lauf (Merksatz 8 bestaetigt).
+- **NEU - Merksatz 16: ein Log-Treffer kann der Output des eigenen Tools sein.** Die 2x "error" im Fenster 00:00-02:05 UTC waren die mitgeloggte Ausgabe des eigenen `openclaw cron list`. Vor jeder Interpretation gegen die eigene runId / den eigenen Tool-Aufruf pruefen (Erweiterung von Merksatz 12).
+- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 ## Nacht-Tick 27.10. 01:00 Berlin (00:00 UTC): alles unauffaellig, kein Report (Rev 35)
 
