@@ -1,6 +1,34 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-27 21:35 Berlin** (Scratch-Revision 52)
+**Aktualisiert 2026-10-27 23:00 Berlin** (Scratch-Revision 53)
+
+## Nacht-Tick 27.10. 23:00 Berlin (22:00 UTC): alles unauffaellig, kein Report (Rev 53) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Nacht-Job laeuft planmaessig (Slot 22:00:00 UTC = 23:00 Berlin):** der letzte Nacht-Lauf 04:15:30 UTC = **ok, 304,4 s** (durationMs 304383, Ende 04:20:34 UTC), davor der 04:00:00-UTC-Slot = **error, Timeout nach 900,258 s** (altes 900-s-Budget, historisch - Budget ist seit 27.10. 06:15 UTC auf 1800 s gepatcht). Dieser Lauf 22:00 UTC laeuft, `cron list` zeigt Heartbeat (night) = **running**, Delivery = not requested. Kein Skip, kein Timeout seit dem 04:15-Recovery-Lauf; der naechste Slot ist 00:00 UTC = 01:00 Berlin.
+
+- **Tag-Tick sauber beendet, danach Quiet-Hours (by design):** der letzte aktive Tag-Tick 20:35:21 UTC = **ok, 73,7 s** (durationMs 73692, Ende 20:36:35 UTC) - damit **7 ok-Ticks in Folge** seit dem Rev-46-Timeout, davor 19:35:21 UTC = ok 199,0 s. Der Slot 21:35:21 UTC (= 22:35 Berlin) fiel aus den activeHours (07:00-22:00 Berlin = 06:00-21:00 UTC) und wurde **skipped (quiet-hours, 257 ms)** = by design, kein Fehler (Merksatz 23/35). Die Slots 22:35-06:35 UTC bleiben im Skip-Modus, bis 07:00 Berlin wieder Tag-Zeit ist - die Nacht deckt der Nacht-Job ab (22:00-06:00 UTC), die Luecke ist der Plan, kein Ausfall.
+
+- **Scratch-Sync (Merksatz 28) vor diesem Tick geprueft (3-Punkte-Check, Merksatz 36/43):** (a) `git log --oneline -3` = **5adeb06 (Rev 52)** / 10f485f (Memory-Maintenance 20:15 UTC) / 1fc008a (Rev 51) - der Rev-Commit steht im Top-3, (b) `git status --porcelain HEARTBEAT.md` = **leer** (Datei sauber committet), (c) beide Cron-Scratchs (5ddc7910... = Heartbeat (night), 9bed1438... = Heartbeat (main)) melden beide **Rev 52** = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per openclaw cron scratch setzen.
+
+- **Cron-Gesamtbild (1x openclaw cron list, 22:00 UTC):** Heartbeat (night) = running (dieser Lauf), heartbeat:main = skipped (quiet-hours), heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), heartbeat:autotask = skipped (21:46:57 UTC, quiet-hours, 255 ms; davor 20:46:57 UTC = ok 25,7 s), memory-maintenance = ok (Lauf 20:15 UTC = 21:15 Berlin, naechster 06:15 UTC = 07:15 Berlin), Daily Trading Bot Analysis ok (Lauf 20:00 UTC = 21:00 Berlin), Daily News ok (06:00 UTC), Trading AM ok + delivered (07:00 UTC), Trading PM ok + delivered (12:30 UTC), Memory Dreaming Promotion ok (03:00 UTC), Backup Marvis Knowledge ok, skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 5 d) = kein Reparaturbedarf. Scheduler: enabled, triggersEnabled true, 18 Jobs.
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 21:00-22:59 UTC (19 Zeilen; Tagesdatei 1187 Zeilen, Stunden 18h=27 / 19h=28 / 20h=101 / 21h=12 / 22h=10): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x status=429, 0x rate_limit, 0x overloaded, 0x settled post-tool turn lacked a final answer, 0x memory sync failed, 0x Memory index is stale, 0x model_fallback, 0x level=critical, 0x level=error. 12x 'memory pressure: level=warning' (Schwelle 1,5 GiB) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+
+- **Host 22:01 UTC:** MemTotal 7872 MB, MemAvailable 4188 MB (4,09 GiB), Swap 3182 MB belegt (konstant), Gateway-RSS 2,23 GiB (PID 8, elapsed 12d 22:33), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,15 / 0,12 / 0,09.
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 16,3 ms; der oeffentliche Host antwortet ueber curl mit 000, weil curl den Egress-Proxy nicht umgeht - Merksatz 40).
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster - Billing-Empfehlung bleibt, Dringlichkeit weiter gesunken. **Kein neues PENDING-Item.**
+
+- **Git:** dev **43 Commits ahead**, Working Tree 715 deleted / 15 modified / 332 untracked; HEAD 5adeb06 (Rev 52). Push-Blockade (Egress-Proxy 403) unveraendert bekannt - PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION wirkt (Merksatz 34/39 bestaetigt):** dieser Tick lief mit 4 Diagnose-Batches (Host/Git, Cron+Log, Scratch+PENDING, Log-Grundtiefe) und ohne Polling-Schleife; `openclaw cron runs <UUID> --limit 2` lieferte Vor-Tick und Timeout-Grund in einem Aufruf (Merksatz 39/42). Kein Budget-Risiko.
+
+- **NEU - Merksatz 44: nach Ende der activeHours fallen ALLE stuendlichen Heartbeat-Lanes auf `skipped` mit `heartbeat skipped: quiet-hours` und durationMs ~255-257 ms.** Beleg: heartbeat:main 21:35:21 UTC (257 ms) und heartbeat:autotask 21:46:57 UTC (255 ms), Status = skipped (nicht error), Fehlerzaehler bleibt 0. **Regel:** nachts den `skipped` der stuendlichen Lanes als Betriebswechsel lesen, nicht als Ausfall - die Verantwortung fuer 22:00-06:00 UTC hat der Nacht-Job (Slots 22:00/00:00/02:00/04:00 UTC). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 45: `openclaw cron runs <UUID> --limit 2` belegt den Timeout-Grund direkt, ohne Log-Suche.** Beleg: der Nacht-Slot 04:00:00.013 UTC liefert `status: error`, `error: cron: job execution timed out`, `errorReason: timeout`, `cause: timeout`, `durationMs: 900258` - exakt das alte 900-s-Budget, das am 27.10. 06:15 UTC auf 1800 s gepatcht wurde. So ist der historische Nacht-Timeout von 04:00 UTC gegen den erfolgreichen 04:15:30-UTC-Retry belegbar, ohne die 1187 Zeilen Tageslog zu durchsuchen. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
 
 ## Tag-Tick 27.10. 21:35 Berlin (20:35 UTC): alles unauffaellig, kein Report (Rev 52) <!-- project: github.com/Marvin22222/clawchat -->
 
