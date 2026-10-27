@@ -1305,3 +1305,26 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
 - Von den 255 Dateien in `archive/heartbeat-snapshots/` sind nur **15 in git** - **238 sind untracked** (nicht gitignored, nur nie hinzugefuegt). <!-- project: github.com/Marvin22222/clawchat -->
 - Merksatz: "Kein Datenverlust" hat zwei Seiten - deleted-in-Working-Tree ist durch HEAD gerettet, **untracked ist durch gar nichts gerettet** (nur lokale Platte; `git clean -fd` oder Container-Reset = weg). <!-- project: github.com/Marvin22222/clawchat -->
 - Praxis-Folge: vor dem naechsten Commit `git add archive/` pruefen, dann ist das Archiv wirklich persistent - `git push` blockiert weiterhin (Egress-Proxy 403).
+
+## "Nicht in git" ueber git ls-files messen, nicht ueber die Untracked-Zahl (26.10.2026)
+- `git status --porcelain` blendet **gitignorierte** Dateien komplett aus: `archive/heartbeat-snapshots/` hat 255 Dateien, `git ls-files` = **15 in git**, also **240 nicht versioniert** - der Status zeigt davon nur **237 `??`**, die restlichen **3 sind gitignored**. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: "untracked" ist eine Untermenge von "nicht in git". Masszahl ist `git ls-files <pfad> | wc -l` - gitignorierte Dateien sind die gefaehrlichste Klasse, weil sie bei `git clean -fdX` ohne jede Warnung verschwinden. <!-- project: github.com/Marvin22222/clawchat -->
+
+## Stale-Check auf Verzeichnis-mtime erzeugt Falsch-Positive (26.10.2026)
+- `memory/heartbeat` (mtime 09.08.) und `memory/heartbeat-2797` (mtime 17.06.) wirken > 7 Tage alt, enthalten aber **0 Dateien** - leere Legacy-Dirs, keine Stale-Files; alle fuenf Heartbeat-Pfade sind leer. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: Stale heisst "alte **Datei**" - der Check muss Dateien zaehlen, nicht Verzeichnis-mtimes vergleichen, sonst meldet der Tick Phantom-Leichen. <!-- project: github.com/Marvin22222/clawchat -->
+
+## DST-Shift: Zeit-Labels nach dem 25.10. um 1h korrigieren (26.10.2026)
+- Berlin ist seit 25.10.2026 wieder **CET (UTC+1)** - Labels wie "16:15 UTC (18:15 Berlin)" im SESSION-STATE waren 1h zu spaet (CEST-Rechnung). <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: Bei jedem Zeit-Label `TZ=Europe/Berlin date` gegenlesen - nach DST-Ende/Umstellung wandert das lokale Label, UTC bleibt stabil. <!-- project: github.com/Marvin22222/clawchat -->
+
+## Maintenance-Tick: Cron läuft in Berlin-Zeit, der Tick rechnet in UTC (26.10.2026)
+- `memory-maintenance` ist ein Cron `15 7,9,11,13,15,17,19,21 * * *` mit `tz: Europe/Berlin` - alle 2h zur vollen :15-**Berlin**-Zeit; der Job rechnet intern in **UTC** (letzter Lauf 20:15 UTC = 21:15 Berlin CET). <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: UTC-Label im SESSION-STATE/Daily-File sind stabil, das Berliner Label darf durch DST um 1h wandern - beides beim Schreiben gegenlesen, sonst entstehen 1h-falsche "1h zu spaet"-Korrekturen. <!-- project: github.com/Marvin22222/clawchat -->
+- Archiv-Pfade (`archive/heartbeat-snapshots/`, 255 Dateien, 205 aelter als 7 Tage) sind **Archiv, kein Live-Pfad** - sie zaehlen nicht als stale Heartbeat-Files, sonst meldet jeder Tick Phantom-Leichen. <!-- project: github.com/Marvin22222/clawchat -->
+
+## Timeout-Budget gegen Provider-p99 pruefen, nicht gegen die Quota (27.10.2026)
+- Der Nacht-Tick 04:00 UTC lief am 27.10. **zweimal in Folge** in den 900-s-Timeout (`agents.defaults.heartbeat.timeoutSeconds`): `cron: job run returned error status` 04:15:00 UTC, Retry 04:15:30 UTC ok. <!-- project: github.com/Marvin22222/clawchat -->
+- Ursache war **nicht** die Quota: im Fenster 04:00-06:15 UTC **0x** "Token Plan usage limit reached". Ein einzelner `model-fetch` mit `status=429` brauchte **89.637 ms** bzw. **80.415 ms** (`elapsedMs`) - bei Diagnose-Last im Lauf frisst ein langsamer Provider-Call den Groessteil des Budgets. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: Bei einem Job-Timeout zuerst die **gemessene Provider-Latenz** im Log-Fenster pruefen (`elapsedMs` bei `status=429`/`overloaded_error`), nicht die Quota-Lage. Wenn die Latenz das Budget auffrisst, ist `timeoutSeconds` die zu kleine Stellschraube. <!-- project: github.com/Marvin22222/clawchat -->
+- Fix hier: `agents.defaults.heartbeat.timeoutSeconds` 900 -> 1800 (hot-reload, kein Restart), Backup `/home/node/.openclaw/openclaw.json.bak`. **Abgrenzung:** ein `lane task error ... LLM request timed out` (autotask 06:03:25, 205 s) hat einen **eigenen** Lane-Budget-Pfad und wird vom Heartbeat-Timeout-Patch nicht abgedeckt. <!-- project: github.com/Marvin22222/clawchat -->
