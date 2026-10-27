@@ -1,6 +1,20 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-26 23:00 Berlin** (Scratch-Revision 34)
+**Aktualisiert 2026-10-27 01:00 Berlin** (Scratch-Revision 35)
+
+## Nacht-Tick 27.10. 01:00 Berlin (00:00 UTC): alles unauffaellig, kein Report (Rev 35)
+
+- **Heartbeat-Lauf 22:00 UTC = ok, 305,3 s** (Ende 22:05:05 UTC), der 00:00-Tick ist der laufende (Nacht-Rhythmus 23:00-07:00 Berlin, 2h-Takt).
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 22:00-00:00 UTC (120 Zeilen): 0x "Token Plan usage limit reached", 0x "temporarily unavailable", 0x "agent-runner-failure", 0x "job execution timed out", 0x "critical", 0x "settled post-tool turn lacked a final answer", 0x "memory sync failed", 0x "Memory index is stale". Die 1x "overloaded_error" / 1x "status=429" / 2x "rate_limit" (alle 22:02:21 UTC) = **der Start des vorigen Nacht-Laufs selbst** (Merksatz 12), transient recovered ("transient same-model retry 1/9", delayMs 1203) - kein Fremdsystem, kein Plan-Limit.
+- **Cron-Gesamtbild (1x openclaw cron list, 00:00 UTC):** heartbeat-night = running (dieser Lauf), heartbeat-main / cody / deepsearch / autotask = skipped (quiet-hours bzw. leeres Scratch = by design), memory-maintenance = ok (letzter Lauf 20:15 UTC, naechster 27.10. 06:15 UTC / 07:15 Berlin), Daily News / Daily Trading Bot Analysis / Memory Dreaming Promotion / Backup Marvis Knowledge = ok, Trading AM/PM = ok + delivered, skill-collection-review cffd94c6 = **ok** (Recovery seit Rev 34), d87beecd = error (3x, naechster in 6 d) = kein Nacht-Reparaturbedarf; 8b53ee6a und 7c3c1e83 = ok.
+- **Host 00:00 UTC:** MemAvailable 3996 MB (3,90 GiB), Session-Files 1242 (konstant), Gateway-RSS 2,08-2,37 GiB (nachts fallend, bekannter Working-Set), Disk 30% (164G frei), Load 0.21; PENDING-Item 2 bleibt deeskaliert.
+- **TradingBot /api/health = 200 ok** (82 ms).
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin **kein Plan-Fenster** - Dringlichkeit der Billing-Empfehlung weiter gesunken.
+- **AKTION - Scratch-Lag gefunden und behoben (Zustandsluecke, kein Marvin-Blocker):** der Cron-Scratch beider Jobs fuehrte noch **Rev 33** (21:35 Berlin), waehrend die Workspace-Datei HEARTBEAT.md bereits Rev 34 war. Ursache: Rev 34 hat die Datei geschrieben und committet, aber `openclaw cron scratch <uuid> --file HEARTBEAT.md` fuer beide Jobs nicht ausgefuehrt. Da der naechste Tick den **Scratch** liest (nicht die Workspace-Datei), waere die Archiv-Versionsierung aus Rev 34 (Commit a4e46be) unsichtbar geblieben. Beide Jobs stehen jetzt auf Rev 35.
+- **NEU - Merksatz 13: `jq` ist im Container NICHT installiert** (`which jq` = not found). Eine Log-Fenster-Auswertung mit `jq` liefert still 0 Zeilen, wenn stderr nach `2>/dev/null` unterdrueckt wird - das sieht dann wie ein sauberes Fenster aus. Richtig: python3-JSON-Lines-Filter ueber `_meta.date` (Logs in `/tmp/openclaw/openclaw-YYYY-MM-DD.log`, Rollover um 00:00 UTC beachten: zwei Dateien noetig).
+- **NEU - Merksatz 14: Workspace-Datei HEARTBEAT.md und Cron-Scratch koennen auseinanderlaufen.** Nach jedem Tick beide Jobs nachziehen (`openclaw cron scratch 5ddc7910-... --file HEARTBEAT.md` = Heartbeat (night), `openclaw cron scratch 9bed1438-... --file HEARTBEAT.md` = heartbeat:main) und mit `openclaw cron scratch <uuid> | head -5` gegenpruefen, welche Revision der Scratch fuehrt.
+- **Git:** dev **22 Commits ahead** (Rev-34-Commit 680f5f3 zaehlt mit), Working Tree 715 deleted / 16 modified / 329 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
+- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 ## Nacht-Tick 26.10. 23:00 Berlin (22:00 UTC): alles unauffaellig, kein Report (Rev 34)
 

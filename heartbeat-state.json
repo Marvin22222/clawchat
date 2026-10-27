@@ -1,10 +1,10 @@
 {
   "lastChecks": {
-    "tradingbot_health": 1793052181,
-    "tradingbot_auth": 1793052181,
-    "tradingbot_spot": 1793052181,
-    "tradingbot_deploy": 1793052181,
-    "note": "VERIFIED 2026-10-26 22:03 UTC: /api/health = 200 ok (116 ms). /api/overview = 401, /api/metrics = 401 (Dashboard-Passwort liegt nur in .env auf dem VPS). Spot/Combo-Zahlen bleiben ohne Auth nicht abrufbar. exec-Broker laeuft wieder (Broker-Root-Cause 24.10. behoben)."
+    "tradingbot_health": 1793059321,
+    "tradingbot_auth": 1793059321,
+    "tradingbot_spot": 1793059321,
+    "tradingbot_deploy": 1793059321,
+    "note": "VERIFIED 2026-10-27 00:01 UTC: /api/health = 200 ok (82 ms). /api/overview = 401, /api/metrics = 401 (Dashboard-Passwort liegt nur in .env auf dem VPS). exec-Broker laeuft (Broker-Root-Cause 24.10. behoben)."
   },
   "currentState": {
     "hb_number": 5828,
@@ -41,5 +41,5 @@
     "Cloudflare-Tunnel coolify.marvinschwab.de",
     "Overnight-Drive-Reminder Cron 5219fb63 - Empfehlung: loeschen"
   ],
-  "lastUpdate": "2026-10-26T22:05:00Z"
+  "lastUpdate": "2026-10-27T00:02:00Z"
 }
