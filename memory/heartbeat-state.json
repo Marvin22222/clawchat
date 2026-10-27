@@ -8,7 +8,7 @@
   },
   "lastHB": 9999,
   "lastHB_note": "Pre-broker-block handoff marker. Previous verified HB was #5828 (Sep 30). Live HB restored on 2026-10-21 11:29 UTC after broker-free read/write verified write-path.",
-  "lastUpdate": "2026-10-27T06:20:00Z",
+  "lastUpdate": "2026-10-27T08:15:00Z",
   "lastVerifiedLiveSnapshot": "HB5788 @ 2026-09-29T12:13Z — see snapshotFromHB5788 below",
   "currentState": {
     "combo": "AUTH_BLOCKED_401",
