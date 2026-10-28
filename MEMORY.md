@@ -226,6 +226,7 @@
 - Tägliche Logs in memory/YYYY-MM-DD.md
 - Strukturierte Daten in memory/decisions/, memory/projects/, etc.
 - Hybrid Memory Search für kontextbezogene Suche
+- Maintenance-Tick-Muster (28.10. 12:15 UTC, Muster bestaetigt): 3 Checks (PENDING-Stand / Daily-File vorhanden / Heartbeat-Files >7 Tage) → bei "alles unveraendert" nur Daily-Append + SESSION-STATE-Stand + 1 MEMORY.md-Zeile, kein Marvin-Report ausser auf explizite Reminder-Anweisung. <!-- project: github.com/Marvin22222/clawchat -->
 
 ---
 
@@ -1360,3 +1361,13 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
 - `automations list` lieferte am 28.10. 08:15 UTC genau 4 Jobs (`memory-maintenance`, `heartbeat-main`, `heartbeat-night`, `Memory Dreaming Promotion`, alle lastRunStatus=ok) mit `scope: "caller"` - Trading, Daily News und BACKUP liegen im `autotask`-Agenten und sind aus diesem Scope **nicht** verifizierbar. <!-- project: github.com/Marvin22222/clawchat -->
 - Merksatz: Job-Gruenheit nur fuer die im Scope sichtbaren Jobs behaupten - "alle Jobs gruen" braucht den Scope-Hinweis, sonst meldet der Tick 4 Jobs als "alle". <!-- project: github.com/Marvin22222/clawchat -->
 
+
+
+## Ein 429 kann auch ohne Model-Fallback ueber same-model retry genesen (28.10.2026)
+- `heartbeat-main` 13:28-13:33 UTC am 28.10.: 2x `[model-fetch] status=429` mit `elapsedMs=100.042 s` / `72.184 s` (`overloaded_error`, Provider-Latenz) - der Lauf endete **gruen**, weil `transient same-model retry 1/9` und `2/9` (delayMs 1.345 / 1.158) griffen, **ohne** `model_fallback_decision`. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: Bei einem 429 im Log **zwei** Recovery-Pfade pruefen - `model_fallback_decision` (Modellwechsel) **oder** `transient same-model retry N/9` (gleiches Modell). Wer nur den Fallback sucht, wertet 2x 429 faelschlich als Ausfall. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: `lastRunStatus=skipped` mit `heartbeat skipped: cron-in-progress` ist **by design** (uebersprungener Lane-Tick, kein Nachholen) und kein Fehlerbefund - zusammen mit 0x Token-Plan-Fenster im Log kein PENDING-Grund. <!-- project: github.com/Marvin22222/clawchat -->
+
+## Ein leeres Log-Fenster kann auch ein fehlendes Tool sein (28.10.2026)
+- Wartungs-Tick 16:15 UTC: die Auswertung des Log-Fensters 14:15-16:15 UTC lieferte **0 Zeilen** und damit "0 Fehler" - Ursache: `jq` ist auf diesem Host **nicht installiert** (`/usr/bin/sh: jq: not found`), und `2>/dev/null` hatte die Fehlermeldung verschluckt. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: Jede Log-Fenster-Auswertung per `jq` mit einer **grep-Gegenprobe** absichern (hier: `grep -cE '"time":"2026-10-28T(14|15|16):'` = 87 Zeilen) und bei Filtern `2>/dev/null` weglassen - sonst wird ein fehlendes Tool zum falschen "alles gruen" und der Tick meldet ein Fenster, das nie existiert hat. <!-- project: github.com/Marvin22222/clawchat -->
