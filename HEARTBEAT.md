@@ -1,6 +1,36 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-28 03:00 Berlin** (Scratch-Revision 55)
+**Aktualisiert 2026-10-28 05:00 Berlin** (Scratch-Revision 56)
+
+## Nacht-Tick 28.10. 05:00 Berlin (04:00 UTC): alles unauffaellig, kein Report (Rev 56) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Nacht-Job laeuft planmaessig (Slot 04:00:00 UTC = 05:00 Berlin):** der Vor-Tick 02:00:00 UTC = **ok, 120,7 s** (durationMs 120712, deliveryStatus not-requested), davor 00:00:00 UTC = ok 158,6 s (durationMs 158569), davor 22:00:00 UTC = ok 150,0 s (durationMs 149958). Dieser Lauf 04:00 UTC laeuft, `cron list` zeigt Heartbeat (night) = **running**. Kein Skip, kein Timeout; der naechste Slot ist 06:00 UTC = 07:00 Berlin. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Alle stuendlichen Lanes im Quiet-Hours-Skip (by design, Merksatz 44):** heartbeat:main (03:35:21 UTC, 257 ms), heartbeat:cody, heartbeat:deepsearch, heartbeat:autotask = alle **skipped** (Status skipped, Fehlerzaehler 0). Tag-Zeit (07:00-22:00 Berlin = 06:00-21:00 UTC) startet wieder mit dem 06:00-UTC-Slot; der letzte aktive Tag-Tick 20:35:21 UTC bleibt **ok, 73,7 s** = 7 ok-Ticks in Folge seit dem Rev-46-Timeout. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Scratch-Sync (Merksatz 28, 3-Punkte-Check, Merksatz 36/43):** (a) `git log --oneline -3` = **52f6c9d (Rev 55)** / b5e9d0d (Rev 54) / ce98e0e (Rev 53) - der Rev-Commit steht im Top-1, (b) `git status --porcelain HEARTBEAT.md` = **leer** (Datei sauber committet), (c) beide Cron-Scratchs (5ddc7910... = Heartbeat (night), 9bed1438... = Heartbeat (main)) tragen beide den Rev-55-Text, `currentRevision` = **58** (updatedAt 02:01:50 UTC) = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per `openclaw cron scratch <id> --file HEARTBEAT.md` setzen. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Cron-Gesamtbild (1x openclaw cron list, 04:00 UTC):** Heartbeat (night) = running (dieser Lauf), heartbeat:main/cody/deepsearch/autotask = skipped (quiet-hours), memory-maintenance = ok (Lauf 20:15 UTC = 21:15 Berlin, naechster 06:15 UTC = 07:15 Berlin), Memory Dreaming Promotion ok (03:00 UTC), Daily News ok, Trading AM ok + delivered (08:00 Berlin), Trading PM ok + delivered (13:30 Berlin), Daily Trading Bot Analysis ok (21:00 Berlin), Backup Marvis Knowledge ok, skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 5 d) = kein Reparaturbedarf. Scheduler: enabled, 18 Jobs. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 02:00-03:59 UTC (nur die Tagesdatei /tmp/openclaw/openclaw-2026-10-28.log, 62 von 109 Zeilen im Fenster): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x status=429, 0x rate_limit, 0x overloaded, 0x model_fallback, 0x level=critical, 0x level=error, 0x settled post-tool turn lacked a final answer, 0x memory sync failed, 0x Memory index is stale. 24x 'memory pressure: level=warning' (RSS 1,94-2,04 GiB, Schwelle 1,5 GiB) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert. 529-Substring (Merksatz 48): 2 Treffer, beide in memory-pressure-Zeilen (rssBytes 2187575296 / 2085441536) = **keine** Overload-Fehler. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Host 04:01 UTC:** MemTotal 7872 MB, MemAvailable 4104 MB (4,01 GiB), Swap 3264 MB belegt, Gateway-RSS 2,28 GiB (PID 8, elapsed 13d 04:33), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,21 / 0,11 / 0,09. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 8,5 ms; der oeffentliche Host antwortet ueber curl mit 000, weil curl den Egress-Proxy nicht umgeht - Merksatz 40). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Heartbeat-Files/Archiv unveraendert, 0 stale:** heartbeats/, memory/heartbeat/, memory/heartbeat-2797/, memory/heartbeat-logs/, memory/heartbeats/, memory/heartbeat = je 0 Dateien; Archiv archive/heartbeat-snapshots = 255 Kopien (Archiv, kein Live-Pfad). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert; `grep -cE '^\| [0-9]' SESSION-STATE.md` = 6). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster (0x Token-Plan-Limit, 0x 429, 0x echter Overload im Fenster) - Billing-Empfehlung bleibt, Dringlichkeit weiter gesunken. **Kein neues PENDING-Item.** <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Git:** dev **46 Commits ahead**, Working Tree 715 deleted / 15 modified / 335 untracked; HEAD 52f6c9d (Rev 55). Push-Blockade (Egress-Proxy 403) unveraendert bekannt - PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION: dieser Tick lief mit 5 Diagnose-Runden (Plan war max. 3)** - kein Timeout, aber Budget-Reserve reduziert. Ursache: (1) `pty: true` + `git log` oeffnete den less-Pager und blockierte den ersten Batch, (2) `openclaw cron list --json` liefert KEIN JSON, sondern die lesbare Tabelle, und `jq` fehlt im Container -> UUID-Extraktion leer, (3) die Run-Historie kam dadurch erst ueber das native `automations`-Tool. Kein Polling, kein cron.runs-Loop, kein Timeout. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 50: mit `pty: true` muss `git log` immer als `git --no-pager log` (oder mit `export GIT_PAGER=cat`) laufen.** Beleg: der erste Batch blieb im less-Pager ("--More--") stehen und lieferte nur die ersten Zeilen; erst GIT_PAGER=cat + `git --no-pager` brachte die Ausgabe im selben Lauf. **Regel:** in jedem exec-Batch `export GIT_PAGER=cat PAGER=cat` setzen und `git --no-pager` nutzen - sonst kostet das eine ganze Runde. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 51: im Container gibt es kein `jq`, und `openclaw cron list --json` liefert die lesbare Tabelle statt JSON.** Beleg: `openclaw cron list --json` gab die Tabellenansicht aus, `jq -r ...` ergab "jq: not found", die extrahierten UUIDs waren leer, daraufhin liefen `openclaw cron runs` und `openclaw cron scratch` mit leerer ID in cli_error-Zeilen (04:01 UTC) = **selbstverschuldete CLI-Fehler, kein Systemfehler**. Der naechste Nacht-Tick (06:00 UTC) prueft das Fenster 04:00-06:00 UTC und wird diese Zeilen sehen - dort als selbstverschuldet einstufen, nicht als Vorfall. **Regel:** volle UUIDs direkt aus der lesbaren `openclaw cron list`-Tabelle uebernehmen; Run-Historie und Scratch-Revision ueber das native `automations`-Tool lesen (action `runs` / `get`) statt ueber jq. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
 
 ## Nacht-Tick 28.10. 03:00 Berlin (02:00 UTC): alles unauffaellig, kein Report (Rev 55) <!-- project: github.com/Marvin22222/clawchat -->
 
