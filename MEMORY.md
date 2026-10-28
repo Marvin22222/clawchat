@@ -1371,3 +1371,7 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
 ## Ein leeres Log-Fenster kann auch ein fehlendes Tool sein (28.10.2026)
 - Wartungs-Tick 16:15 UTC: die Auswertung des Log-Fensters 14:15-16:15 UTC lieferte **0 Zeilen** und damit "0 Fehler" - Ursache: `jq` ist auf diesem Host **nicht installiert** (`/usr/bin/sh: jq: not found`), und `2>/dev/null` hatte die Fehlermeldung verschluckt. <!-- project: github.com/Marvin22222/clawchat -->
 - Merksatz: Jede Log-Fenster-Auswertung per `jq` mit einer **grep-Gegenprobe** absichern (hier: `grep -cE '"time":"2026-10-28T(14|15|16):'` = 87 Zeilen) und bei Filtern `2>/dev/null` weglassen - sonst wird ein fehlendes Tool zum falschen "alles gruen" und der Tick meldet ein Fenster, das nie existiert hat. <!-- project: github.com/Marvin22222/clawchat -->
+
+## Wartungs-Tick 20:15 UTC (28.10.2026)
+- Memory-Maintenance 28.10. 20:15 UTC: 0 stale Heartbeat-Files in allen 5 Live-Pfaden, Daily memory/2026-10-28.md ergaenzt, PENDING unveraendert 6 offen (5x Marvin-Aktion, Item 2 deeskaliert), Jobs gruen, Log-Fenster 16:15-20:15 UTC = 136 Zeilen / 0 Fehler. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: lastRunStatus=ok OHNE Datei-Spur ist beim memory-maintenance-Job ein No-Op (Muster seit 27.10.) - kein PENDING-Grund, aber als Tick-Luecke im Daily-File festhalten. <!-- project: github.com/Marvin22222/clawchat -->
