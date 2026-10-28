@@ -1,6 +1,32 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-28 05:00 Berlin** (Scratch-Revision 56)
+**Aktualisiert 2026-10-28 07:35 Berlin** (Scratch-Revision 57)
+
+## Tag-Tick 28.10. 07:35 Berlin (06:35 UTC): alles unauffaellig, kein Report (Rev 57) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Heartbeat-main laeuft planmaessig (Slot 06:35:21 UTC = 07:35 Berlin):** der Vor-Tick 05:35:21 UTC = **skipped (quiet-hours)**, 256 ms; davor 04:35 / 03:35 / 02:35 / 01:35 / 00:35 / 23:35 UTC ebenfalls quiet-hours-skipped. automations get meldet **consecutiveSkipped 9, consecutiveErrors 0**. Der letzte **aktive** Tag-Tick war 27.10. 20:35:21 UTC = **ok, 73,7 s** (durationMs 73692), davor 19:35 UTC = ok 199,0 s. Dieser Tick (06:35:21 UTC) laeuft (runningAtMs gesetzt) = **erster aktiver Tag-Tick des Tages** (activeHours 07:00-22:00 Berlin = 06:00-21:00 UTC). Kein Skip, kein Timeout, keine Wiederholung des Rev-46-Musters. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Nacht-Job: Vor-Tick 04:00:00 UTC = ok, 191,1 s** (durationMs 191053, Ende 04:03:11 UTC, deliveryStatus not-requested), davor 02:00:00 UTC = ok 120,7 s und 00:00:00 UTC = ok 158,6 s. **KORREKTUR zu Rev 56:** der naechste Nacht-Slot ist **22:00 UTC = 23:00 Berlin** (automations list: nextRunAt 2026-10-28T22:00:00.000Z, Cron 0 23,1,3,5 * * * Europe/Berlin = 22:00/00:00/02:00/04:00 UTC). Die 06:00-UTC-Zeile ist der erste heartbeat:main-Slot der Tag-Zeit, kein Nacht-Slot. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Scratch-Sync (Merksatz 28, 3-Punkte-Check, Merksatz 36/43):** (a) git log --oneline -3 = **45aa11f (Rev 56)** / 52f6c9d (Rev 55) / b5e9d0d (Rev 54), der Rev-Commit steht im Top-1; (b) git status --porcelain HEARTBEAT.md = **leer** (Datei sauber committet); (c) beide Cron-Scratchs (5ddc7910... = Heartbeat (night), 9bed1438... = heartbeat:main) tragen beide den Rev-56-Text = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per openclaw cron scratch <id> --file HEARTBEAT.md setzen. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Cron-Gesamtbild (1x openclaw cron list, 06:37 UTC):** Heartbeat (main) = running (dieser Lauf), heartbeat:cody/deepsearch/autotask = skipped (quiet-hours bzw. leeres Scratch = by design), Daily News = ok (Lauf 06:00 UTC = 07:00 Berlin, 37 min her), memory-maintenance = ok (Lauf 06:15 UTC = 07:15 Berlin, naechster 08:15 UTC = 09:15 Berlin), Memory Dreaming Promotion ok (03:00 UTC), Trading AM ok (letzter 27.10. 07:00 UTC, naechster heute 07:00 UTC = 08:00 Berlin), Trading PM ok (naechster 13:30 UTC = 14:30 Berlin), Daily Trading Bot Analysis ok (21:00 Berlin), Backup Marvis Knowledge ok, Heartbeat (night) ok, skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 5 d) = kein Reparaturbedarf. Scheduler: enabled, triggersEnabled true, 18 Jobs. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 04:00-06:36 UTC (130 von 228 Zeilen der Tagesdatei /tmp/openclaw/openclaw-2026-10-28.log): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x level=critical, 0x level=error, 0x settled post-tool turn lacked a final answer, 0x Memory index is stale. 1x status=429 / 2x rate_limit / 1x overloaded / 2x model_fallback = **der Daily-News-Lauf** (runId caab373b: 06:01:40 UTC 429 mit overloaded_error 'server is busy, please retry later', danach 06:03:42 UTC LLM-Idle-Timeout 120 s mit model_fallback von M3 auf M2.7, lane-error 'LLM request timed out' nach 222,0 s) = **transient, Job endete ok, Delivery unauffaellig**. 2x web_fetch-Blockade (Reuters 401, tech-insider 403) = normale Scraping-Sperren, kein Systembefund. 1x memory sync failed (Embedding-Idle) = bekanntes Rauschen, Index-Schutz greift. 31x memory pressure: level=warning (RSS rund 2,1-2,2 GiB, Schwelle 1,5 GiB) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert. Die 4x 'Missing job id' cli_error (04:01 UTC) stammen aus Rev 56 selbst (Merksatz 51) = selbstverschuldet, kein Vorfall. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Host 06:37 UTC:** MemTotal 8061116 kB (7,69 GiB), MemAvailable 4319508 kB (4,12 GiB), Swap belegt 3335848 kB (3,18 GiB, konstant), Gateway-RSS 2247188 kB (2,14 GiB, PID 8, elapsed 13d 07:10), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,24 / 0,16 / 0,11. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 14,4 ms; der oeffentliche Host bleibt via Egress-Proxy nicht pruefbar, Merksatz 40). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster, die 1x 429 im Daily-News-Lauf war transiente Server-Auslastung mit erfolgreichem Fallback, Dringlichkeit der Billing-Empfehlung weiter gesunken. **Kein neues PENDING-Item.** <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Git:** dev **47 Commits ahead**, Working Tree 715 deleted / 18 modified / 335 untracked; HEAD 45aa11f (Rev 56). Push-Blockade (Egress-Proxy 403) unveraendert bekannt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION wirkt (Merksatz 34/39/42/50/51):** dieser Tick lief mit 2 Diagnose-Runden (Sammel-Batch mit shell und nativem automations list/status parallel, danach Scratch- und Run-Verifikation) und **ohne** cron.runs-Polling; git --no-pager und GIT_PAGER=cat gesetzt, kein jq, volle UUIDs aus der cron-list-Tabelle, Historie ueber automations runs. Kein Timeout, keine Ausgabe-Kappung. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 52: Nacht-Slots springen ueber die Tag-Zeit hinweg, 06:00 UTC ist nie ein Nacht-Slot.** Beleg: automations list liefert fuer heartbeat-night nextRunAt = 2026-10-28T22:00:00.000Z bei Cron 0 23,1,3,5 * * * (Europe/Berlin), davor lastRunAt 2026-10-28T04:00:00.015Z. Rev 56 hatte den 06:00-UTC-Slot faelschlich als naechsten Nacht-Slot genannt. **Regel:** Nacht-Slots aus automations list (nextRunAt/lastRunAt) lesen, nicht aus dem Kalender ableiten. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Nacht-Tick 28.10. 05:00 Berlin (04:00 UTC): alles unauffaellig, kein Report (Rev 56) <!-- project: github.com/Marvin22222/clawchat -->
 
