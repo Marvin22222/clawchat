@@ -1,6 +1,35 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-27 23:00 Berlin** (Scratch-Revision 53)
+**Aktualisiert 2026-10-28 01:00 Berlin** (Scratch-Revision 54)
+
+## Nacht-Tick 28.10. 01:00 Berlin (00:00 UTC): alles unauffaellig, kein Report (Rev 54) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Nacht-Job laeuft planmaessig (Slot 00:00:00 UTC = 01:00 Berlin):** der Vor-Tick 22:00:00 UTC = **ok, 150,0 s** (durationMs 149958, Ende 22:02:29 UTC, deliveryStatus not-requested), davor 04:15:30 UTC = ok 304,4 s und davor 04:00:00 UTC = error (Timeout, altes 900-s-Budget, historisch). Dieser Lauf 00:00 UTC laeuft, `cron list` zeigt Heartbeat (night) = **running**. Kein Skip, kein Timeout seit dem 04:15-Recovery-Lauf; der naechste Slot ist 02:00 UTC = 03:00 Berlin.
+
+- **Alle stuendlichen Lanes im Quiet-Hours-Skip (by design, Merksatz 44):** heartbeat:main (23:35 UTC), heartbeat:cody, heartbeat:deepsearch, heartbeat:autotask = alle **skipped** (Status skipped, nicht error, Fehlerzaehler 0). Tag-Zeit (07:00-22:00 Berlin = 06:00-21:00 UTC) startet wieder mit dem 06:00-UTC-Slot; der letzte aktive Tag-Tick 20:35:21 UTC bleibt **ok, 73,7 s** = 7 ok-Ticks in Folge seit dem Rev-46-Timeout.
+
+- **Scratch-Sync (Merksatz 28, 3-Punkte-Check, Merksatz 36/43):** (a) `git log --oneline -3` = **ce98e0e (Rev 53)** / 5adeb06 (Rev 52) / 10f485f (Memory-Maintenance 20:15 UTC) - der Rev-Commit steht im Top-3, (b) `git status --porcelain HEARTBEAT.md` = **leer** (Datei sauber committet), (c) beide Cron-Scratchs (5ddc7910... = Heartbeat (night), 9bed1438... = Heartbeat (main)) melden beide **Rev 53** = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per openclaw cron scratch setzen.
+
+- **Cron-Gesamtbild (1x openclaw cron list, 00:01 UTC):** Heartbeat (night) = running (dieser Lauf), heartbeat:main/cody/deepsearch/autotask = skipped (quiet-hours), memory-maintenance = ok (Lauf 20:15 UTC = 21:15 Berlin, naechster 06:15 UTC = 07:15 Berlin), Memory Dreaming Promotion ok (03:00 UTC), Daily News ok (07:00 Berlin), Trading AM ok + delivered (08:00 Berlin), Trading PM ok + delivered (13:30 Berlin), Daily Trading Bot Analysis ok (21:00 Berlin), Backup Marvis Knowledge ok, skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 5 d) = kein Reparaturbedarf. Scheduler: enabled, 18 Jobs.
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 22:00-23:59 UTC (69 Zeilen; Tagesdatei 1216 Zeilen, Stunden 22h=27 / 23h=12) plus neue Tagesdatei 28.10. (7 Zeilen, Stunde 00): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x status=429, 0x rate_limit, 0x overloaded, 0x settled post-tool turn lacked a final answer, 0x memory sync failed, 0x Memory index is stale, 0x model_fallback, 0x level=critical, 0x level=error. 24x 'memory pressure: level=warning' (Schwelle 1,5 GiB) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+
+- **Host 00:01 UTC:** MemTotal 7872 MB, MemAvailable 4097 MB (4,00 GiB), Swap 3175 MB belegt (konstant), Gateway-RSS 2,31 GiB (PID 8), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,26 / 0,22 / 0,17.
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 13,5 ms; der oeffentliche Host antwortet ueber curl mit 000, weil curl den Egress-Proxy nicht umgeht - Merksatz 40).
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster - Billing-Empfehlung bleibt, Dringlichkeit weiter gesunken. **Kein neues PENDING-Item.**
+
+- **Git:** dev **44 Commits ahead**, Working Tree 715 deleted / 15 modified / 332 untracked; HEAD ce98e0e (Rev 53). Push-Blockade (Egress-Proxy 403) unveraendert bekannt - PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION: dieser Tick lief mit 16 Diagnose-Runden (Plan war max. 3) - kein Timeout, aber Budget-Reserve verbraucht.** Ursache: PENDING-, Log- und Git-Pfade waren nicht als bekannt gespeichert (Merksatz 46). Ab jetzt startet der Nacht-Tick mit den festen Pfaden.
+
+- **NEU - Merksatz 46: die drei Pfade des Nacht-Ticks sind fest und liegen NICHT im Workspace-Root.** (a) PENDING-Items stehen in **SESSION-STATE.md** unter dem Abschnitt "PENDING-Items" (Tabelle ab ca. Zeile 30) - es gibt **keine** PENDING.md, und `pending-notifications/` + `memory/pending-notifications/` sind **leer** (kein Datei-Notify-Mechanismus). (b) Das Gateway-Log liegt unter **/tmp/openclaw/openclaw-JJJJ-MM-TT.log** und **rotiert um 00:00 UTC** in eine neue Tagesdatei - das Fenster 22:00-24:00 UTC liegt damit in **zwei** Dateien, die beide geprueft werden muessen. (c) Git-Stand: `git rev-list --count origin/dev..dev` + `git status --porcelain | awk '{print substr($0,1,2)}' | sort | uniq -c` (Klassen D/M/??), HEAD via `git log --oneline -3`.
+
+- **NEU - Merksatz 47: der Nacht-Tick 00:00 UTC ist der erste Slot des Tages und der einzige, der die Log-Tagesdatei rotiert - sein Fenster ist ein Doppel-Fenster.** Beleg: /tmp/openclaw/openclaw-2026-10-28.log existiert mit 7 Zeilen (Stunde 00), waehrend 22:00-23:59 UTC in openclaw-2026-10-27.log (1216 Zeilen) liegen. Regel: Nacht-Tick 00:00 UTC prueft beide Dateien, alle uebrigen Nacht-Slots nur die aktuelle Tagesdatei.
+
+- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
+
 
 ## Nacht-Tick 27.10. 23:00 Berlin (22:00 UTC): alles unauffaellig, kein Report (Rev 53) <!-- project: github.com/Marvin22222/clawchat -->
 
