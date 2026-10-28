@@ -1,6 +1,34 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-28 01:00 Berlin** (Scratch-Revision 54)
+**Aktualisiert 2026-10-28 03:00 Berlin** (Scratch-Revision 55)
+
+## Nacht-Tick 28.10. 03:00 Berlin (02:00 UTC): alles unauffaellig, kein Report (Rev 55) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Nacht-Job laeuft planmaessig (Slot 02:00:00 UTC = 03:00 Berlin):** der Vor-Tick 00:00:00 UTC = **ok, 158,6 s** (durationMs 158569, Ende 00:02:38 UTC, deliveryStatus not-requested), davor 22:00:00 UTC = ok 150,0 s (durationMs 149958, Ende 22:02:29 UTC). Dieser Lauf 02:00 UTC laeuft, `cron list` zeigt Heartbeat (night) = **running**. Kein Skip, kein Timeout; der naechste Slot ist 04:00 UTC = 05:00 Berlin.
+
+- **Alle stuendlichen Lanes im Quiet-Hours-Skip (by design, Merksatz 44):** heartbeat:main (01:35:21 UTC, 256 ms), heartbeat:cody, heartbeat:deepsearch, heartbeat:autotask = alle **skipped** (Status skipped, nicht error, Fehlerzaehler 0). Tag-Zeit (07:00-22:00 Berlin = 06:00-21:00 UTC) startet wieder mit dem 06:00-UTC-Slot; der letzte aktive Tag-Tick 20:35:21 UTC bleibt **ok, 73,7 s** = 7 ok-Ticks in Folge seit dem Rev-46-Timeout.
+
+- **Scratch-Sync (Merksatz 28, 3-Punkte-Check, Merksatz 36/43):** (a) `git log --oneline -3` = **b5e9d0d (Rev 54)** / ce98e0e (Rev 53) / 5adeb06 (Rev 52) - der Rev-Commit steht im Top-1, (b) `git status --porcelain HEARTBEAT.md` = **leer** (Datei sauber committet), (c) beide Cron-Scratchs (5ddc7910... = Heartbeat (night), 9bed1438... = Heartbeat (main)) melden beide **Rev 54** = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per openclaw cron scratch setzen.
+
+- **Cron-Gesamtbild (1x openclaw cron list, 02:00 UTC):** Heartbeat (night) = running (dieser Lauf), heartbeat:main/cody/deepsearch/autotask = skipped (quiet-hours), memory-maintenance = ok (Lauf 20:15 UTC = 21:15 Berlin, naechster 06:15 UTC = 07:15 Berlin), Memory Dreaming Promotion ok (03:00 UTC), Daily News ok (07:00 Berlin), Trading AM ok + delivered (08:00 Berlin), Trading PM ok + delivered (13:30 Berlin), Daily Trading Bot Analysis ok (21:00 Berlin), Backup Marvis Knowledge ok, skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 5 d) = kein Reparaturbedarf. Scheduler: enabled, 18 Jobs.
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 00:00-02:00 UTC (nur die Tagesdatei /tmp/openclaw/openclaw-2026-10-28.log, 51 Zeilen - die Rotation hat der 00:00-Slot schon erledigt, Merksatz 47): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x status=429, 0x rate_limit, 0x overloaded, 0x settled post-tool turn lacked a final answer, 0x memory sync failed, 0x Memory index is stale, 0x model_fallback, 0x level=critical, 0x level=error. 24x 'memory pressure: level=warning' (RSS 2,04-2,16 GiB, Schwelle 1,5 GiB) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert.
+
+- **Host 02:00 UTC:** MemTotal 7872 MB, MemAvailable 4080 MB (3,98 GiB), Swap 3174 MB belegt (konstant), Gateway-RSS 2,32 GiB (PID 8, elapsed 13d 02:33), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,64 / 0,26 / 0,19.
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 9,2 ms; der oeffentliche Host antwortet ueber curl mit 000, weil curl den Egress-Proxy nicht umgeht - Merksatz 40).
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster (0x Token-Plan-Limit, 0x 429, 0x echter Overload im Fenster) - Billing-Empfehlung bleibt, Dringlichkeit weiter gesunken. **Kein neues PENDING-Item.** <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Git:** dev **45 Commits ahead**, Working Tree 715 deleted / 15 modified / 332 untracked; HEAD b5e9d0d (Rev 54). Push-Blockade (Egress-Proxy 403) unveraendert bekannt - PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION: dieser Tick lief mit 6 Diagnose-Runden (Plan war max. 3)** - kein Timeout, aber Budget-Reserve reduziert. Ursache: die PENDING-Abfrage lief ueber den Abschnitts-AWK statt ueber die Tabellenzeilen (Abschnitts-Ausgabe > 10 k Zeichen, am Output-Budget abgeschnitten) und die 529-Pruefung brauchte eine eigene Kontext-Runde. Kein Polling, kein cron.runs-Loop, kein Timeout.
+
+- **NEU - Merksatz 48: "529" per Substring zu zaehlen erzeugt Falsch-Positive.** Beleg: 4 Treffer in openclaw-2026-10-28.log, alle in `memory pressure`-Zeilen (rssBytes 2320089088 / 2191110144) - **keine** MiniMax-Overload-Fehler (0x overloaded, 0x overloaded_error, 0x 'peak-hour surge'). **Regel:** Provider-Overload immer mit Kontextzeile und Fehlerklasse pruefen, nie ueber eine reine Ziffern-Substring.
+
+- **NEU - Merksatz 49: der PENDING-Abschnitt in SESSION-STATE.md ist historisch gewachsen - nur die Tabelle lesen, nicht den Abschnitt.** Beleg: `awk '/PENDING-Items/,/^## /'` liefert den Status-Block plus ~20 historische "Erledigt"-Eintraege (> 10 k Zeichen) und wurde am Output-Budget abgeschnitten; die offenen Items stehen in den Tabellenzeilen 31-38. **Regel:** `grep -E '^\| [0-9]' SESSION-STATE.md` statt Abschnitts-AWK - das haelt eine Diagnose-Runde unter dem Budget. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
 
 ## Nacht-Tick 28.10. 01:00 Berlin (00:00 UTC): alles unauffaellig, kein Report (Rev 54) <!-- project: github.com/Marvin22222/clawchat -->
 
