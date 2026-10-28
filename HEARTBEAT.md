@@ -1,6 +1,32 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-28 11:35 Berlin** (Scratch-Revision 61)
+**Aktualisiert 2026-10-28 12:35 Berlin** (Scratch-Revision 62)
+
+## Tag-Tick 28.10. 12:35 Berlin (11:35 UTC): alles unauffaellig, kein Report (Rev 62) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Heartbeat-main laeuft planmaessig (Slot 11:35:21 UTC = 12:35 Berlin):** der Vor-Tick 10:35:21 UTC = **ok, 117,9 s** (durationMs 117860, deliveryStatus not-requested, Ende 10:37:19 UTC), davor 09:35:21 UTC = **ok, 107,0 s** (Rev 60), davor 08:35:21 UTC = **ok, 121,1 s** (Rev 59). Dieser Tick (11:35:21 UTC) laeuft (runningAtMs 1793187321728, nextRunAtMs 11:35:21.713Z). automations get meldet **consecutiveErrors 0, consecutiveSkipped 0**. Kein Skip, kein Timeout, keine Wiederholung des Rev-46-Musters. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Scratch-Sync (Merksatz 28, 3-Punkte-Check, Merksatz 36/43):** (a) git log --oneline -3 = **8481a60 (Rev 61)** / bc4308b (Rev 60) / e3161a0 (Rev 59), der Rev-Commit steht im Top-1; (b) git status --porcelain HEARTBEAT.md = **leer** (Datei sauber committet); (c) beide Cron-Scratchs (9bed1438-bd27-42ac-8eda-2009e273c566 = Heartbeat (main), 5ddc7910-1b9e-4021-90a0-cf6c67578439 = Heartbeat (night)) tragen beide den Rev-61-Text = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per openclaw cron scratch setzen. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Cron-Gesamtbild (openclaw cron list, 11:36 UTC):** Heartbeat (main) = running (dieser Lauf), heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), heartbeat:autotask = ok, memory-maintenance = ok (Lauf 10:15 UTC = 11:15 Berlin, naechster 12:15 UTC = 13:15 Berlin), Daily News ok (letzter 06:00 UTC = 07:00 Berlin, naechster 29.10. 07:00 Berlin), Trading AM ok (letzter manueller Rerun 07:38-07:45 UTC, delivered messageId 2208; naechster 29.10. 08:00 Berlin), Trading PM ok (naechster 13:30 UTC = 14:30 Berlin), Daily Trading Bot Analysis ok (naechster 21:00 Berlin), Memory Dreaming Promotion ok, Backup Marvis Knowledge ok, Heartbeat (night) ok (letzter 04:00:00 UTC = 191,1 s, naechster 22:00 UTC = 23:00 Berlin), skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 4 d) = kein Reparaturbedarf. Scheduler: enabled, triggersEnabled true, 18 Jobs (automations status, nextWake 11:35:21.713Z). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 10:35-11:36 UTC (35 von 512 Zeilen der Tagesdatei /tmp/openclaw/openclaw-2026-10-28.log): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x status=429, 0x rate_limit, 0x overloaded_error, 0x model_fallback, 0x settled post-tool, 0x memory sync failed, 0x Memory index is stale, 0x level=error, 0x level=critical, 0x no-response-from-model. Die Tages-Hits (1x status=429, 2x rate_limit, 1x overloaded_error, 2x model_fallback) liegen alle im Daily-News-Lauf 06:01-06:03 UTC (runId caab373b, transient mit Fallback) = in Rev 57 dokumentiert, kein neuer Vorfall. 12x memory pressure: level=warning (RSS 2,11-2,40 GiB, Schwelle 1,5 GiB) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **BEFUND - der Rev-61-Tick hat erneut gesendet (Merksatz 60, dritte Auspraegung in Folge):** Log 10:37:19.568Z 'telegram outbound send ok accountId=default chatId=6356319296 messageId=7698' = exakt das Ende des Rev-61-Laufs (10:35:21.699Z + 117,9 s = 10:37:19.568Z). Die Rev-61-Antwort endete erneut mit der Zeile 'Bericht an Marvin: kein Report, NO_REPLY - ...' = der Praefix hat die Unterdrueckung zum dritten Mal in Folge (Rev 59 = messageId 7695, Rev 60 = 7696, Rev 61 = 7698) nicht greifen lassen. Die zwei weiteren Sends im Fenster sind unauffaellig: 10:16:41.903Z default messageId 7697 (memory-maintenance-Lauf 10:15 UTC) und 10:47:03.665Z autotask messageId 2212 (bekannte Session-Reply-Linie). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 61: die Antwort-Zeile des Ticks muss exakt NO_REPLY sein - der Scratch darf den Praefix tragen, die Antwort nicht.** Beleg: Rev 59/60/61 = drei Ticks in Folge mit identischem Muster. Rev 61 hatte Merksatz 60 explizit im Scratch stehen und hat ihn trotzdem nicht umgesetzt, weil die Antwort-Zeile mit 'Bericht an Marvin:' begann. **Regel:** die Antwort des Ticks = exakt NO_REPLY, ohne Praefix und ohne Zusatz; die Begruendung gehoert nach HEARTBEAT.md, das per cron scratch verteilt wird. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Host 11:36 UTC:** MemTotal 8061116 kB (7,69 GiB), MemAvailable 4194792 kB (4,00 GiB), Swap belegt 3283964 kB (3,13 GiB, konstant), Gateway-RSS 2387808 kB (2,28 GiB, PID 8, elapsed 13d 12:08), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,33 / 0,17 / 0,15. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 14,9 ms; der oeffentliche Host bleibt via Egress-Proxy nicht pruefbar, Merksatz 40). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert; grep -cE '^\| [0-9]' SESSION-STATE.md = 6). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster (0x Token-Plan-Limit, 0x 429, 0x echter Overload im Fenster), Dringlichkeit der Billing-Empfehlung bleibt niedrig. **Kein neues PENDING-Item.** <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Git:** dev **53 Commits ahead**, Working Tree 715 deleted / 18 modified / 335 untracked; HEAD 8481a60 (Rev 61), davor bc4308b (Rev 60). Push-Blockade (Egress-Proxy 403) unveraendert bekannt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION / Aufwand dieses Ticks:** 4 Diagnose-Runden (Sammel-Batch mit shell plus native automations status/get parallel; zweiter Batch Log-Fenster und Tages-Hits; dritter Batch Outbound-Nachweis mit Zeitstempeln; vierter Batch Datei-Kopf und -Fuss), **kein** cron.runs-Polling, git --no-pager und GIT_PAGER=cat gesetzt, kein jq, keine Ausgabe-Kappung. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Tag-Tick 28.10. 11:35 Berlin (10:35 UTC): alles unauffaellig, kein Report (Rev 61) <!-- project: github.com/Marvin22222/clawchat -->
 
