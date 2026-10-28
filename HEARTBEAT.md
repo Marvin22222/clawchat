@@ -1,6 +1,32 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-28 08:35 Berlin** (Scratch-Revision 58)
+**Aktualisiert 2026-10-28 09:35 Berlin** (Scratch-Revision 59)
+
+## Tag-Tick 28.10. 09:35 Berlin (08:35 UTC): alles unauffaellig, kein Report (Rev 59) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Heartbeat-main laeuft planmaessig (Slot 08:35:21 UTC = 09:35 Berlin):** der Vor-Tick 07:35:21 UTC = **ok, 1.064,8 s** (durationMs 1064831, deliveryStatus not-requested, Ende 07:53:06 UTC), davor 06:35:21 UTC = **ok, 341,6 s** (durationMs 341624). Der Rev-58-Tick war der laengste der Reihe, weil er den AM-Abbruch diagnostiziert und per manuellem Rerun recovered hat - **kein** Timeout, keine Wiederholung. Dieser Tick (08:35:21 UTC) laeuft (cron list = running). Kein Skip, kein Timeout, keine Wiederholung des Rev-46-Musters. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Scratch-Sync (Merksatz 28, 3-Punkte-Check, Merksatz 36/43):** (a) git log --oneline -3 = 6064eee (Memory-Maintenance 08:15 UTC) / c7d07d2 (Rev 58) / baf525f (Rev 57), der Rev-Commit steht im Top-2 (Fremd-Commit davor, Merksatz 43); (b) git status --porcelain HEARTBEAT.md = **leer** (Datei sauber committet); (c) beide Cron-Scratchs (9bed1438... = Heartbeat (main), 5ddc7910... = Heartbeat (night)) tragen beide den Rev-58-Text = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per openclaw cron scratch setzen. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Cron-Gesamtbild (openclaw cron list, 08:36 UTC):** Heartbeat (main) = running (dieser Lauf), heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), heartbeat:autotask = ok, memory-maintenance = ok (Lauf 08:15 UTC = 09:15 Berlin, naechster 10:15 UTC = 11:15 Berlin), Daily News ok (Lauf 06:00 UTC = 07:00 Berlin), Trading AM = ok (letzter Lauf = manueller Rerun 07:38-07:45 UTC, delivered messageId 2208; naechster regulaerer Slot 29.10. 07:00 UTC = 08:00 Berlin), Trading PM ok (naechster 13:30 UTC = 14:30 Berlin), Daily Trading Bot Analysis ok, Memory Dreaming Promotion ok, Backup Marvis Knowledge ok, Heartbeat (night) ok (letzter 04:00:00 UTC = 191,1 s, naechster 22:00 UTC = 23:00 Berlin), skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 5 d) = kein Reparaturbedarf. Scheduler: enabled, 18 Jobs. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 07:00-08:59 UTC (168 von 409 Zeilen der Tagesdatei /tmp/openclaw/openclaw-2026-10-28.log): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x status=429, 0x rate_limit, 0x overloaded, 0x model_fallback, 0x settled post-tool, 0x Memory index is stale, 0x level=error, 0x level=critical. 1x memory sync failed = bekanntes Embedding-Idle-Rauschen, Index-Schutz greift. 19x memory pressure: level=warning (RSS 2,19-2,29 GiB, Schwelle 1,5 GiB) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Host 08:36 UTC:** MemTotal 8061116 kB (7,69 GiB), MemAvailable 4129444 kB (3,94 GiB), Swap belegt 3310844 kB (3,16 GiB, konstant), Gateway-RSS 2391412 kB (2,28 GiB, PID 8, elapsed 13d 09:08), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,38 / 0,31 / 0,28. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 13,6 ms; der oeffentliche Host bleibt via Egress-Proxy nicht pruefbar, Merksatz 40). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster - der AM-Abbruch des Vor-Ticks war ein M3-Idle-Timeout, **keine** Quota-/Billing-Ursache; Dringlichkeit der Billing-Empfehlung bleibt niedrig. **Kein neues PENDING-Item.** <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Git:** dev **50 Commits ahead**, Working Tree 715 deleted / 15 modified / 335 untracked; HEAD 6064eee (Memory-Maintenance 08:15 UTC), Rev-58-Commit c7d07d2. Push-Blockade (Egress-Proxy 403) unveraendert bekannt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION / Aufwand dieses Ticks:** 2 Diagnose-Runden (ein Sammel-Batch mit shell, danach ein Batch fuer Datei-Head/Tail) plus 1 Schreib-Batch, **kein** cron.runs-Polling, git --no-pager und GIT_PAGER=cat gesetzt, kein jq, keine Ausgabe-Kappung. Der erste exec-Aufruf brach mit ReferenceError: tools is not defined ab und wurde ohne Zeitverlust auf das direkte Global umgestellt. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 57: ein Recovery-Tick laeuft rund 3x laenger als ein normaler Tick - 1.064,8 s bei Diagnose plus manuellem Rerun, trotzdem 59 Prozent unter dem 1800-s-Budget.** Beleg: 07:35-UTC-Lauf 1.064,8 s (Rev 58 mit AM-Recovery), 06:35-UTC-Lauf 341,6 s, 04:00-Nachtlauf 191,1 s. **Regel:** Wiederherstellungsarbeit (manueller Rerun, Watch-Polling) liegt bei rund 18 min im Tick - ab etwa 1.300 s Diagnose-Arbeit abbrechen und in den naechsten Tick verschieben, sonst reisst das Budget. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 58 (Praezisierung von Merksatz 29): im Code-Mode existiert KEIN tools-Global, dokumentierte Globals werden direkt aufgerufen.** Beleg: der Aufruf tools.automations({action:'status'}) wirft ReferenceError: tools is not defined, der direkte Aufruf automations({action:'status'}) funktioniert; shell bleibt ueber catalog.search('shell command exec') zu holen. **Regel:** im Code-Mode nie tools.x(...) schreiben, immer x(...) beziehungsweise catalog.search fuer nicht registrierte Tools. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. Der AM-Abbruch und sein Recovery sind mit Rev 58 gemeldet. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Tag-Tick 28.10. 08:35 Berlin (07:35 UTC): Trading-AM-Lauf mit ERROR abgebrochen, manueller Rerun liefert Report (Rev 58) <!-- project: github.com/Marvin22222/clawchat -->
 
