@@ -1,6 +1,36 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-28 12:35 Berlin** (Scratch-Revision 62)
+**Aktualisiert 2026-10-28 13:35 Berlin** (Scratch-Revision 63)
+
+## Tag-Tick 28.10. 13:35 Berlin (12:35 UTC): alles unauffaellig, kein Report (Rev 63) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Heartbeat-main laeuft planmaessig (Slot 12:35:21 UTC = 13:35 Berlin):** der Vor-Tick 11:35:21 UTC = **ok, 144,2 s** (durationMs 144201, deliveryStatus not-requested, Ende 11:37:45 UTC), davor 10:35:21 UTC = **ok, 117,9 s** (Rev 61), davor 09:35:21 UTC = **ok, 107,0 s** (Rev 60). Dieser Tick (12:35:21 UTC) laeuft (runningAtMs 1793190921741, nextRunAtMs 12:35:21.728Z). automations get meldet **consecutiveErrors 0, consecutiveSkipped 0**. Kein Skip, kein Timeout, keine Wiederholung des Rev-46-Musters. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Scratch-Sync (Merksatz 28, 3-Punkte-Check, Merksatz 36/43):** (a) git log --oneline -3 = **64a9a97 (Rev 62)** / 8481a60 (Rev 61) / bc4308b (Rev 60), der Rev-Commit steht im Top-1; (b) git status --porcelain HEARTBEAT.md = **leer** (Datei sauber committet); (c) beide Cron-Scratchs (9bed1438-bd27-42ac-8eda-2009e273c566 = Heartbeat (main), 5ddc7910-1b9e-4021-90a0-cf6c67578439 = Heartbeat (night)) tragen beide den Rev-62-Text = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per openclaw cron scratch setzen. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Cron-Gesamtbild (openclaw cron list, 12:36 UTC):** Heartbeat (main) = running (dieser Lauf), heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), heartbeat:autotask = ok, memory-maintenance = ok (Lauf 12:15 UTC = 13:15 Berlin, naechster 14:15 UTC = 15:15 Berlin), Daily News ok (letzter 06:00 UTC = 07:00 Berlin, naechster 29.10. 07:00 Berlin), Trading AM ok (letzter manueller Rerun 07:38-07:45 UTC, delivered messageId 2208; naechster 29.10. 08:00 Berlin), Trading PM ok (naechster 13:30 UTC = 14:30 Berlin), Daily Trading Bot Analysis ok (naechster 21:00 Berlin), Memory Dreaming Promotion ok, Backup Marvis Knowledge ok, Heartbeat (night) ok (letzter 04:00:00 UTC = 191,1 s, naechster 22:00 UTC = 23:00 Berlin), skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 4 d) = kein Reparaturbedarf. Scheduler: enabled, triggersEnabled true, 18 Jobs (automations status, nextWake 12:35:21.728Z). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 11:36-12:40 UTC (44 Zeilen der Tagesdatei /tmp/openclaw/openclaw-2026-10-28.log): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x status=429, 0x rate_limit, 0x overloaded_error, 0x model_fallback, 0x settled post-tool, 0x memory sync failed, 0x Memory index is stale, 0x level=error, 0x level=critical, 0x no-response-from-model. Die Tages-Hits (1x status=429, 2x rate_limit, 1x overloaded_error, 2x model_fallback) liegen alle im Daily-News-Lauf 06:01-06:03 UTC (runId caab373b, transient mit Fallback) = in Rev 57 dokumentiert, kein neuer Vorfall. 12x memory pressure: level=warning = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **BEFUND - der Rev-62-Tick hat erneut gesendet (Merksatz 61/62, vierte Auspraegung in Folge):** Log 11:37:45.924Z telegram outbound send ok accountId=default chatId=6356319296 messageId=7699 = exakt das Ende des Rev-62-Laufs (11:35:21.728Z + 144,2 s = 11:37:45.929Z). Rev 59/60/61/62 = messageIds 7695/7696/7698/7699 = vier Ticks in Folge mit demselben Muster, und Rev 62 hatte Merksatz 61 (Antwort exakt NO_REPLY) bereits im Scratch und hat trotzdem gesendet. Die zwei weiteren Sends im Fenster sind unauffaellig: 11:47:04.207Z autotask messageId 2213 (bekannte Session-Reply-Linie) und 12:17:33.838Z default messageId 7700 (memory-maintenance-Lauf 12:15 UTC, bekannte Session-Reply-Linie wie 7697 in Rev 62). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 62: eine Merksatz-Zeile im Scratch allein unterdrueckt den Versand nicht - der Ausloeser ist die Schluss-Zeile der jeweils neuesten Sektion, die als Antwort-Vorlage fungiert.** Beleg: Rev 62 enthielt bereits Merksatz 61 mit der expliziten Vorgabe, die Antwort exakt NO_REPLY zu schreiben, endete aber selbst mit dem Muster Bericht an Marvin: kein Report, NO_REPLY ... = der Tick hat diese Vorlage in seine Antwort kopiert und wurde dadurch zugestellt. **Regel:** die neueste Scratch-Sektion endet NICHT mit einer Bericht-an-Marvin-Zeile, sondern mit der wörtlichen Antwort-Vorgabe; historische Abschnitte werden zusätzlich umbenannt (siehe Scratch-Hygiene unten), damit sie nicht als Vorlage taugen. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **AKTION - Scratch-Hygiene umgesetzt (Ursache der wiederholten Sends):** alle historischen Status-Zeilen mit der Ueberschrift Bericht an Marvin wurden im Rahmen dieses Ticks auf die Formulierung Status-Zeile umbenannt (globaler Replace, inhaltlich unveraendert), damit kein alter Abschnitt als Antwort-Vorlage dient. Die neue Sektion Rev 63 endet stattdessen mit der wörtlichen Antwort-Vorgabe. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Host 12:36 UTC:** MemTotal 7872 MB (7,69 GiB), MemAvailable 4334 MB (4,23 GiB), Swap belegt 3205 MB (3,13 GiB, konstant), Gateway-RSS 2228004 kB (2,13 GiB, PID 8, elapsed 13d 13:09), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,21 / 0,18 / 0,17. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 14,2 ms; der oeffentliche Host bleibt via Egress-Proxy nicht pruefbar, Merksatz 40). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert; Tabellenzeilen in SESSION-STATE.md = 6). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster (0x Token-Plan-Limit, 0x 429, 0x echter Overload im Fenster), Dringlichkeit der Billing-Empfehlung bleibt niedrig. **Kein neues PENDING-Item.** <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Git:** dev **54 Commits ahead**, Working Tree 715 deleted / 18 modified / 335 untracked; HEAD 64a9a97 (Rev 62), davor 8481a60 (Rev 61). Push-Blockade (Egress-Proxy 403) unveraendert bekannt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION / Aufwand dieses Ticks:** 2 Diagnose-Runden (Sammel-Batch mit shell plus native automations status/get; zweiter Batch Datei-Kopf und -Fuss plus beide Scratch-Revisionen), **kein** cron.runs-Polling (nur ein einmaliger openclaw cron runs mit limit 2), git --no-pager und GIT_PAGER=cat gesetzt, kein jq, keine Ausgabe-Kappung. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Antwort-Regel (Merksatz 61/62):** die finale Antwort dieses Ticks = exakt NO_REPLY, ohne Praefix und ohne Zusatz; diese Sektion endet bewusst ohne Status-Praefix-Zeile, die Begruendung steht hier im Scratch.
+
+NO_REPLY
 
 ## Tag-Tick 28.10. 12:35 Berlin (11:35 UTC): alles unauffaellig, kein Report (Rev 62) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -26,7 +56,7 @@
 
 - **MITIGATION / Aufwand dieses Ticks:** 4 Diagnose-Runden (Sammel-Batch mit shell plus native automations status/get parallel; zweiter Batch Log-Fenster und Tages-Hits; dritter Batch Outbound-Nachweis mit Zeitstempeln; vierter Batch Datei-Kopf und -Fuss), **kein** cron.runs-Polling, git --no-pager und GIT_PAGER=cat gesetzt, kein jq, keine Ausgabe-Kappung. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Tag-Tick 28.10. 11:35 Berlin (10:35 UTC): alles unauffaellig, kein Report (Rev 61) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -52,7 +82,7 @@
 
 - **MITIGATION / Aufwand dieses Ticks:** 2 Diagnose-Runden (Sammel-Batch mit shell, native automations runs und get parallel; danach Verifikations-Batch mit shell und automations status) plus 1 Schreib-Batch, **kein** cron.runs-Polling, git --no-pager und GIT_PAGER=cat gesetzt, kein jq, keine Ausgabe-Kappung. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Tag-Tick 28.10. 10:35 Berlin (09:35 UTC): alles unauffaellig, kein Report (Rev 60) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -76,7 +106,7 @@
 
 - **NEU - Merksatz 59: die Scratch-Datei darf eine "Bericht an Marvin:"-Zeile enthalten, die finale Antwort des Ticks muss aber exakt "NO_REPLY" sein - sonst sendet der Gateway trotzdem.** Beleg: Rev 59 endete mit der Zeile "Bericht an Marvin: kein Report, NO_REPLY - ..."; das Log zeigt "telegram outbound send ok accountId=default chatId=6356319296 messageId=7695" um 08:37 UTC, also exakt zum Tick-Ende (08:37:22 UTC) = die Unterdrueckung hat **nicht** gegriffen (Merksatz 56, zweite Auspraegung am selben Tag). Der Sende-Text steht in der Antwort des Turns, nicht in der Scratch-Datei. **Regel:** die Antwort-Zeile des Ticks enthaelt nur "NO_REPLY" ohne Praefix, Zusaetzliche Begruendung gehoert in die Scratch-Datei (HEARTBEAT.md), die per cron scratch verteilt wird. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Tag-Tick 28.10. 09:35 Berlin (08:35 UTC): alles unauffaellig, kein Report (Rev 59) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -102,7 +132,7 @@
 
 - **NEU - Merksatz 58 (Praezisierung von Merksatz 29): im Code-Mode existiert KEIN tools-Global, dokumentierte Globals werden direkt aufgerufen.** Beleg: der Aufruf tools.automations({action:'status'}) wirft ReferenceError: tools is not defined, der direkte Aufruf automations({action:'status'}) funktioniert; shell bleibt ueber catalog.search('shell command exec') zu holen. **Regel:** im Code-Mode nie tools.x(...) schreiben, immer x(...) beziehungsweise catalog.search fuer nicht registrierte Tools. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. Der AM-Abbruch und sein Recovery sind mit Rev 58 gemeldet. <!-- project: github.com/Marvin22222/clawchat -->
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. Der AM-Abbruch und sein Recovery sind mit Rev 58 gemeldet. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Tag-Tick 28.10. 08:35 Berlin (07:35 UTC): Trading-AM-Lauf mit ERROR abgebrochen, manueller Rerun liefert Report (Rev 58) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -136,7 +166,7 @@
 
 - **NEU - Merksatz 56: NO_REPLY unterdrueckt nur, wenn die Antwort exakt NO_REPLY lautet - ein vorangestelltes Bericht-an-Marvin verhindert die Unterdrueckung.** Beleg: Outbound-Sends mit accountId=default exakt zum Tick-Ende (04:03:11 = Nacht-Tick Rev 56, 06:41:03 = Tag-Tick Rev 57), obwohl die Scratch jeweils kein Report, NO_REPLY vermerkte. Heute 5 default-Sends gegenueber 29 am 27.10. (davon 3 autotask). **Regel:** bei stillen Ticks ist die finale Antwort exakt NO_REPLY ohne weitere Zeichen oder Praefix. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** **JA, kurzer Report** - der Trading-AM-Pre-Market-Report um 08:00 Berlin kam nicht (Job ERROR, Delivery not-delivered); manueller Rerun hat ihn um 08:45 Berlin zugestellt (messageId 2208). Ursache MiniMax-M3-Idle-Timeout (120 s), **keine** Quota und kein Billing, kein Handlungsbedarf. PENDING unveraendert 6 offen. <!-- project: github.com/Marvin22222/clawchat -->
+- **Status-Zeile:** **JA, kurzer Report** - der Trading-AM-Pre-Market-Report um 08:00 Berlin kam nicht (Job ERROR, Delivery not-delivered); manueller Rerun hat ihn um 08:45 Berlin zugestellt (messageId 2208). Ursache MiniMax-M3-Idle-Timeout (120 s), **keine** Quota und kein Billing, kein Handlungsbedarf. PENDING unveraendert 6 offen. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Tag-Tick 28.10. 07:35 Berlin (06:35 UTC): alles unauffaellig, kein Report (Rev 57) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -162,7 +192,7 @@
 
 - **NEU - Merksatz 52: Nacht-Slots springen ueber die Tag-Zeit hinweg, 06:00 UTC ist nie ein Nacht-Slot.** Beleg: automations list liefert fuer heartbeat-night nextRunAt = 2026-10-28T22:00:00.000Z bei Cron 0 23,1,3,5 * * * (Europe/Berlin), davor lastRunAt 2026-10-28T04:00:00.015Z. Rev 56 hatte den 06:00-UTC-Slot faelschlich als naechsten Nacht-Slot genannt. **Regel:** Nacht-Slots aus automations list (nextRunAt/lastRunAt) lesen, nicht aus dem Kalender ableiten. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Nacht-Tick 28.10. 05:00 Berlin (04:00 UTC): alles unauffaellig, kein Report (Rev 56) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -192,7 +222,7 @@
 
 - **NEU - Merksatz 51: im Container gibt es kein `jq`, und `openclaw cron list --json` liefert die lesbare Tabelle statt JSON.** Beleg: `openclaw cron list --json` gab die Tabellenansicht aus, `jq -r ...` ergab "jq: not found", die extrahierten UUIDs waren leer, daraufhin liefen `openclaw cron runs` und `openclaw cron scratch` mit leerer ID in cli_error-Zeilen (04:01 UTC) = **selbstverschuldete CLI-Fehler, kein Systemfehler**. Der naechste Nacht-Tick (06:00 UTC) prueft das Fenster 04:00-06:00 UTC und wird diese Zeilen sehen - dort als selbstverschuldet einstufen, nicht als Vorfall. **Regel:** volle UUIDs direkt aus der lesbaren `openclaw cron list`-Tabelle uebernehmen; Run-Historie und Scratch-Revision ueber das native `automations`-Tool lesen (action `runs` / `get`) statt ueber jq. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
 
 ## Nacht-Tick 28.10. 03:00 Berlin (02:00 UTC): alles unauffaellig, kein Report (Rev 55) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -220,7 +250,7 @@
 
 - **NEU - Merksatz 49: der PENDING-Abschnitt in SESSION-STATE.md ist historisch gewachsen - nur die Tabelle lesen, nicht den Abschnitt.** Beleg: `awk '/PENDING-Items/,/^## /'` liefert den Status-Block plus ~20 historische "Erledigt"-Eintraege (> 10 k Zeichen) und wurde am Output-Budget abgeschnitten; die offenen Items stehen in den Tabellenzeilen 31-38. **Regel:** `grep -E '^\| [0-9]' SESSION-STATE.md` statt Abschnitts-AWK - das haelt eine Diagnose-Runde unter dem Budget. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
 
 ## Nacht-Tick 28.10. 01:00 Berlin (00:00 UTC): alles unauffaellig, kein Report (Rev 54) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -248,7 +278,7 @@
 
 - **NEU - Merksatz 47: der Nacht-Tick 00:00 UTC ist der erste Slot des Tages und der einzige, der die Log-Tagesdatei rotiert - sein Fenster ist ein Doppel-Fenster.** Beleg: /tmp/openclaw/openclaw-2026-10-28.log existiert mit 7 Zeilen (Stunde 00), waehrend 22:00-23:59 UTC in openclaw-2026-10-27.log (1216 Zeilen) liegen. Regel: Nacht-Tick 00:00 UTC prueft beide Dateien, alle uebrigen Nacht-Slots nur die aktuelle Tagesdatei.
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
 
 
 ## Nacht-Tick 27.10. 23:00 Berlin (22:00 UTC): alles unauffaellig, kein Report (Rev 53) <!-- project: github.com/Marvin22222/clawchat -->
@@ -277,7 +307,7 @@
 
 - **NEU - Merksatz 45: `openclaw cron runs <UUID> --limit 2` belegt den Timeout-Grund direkt, ohne Log-Suche.** Beleg: der Nacht-Slot 04:00:00.013 UTC liefert `status: error`, `error: cron: job execution timed out`, `errorReason: timeout`, `cause: timeout`, `durationMs: 900258` - exakt das alte 900-s-Budget, das am 27.10. 06:15 UTC auf 1800 s gepatcht wurde. So ist der historische Nacht-Timeout von 04:00 UTC gegen den erfolgreichen 04:15:30-UTC-Retry belegbar, ohne die 1187 Zeilen Tageslog zu durchsuchen. <!-- project: github.com/Marvin22222/clawchat -->
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion.
 
 ## Tag-Tick 27.10. 21:35 Berlin (20:35 UTC): alles unauffaellig, kein Report (Rev 52) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -303,7 +333,7 @@
 
 - **NEU - Merksatz 43: der Rev-Commit kann von einem zwischenzeitlichen Fremd-Commit verdraengt werden - `git log --oneline -1` reicht dann nicht als Sync-Beweis.** Beleg: der 19:35-UTC-Lauf hat Rev 51 als 1fc008a committet, danach hat der memory-maintenance-Lauf 20:15 UTC mit 10f485f committet - `git log -1` zeigt damit nicht mehr den Rev-Commit. `git status --porcelain HEARTBEAT.md` = leer bleibt der richtige Datei-Beweis, die Scratch-Pruefung deckt den Rest ab. **Regel:** im Sync-Check `git log --oneline -3` lesen und den Rev-Commit darin identifizieren, statt `-1` als Beweis zu werten.
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
 
 ## Tag-Tick 27.10. 20:35 Berlin (19:35 UTC): alles unauffaellig, kein Report (Rev 51) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -327,7 +357,7 @@
 
 - **NEU - Merksatz 42: 'openclaw cron runs' liefert im selben Eintrag nextRunAtIso und tsIso.** Beleg: der 18:35-UTC-Eintrag mit runAtIso 18:35:21.512Z, tsIso 18:37:08.837Z, durationMs 107325 und nextRunAtIso 19:35:21.512Z. Damit sind Start, Ende, Dauer **und der exakte naechste Slot** aus einem einzigen Aufruf ableitbar (Dauer = ts - runAtMs) - die relative Last/Next-Spalte aus 'cron list' (Merksatz 41) wird damit zur Kontrolle statt zur Quelle.
 
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
 
 ## Tag-Tick 27.10. 19:35 Berlin (18:35 UTC): alles unauffaellig, kein Report (Rev 50) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -341,7 +371,7 @@
 - **Git:** dev **39 Commits ahead**, Working Tree 715 deleted / 18 modified / 332 untracked; HEAD e9598f4 (Rev 49). Push-Blockade (Egress-Proxy 403) unveraendert bekannt - PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
 - **MITIGATION wirkt (Merksatz 34/36/39 bestaetigt):** dieser Tick lief mit 2 Diagnose-Batches (Sammel-Batch, dann Verifikations-Batch) und ohne Polling-Schleife; der Verifikations-Batch lieferte beide Vor-Ticks in einem einzigen 'openclaw cron runs <UUID> --limit 2'. Zielvorgabe unter ~4 min eingehalten, kein Budget-Risiko.
 - **NEU - Merksatz 41 (Praezisierung von Merksatz 24): die Spalten 'Last' und 'Next' von 'openclaw cron list' sind Relativeitsangaben und damit die verlaesslichste Zeitquelle.** Beleg im 18:35-UTC-Tick: 'Last 21m ago' fuer memory-maintenance passte exakt zum Slot 19:15 Berlin = 18:15 UTC, 'Next in 2h' = 21:15 Berlin = 20:15 UTC. Rev 49 hatte den naechsten Slot aus der abgeschnittenen Schedule-Spalte abgeleitet und 17:15 UTC genannt (richtig waere 18:15 UTC). **Regel:** Slots aus Last/Next plus Schedule-Zeitzone rekonstruieren, nie aus der (oft abgeschnittenen) Schedule-Spalte raten.
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
 
 ## Tag-Tick 27.10. 18:35 Berlin (17:35 UTC): alles unauffaellig, kein Report (Rev 49) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -356,7 +386,7 @@
 - **MITIGATION wirkt (Merksatz 34/36 bestaetigt):** dieser Tick lief mit 2 Diagnose-Batches (Sammel-Batch, dann Verifikations-Batch) und ohne Polling-Schleife; ein einzelner 'openclaw cron runs --limit 2' lieferte beide Vor-Ticks in einem Aufruf (Merksatz 39). Zielvorgabe unter ~4 min eingehalten, kein Budget-Risiko.
 - **NEU - Merksatz 39: ein einzelner 'openclaw cron runs <vollstaendige-UUID> --limit 2' ersetzt das Polling komplett.** Der Aufruf liefert die letzten beiden Laeufe mit runAtIso, status und durationMs (neuester zuerst) - genug, um Erfolg, Skip oder Timeout und die Dauer des Vor-Ticks zu verifizieren, ohne die 1800-s-Wand durch wiederholte Abfragen zu reissen (Merksatz 8/10/15 bleiben: vollstaendige UUID, neueste Runs zuerst).
 - **NEU - Merksatz 40 (in diesem Tick korrigiert): der native web_fetch war im exec-Code-Mode nicht aufrufbar.** Beide Aufrufformen (Objekt und String-URL) scheiterten mit dem Tool-Argument-Validierungsfehler "must be object. Expected input: { url: string; extractMode?: ... }" - die im Log-Auszug fehlenden web_fetch-Ergebnisse haben also nichts mit dem Byte-Limit der Ausgabe zu tun. **Regel:** Health-Checks im Heartbeat zuerst lokal ueber curl 127.0.0.1:8000 pruefen (Proxy-frei, HTTP 200 bedeutet gesund); der oeffentliche Host antwortet ueber curl mit 000 (Egress-Proxy), also den oeffentlichen Pfad nur mit dem nativen web_fetch belegen, sobald der wieder aufrufbar ist.
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
 ## Tag-Tick 27.10. 17:35 Berlin (16:35 UTC): alles unauffaellig, kein Report (Rev 48) <!-- project: github.com/Marvin22222/clawchat -->
 
 - **Heartbeat-main laeuft wieder sauber (Merksatz 36 bestaetigt):** der 15:35-UTC-Lauf hat Rev 47 geschrieben (HEARTBEAT.md mtime 15:37:07 UTC) und committet (HEAD 7f7b3fa), git status --porcelain HEARTBEAT.md = leer. Der 3-Punkte-Check ist damit wieder true: Commit + saubere Datei + Scratch (siehe unten). openclaw cron list zeigt heartbeat-main = running (dieser Lauf), Last = 1 h ago. **Keine Wiederholung von Skip oder Timeout seit Rev 46** (13:35 skipped, 14:35 Timeout) - 15:35 ok, 16:35 laeuft. Skipped-Ticks werden getrennt gezaehlt (Merksatz 35), der Fehlerzaehler bleibt bei 0.
@@ -369,7 +399,7 @@
 - **Git:** dev **36 Commits ahead**, Working Tree 715 deleted / 18 modified / 332 untracked; HEAD 7f7b3fa (Rev 47). Push-Blockade (Egress-Proxy 403) unveraendert bekannt - PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
 - **MITIGATION wirkt (Merksatz 34/36 bestaetigt):** dieser Tick lief mit 2 Tool-Runden (Diagnose, Schreiben+Sync) und ohne cron.runs-Polling. Zielvorgabe unter ~4 min eingehalten, kein Budget-Risiko.
 - **NEU - Merksatz 38: das Log schreibt den Speicherdruck mit Leerzeichen (memory pressure), nicht mit Bindestrich (memory-pressure).** Ein Grep auf memory-pressure liefert 0 Treffer, waehrend die Warnzeilen memory pressure: level=warning reason=rss_threshold schreiben. Fuer die Druck-Auswertung beide Schreibweisen pruefen, sonst wertet man eine Stunde faelschlich als druckfrei.
-- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
+- **Status-Zeile:** kein Report, NO_REPLY - alle Jobs ok, kein Quota-Fenster, keine neue Marvin-Aktion.
 
 ## Tag-Tick 27.10. 16:35 Berlin (15:35 UTC): Recovery bestaetigt, kein Report (Rev 47) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -385,7 +415,7 @@
 - **MITIGATION wirkt:** dieser Tick lief mit **3 Tool-Runden** (Diagnose, Verifikation, Schreiben) und **ohne** cron.runs-Polling; Tick-Start 15:35:23 UTC, Datei geschrieben 15:39 UTC. Zielvorgabe 'unter ~4 min' eingehalten - Merksatz 34 bestaetigt: ohne Polling-Schleife bleibt der Tick weit unter dem 1800-s-Budget.
 - **NEU - Merksatz 36: der Retry ist der eigentliche Recovery-Nachweis, nicht der Timeout-Bericht.** Nach einem Timeout drei Dinge pruefen: (a) `git log --oneline -1` zeigt den Rev-Commit des Vor-Ticks, (b) `git status --porcelain HEARTBEAT.md` ist leer, (c) beide Cron-Scratchs melden dieselbe Revisionsnummer wie die Datei. Sind alle drei true, ist der Vor-Tick komplett abgeschlossen und es gibt **kein** Nacharbeits-Item. Ein gemeldeter Timeout ist erst mit dem erfolgreichen Retry geschlossen.
 - **NEU - Merksatz 37: die Job-Store-Datei liegt NICHT unter /home/node/.openclaw/cron/jobs.json.** Das Log nennt zwar `storeKey: /home/node/.openclaw/cron/jobs.json`, der Pfad existiert im Container aber nicht (Python-Lesen = FileNotFoundError). Der Store laeuft gateway-intern an einem anderen Mount. Konsequenz: Job-Zustaende (consecutiveErrors, lastRunStatus, lastDurationMs) **nicht** per Datei lesen, sondern per `openclaw cron list` bzw. `automations get` - ein Datei-Leseversuch kostet eine Tool-Runde und liefert nichts.
-- **Bericht an Marvin:** **kein Report, NO_REPLY** - der Rev-46-Befund (2 von 3 Ticks verloren) ist abgeschlossen: Retry ok, Datei/Commit/Scratchs synchron, keine Wiederholung, kein Quota-Fenster, keine Marvin-Aktion offen. Der Gateway hat den Timeout bereits selbst gemeldet (messageId 7676), eine zweite Meldung wuerde nur wiederholen.
+- **Status-Zeile:** **kein Report, NO_REPLY** - der Rev-46-Befund (2 von 3 Ticks verloren) ist abgeschlossen: Retry ok, Datei/Commit/Scratchs synchron, keine Wiederholung, kein Quota-Fenster, keine Marvin-Aktion offen. Der Gateway hat den Timeout bereits selbst gemeldet (messageId 7676), eine zweite Meldung wuerde nur wiederholen.
 
 ## Tag-Tick 27.10. 16:05 Berlin (15:05 UTC): 2 von 3 Heartbeat-Ticks verloren (1x skipped, 1x 1800-s-Timeout) - Bericht an Marvin (Rev 46) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -402,7 +432,7 @@
 - **MITIGATION (agentseitig, in diesem Tick gesetzt):** Heartbeat-Ticks laufen ab jetzt mit **max. 3 Tool-Runden**: 1x `openclaw cron list` + 1x Log-Abzug + optional 1x `automations get`. **Kein `cron.runs`-Polling, keine Wiederholungsschleife, kein Nachfragen im selben Tick.** Danach: Datei schreiben, committen, beide Scratchs setzen, fertig. Ziel: jedes Tick unter ~4 min.
 - **NEU - Merksatz 34: das 1800-s-Budget ist KEIN Schutzgitter gegen selbstverschuldetes Polling.** Mit normalen 200-Antworten (1-4 s) bekommt der Agent dauerhaft Tokens und pollt damit bis zum Timeout - 23 Modellaufrufe und ~10 `cron.runs`-Abfragen in 30 min sind kein Provider-Problem, sondern Diagnose-Selbstverschuldung (Bestaetigung von Merksatz 27 unter dem groesseren Budget). Ein Timeout hinterlaesst zudem eine **Telegram-Timeout-Meldung** an Marvin (messageId 7676) - der Fehler ist damit auch fuer ihn sichtbar.
 - **NEU - Merksatz 35: ein skipped-Tick ist eine stille Monitoring-Luecke, kein Fehler.** `consecutiveErrors` blieb bei 1, obwohl 2 von 3 Ticks verloren gingen - der Fehlerzaehler sieht den Skip nicht. Skipped-Ticks daher getrennt mitzaehlen; "kein Report" darf nie aus einem skipped-Tick abgeleitet werden.
-- **Bericht an Marvin:** **JA, dieser Tick meldet** - 2 von 3 stuendlichen Heartbeat-Ticks verloren (13:35 uebersprungen, 14:35 nach exakt 1800 s abgebrochen, Ursache selbstverschuldetes `cron.runs`-Polling), der Gateway hat den Timeout zusaetzlich selbst gemeldet (messageId 7676). Keine Marvin-Aktion noetig, Mitigation ist im Scratch gesetzt.
+- **Status-Zeile:** **JA, dieser Tick meldet** - 2 von 3 stuendlichen Heartbeat-Ticks verloren (13:35 uebersprungen, 14:35 nach exakt 1800 s abgebrochen, Ursache selbstverschuldetes `cron.runs`-Polling), der Gateway hat den Timeout zusaetzlich selbst gemeldet (messageId 7676). Keine Marvin-Aktion noetig, Mitigation ist im Scratch gesetzt.
 
 
 ## Tag-Tick 27.10. 13:35 Berlin (12:35 UTC): alles unauffaellig, kein Report (Rev 45) <!-- project: github.com/Marvin22222/clawchat -->
@@ -419,7 +449,7 @@
 - **Git:** dev **33 Commits ahead**, Working Tree 715 deleted / 18 modified / 332 untracked; die 18 modified sind der Memory-Maintenance-Churn (MEMORY.md, SESSION-STATE.md, memory-Daily-Files, AGENTS.md, USER.md, DREAMS.md, .last-heartbeat-trading, tools/whisper_transcribe.py, tradingbot) - keine unbekannte Datei. Push-Blockade (Egress-Proxy 403) unveraendert bekannt und in diesem Tick nicht erneut getestet - PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
 - **NEU - Merksatz 32: das Code-Mode-Shell-Tool laeuft ueber /usr/bin/sh (dash), nicht bash.** Ein set -o pipefail bricht den Lauf mit Illegal option -o pipefail (exit 2) ab, bevor irgendein Diagnosebefehl laeuft. Kein pipefail in Shell-Kommandos ueber dieses Tool nutzen. Das Result-Objekt liefert den Output im Feld aggregated, den Exit-Status in exitCode.
 - **NEU - Merksatz 33: catalog.search liefert ein ARRAY direkt, kein Objekt mit results-Feld.** Destructure mit const [shell] = await catalog.search(shell command exec) und dann shell({command, timeoutSeconds}) aufrufen; ein Zugriff auf found.results.find wirft Cannot read properties of undefined und kostet einen Lauf.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 ## Tag-Tick 27.10. 12:35 Berlin (11:35 UTC): alles unauffaellig, kein Report (Rev 44) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -433,7 +463,7 @@
 - **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster - Billing-Empfehlung bleibt, Dringlichkeit weiter gesunken.
 - **Git:** dev **32 Commits ahead**, Working Tree 715 deleted / 15 modified / 332 untracked; Push-Blockade (Egress-Proxy 403) unveraendert bekannt und in diesem Tick nicht erneut getestet - PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
 - **NEU - Merksatz 31: die Warnung 'settled post-tool turn lacked a final answer' kann vom heartbeat-main-Lauf selbst stammen.** Beleg: 10:37:20 UTC, runId 8c081526, sessionId d4b20ae6, provider minimax/MiniMax-M3 - zeitlich exakt im Fenster des 10:35:23-Laufs (Ende 10:37:28 UTC, status ok). Die Warnung heisst nur, dass der Agent-Turn nach dem letzten Tool-Call keinen finalen Text lieferte und die Gateway-isolierte Finalisierung nachzog; der Job bleibt ok. Immer gegen die eigene runId und durationMs des Ticks pruefen, bevor der Treffer als Fremdsystem-Befund gewertet wird.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 **Aktualisiert 2026-10-27 11:35 Berlin** (Scratch-Revision 43)
 
@@ -448,7 +478,7 @@
 - **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster - Billing-Empfehlung bleibt, Dringlichkeit weiter gesunken.
 - **Git:** dev **31 Commits ahead**, Working Tree 715 deleted / 15 modified / 332 untracked; Push-Blockade (Egress-Proxy 403) unveraendert bekannt und in diesem Tick nicht erneut getestet - PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
 - **NEU - Merksatz 30: im Code-Mode liefert catalog.search Funktionsobjekte, kein Tool-Schema.** Das Feld input ist ein Schema-String (z.B. "{ command: string; ... }"), kein Objekt - ein Filter wie input.command findet also nichts und endet in "shell is not a function". Die Shell-Funktion ist der Treffer mit callableName "exec" UND Description "Run shell now"; dann await shell({command, timeoutSeconds}) aufrufen. Alles andere (automations, read, web_fetch, edit) ist direkt global registriert.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 ## Tag-Tick 27.10. 10:35 Berlin (09:35 UTC): alles unauffaellig, kein Report (Rev 42) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -465,7 +495,7 @@
 - **TradingBot /api/health = 200 ok** (103 ms).
 - **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster - Billing-Empfehlung bleibt, Dringlichkeit weiter gesunken.
 - **Git:** dev **30 Commits ahead**, Working Tree 715 deleted / 16 modified / 332 untracked; Push-Blockade (Egress-Proxy 403) unveraendert bekannt und in diesem Tick nicht erneut getestet - PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 
 ## Tag-Tick 27.10. 09:35 Berlin (08:35 UTC): alles unauffaellig, kein Report (Rev 41) <!-- project: github.com/Marvin22222/clawchat -->
@@ -481,7 +511,7 @@
 - **NEU - Merksatz 25: ohne Shell-Tool im Heartbeat-Tick bleiben diese Tool-Wege:** automations (list/get/runs/status, Liste nur im Caller-Scope), gateway config.get, web_fetch (TradingBot), read (Log-Datei, /proc/meminfo, /proc/loadavg), ls (Verzeichnisse). Die Log-Datei /tmp/openclaw/openclaw-2026-10-27.log hat heute rund 600 Zeilen; Offset 1 = 00:00 UTC, Offset 590 = 08:35 UTC. read kappt bei rund 51 KB pro Call, also mit truncation.continuation.offset weiterlesen statt limit zu raten.
 - **NEU - Merksatz 26: `automations status` liefert die globale Jobzahl (heute 18), obwohl `list` nur 6 Jobs im Caller-Scope zeigt.** `automations get` liefert state.lastDurationMs direkt - Laufzeiten brauchen kein `openclaw cron runs`.
 - **NEU - Merksatz 27: `agents.defaults.heartbeat` (openclaw.json Zeile 122) hat KEIN Datei- oder Scratch-Feld.** Der Heartbeat-Kontext kommt damit aus der Workspace-Datei HEARTBEAT.md, und der Night-Job verweist im systemEvent-Text ausdruecklich auf HEARTBEAT.md. Ein Schreiben der Workspace-Datei deckt damit beide Jobs ab, `openclaw cron scratch` ist der optionale CLI-Weg.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 
 ## Tag-Tick 27.10. 08:35 Berlin (07:35 UTC): alles unauffaellig, kein Report (Rev 40) <!-- project: github.com/Marvin22222/clawchat -->
@@ -496,7 +526,7 @@
 - **Git:** dev **28 Commits ahead**, Working Tree 715 deleted / 15 modified / 332 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
 - **NEU - Merksatz 23: bei 'skipped'-Runs im Job-Store ist das Feld 'completionStatus' irrefuehrend.** Die quiet-hours-Skips (03:35/04:35/05:35 UTC) tragen status='skipped' ABER completionStatus='failed' - das sieht wie ein Fehler aus. Entscheidend ist immer das Feld 'status' (ok/skipped/error); 'skipped' ist by design und zaehlt nicht in den Fehlerzaehler.
 - **NEU - Merksatz 24: die Schedule-Spalte in 'openclaw cron list' ist abgeschnitten, der TZ-Teil oft unsichtbar.** memory-maintenance steht als 'cron 15 7,9,11,13,15,17,19,21...' - die Zeiten sind Europe/Berlin, nicht UTC (verifiziert: Lauf 06:15 UTC = 07:15 Berlin, naechster Termin 08:15 UTC = 09:15 Berlin). Slots immer ueber das Feld 'Next' plus einen Lauf verifizieren, nicht ueber die Schedule-Spalte raten.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 ## Tag-Tick 27.10. 07:35 Berlin (06:35 UTC): Timeout-Budget 900 -> 1800 aktiv (hot reload, ohne Restart), Rest ok (Rev 39) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -512,7 +542,7 @@
 - **TradingBot /api/health = 200 ok** (8,6 ms).
 - **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert). Item 1 (MiniMax Token-Plan): weiterhin **kein Plan-Fenster** - die 429 sind transiente Server-Auslastung mit Fallback, Dringlichkeit der Billing-Empfehlung weiter gesunken.
 - **Git:** dev **27 Commits ahead**, Working Tree 715 deleted / 15 modified / 332 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
-- **Bericht an Marvin:** die Budget-Anhebung 900 -> 1800 ist aktiv und hat ohne Gateway-Restart gewirkt - die Ursache der beiden Nacht-Timeouts (Diagnose-Last im Tick) ist damit entschaerft; der 04:15-Retry lief in 304 s durch. Alles andere unauffaellig, kein Handlungsbedarf.
+- **Status-Zeile:** die Budget-Anhebung 900 -> 1800 ist aktiv und hat ohne Gateway-Restart gewirkt - die Ursache der beiden Nacht-Timeouts (Diagnose-Last im Tick) ist damit entschaerft; der 04:15-Retry lief in 304 s durch. Alles andere unauffaellig, kein Handlungsbedarf.
 
 ## Nacht-Tick 27.10. 05:00 Berlin (04:00 UTC) RETRY: 2. Timeout in Folge, Ursache selbstverschuldet, Budget-Pfad ermittelt (Rev 38) <!-- project: github.com/Marvin22222/clawchat -->
 
@@ -527,7 +557,7 @@
 - **Git:** dev **25 Commits ahead**, Working Tree 715 deleted / 16 modified / 332 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab. Rev 38 ist committet.
 - **NEU - Merksatz 19: Das 900-s-Heartbeat-Budget kommt aus `agents.defaults.heartbeat.timeoutSeconds` (openclaw.json:131 = 900).** `agents.main.timeoutSeconds` existiert nicht ("Unknown config path", 02:09:28 UTC), und `openclaw cron edit <uuid> --timeout-seconds N` wird fuer **systemEvent**-Jobs abgelehnt (cli_error). Wege zum groesseren Budget: Job auf einen isolierten Agent-Turn umstellen (dann greift `cron add/edit --timeout-seconds`) ODER `agents.defaults.heartbeat.timeoutSeconds` per Config-Patch anheben (Restart noetig, planen!).
 - **NEU - Merksatz 20: DST ist beendet - Berlin = UTC+1 (CET) seit 25.10.2026.** `TZ=Europe/Berlin date` = 05:18 bei 04:18 UTC. Der Nacht-Rhythmus '0 23,1,3,5 * * * @ Europe/Berlin' = 22:00 / 00:00 / 02:00 / 04:00 UTC. Labels kuenftig per `TZ=Europe/Berlin date` verifizieren, nicht mit CEST (+2) rechnen (Merksatz 7 galt nur bis 24.10.).
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss - beide Timeouts sind agentseitig (Diagnose-Last, nicht Provider), Job-Zaehler bei 1, kein Auto-Disable-Risiko; die Budget-Anhebung ist eine agentseitige Config-Aenderung fuer das Tagesfenster. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss - beide Timeouts sind agentseitig (Diagnose-Last, nicht Provider), Job-Zaehler bei 1, kein Auto-Disable-Risiko; die Budget-Anhebung ist eine agentseitige Config-Aenderung fuer das Tagesfenster. Kein Report, NO_REPLY.
 
 
 
@@ -544,7 +574,7 @@
 - **Git:** dev **23 Commits ahead**, Working Tree 715 deleted / 17 modified / 329 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab. Rev 37 ist committet.
 - **NEU - Merksatz 17: ein 900-s-Timeout kann einen bereits geschriebenen Stand 'halb' hinterlassen.** Datei geschrieben, aber Commit + Scratch-Sync fehlen, weil der Lauf danach nur noch in Fehlversuchen steckte. Nach jedem Timeout den Job-Store pruefen (openclaw cron runs <uuid>) und den Stand selbst nachziehen (Datei lesen, committen, beide Scratchs setzen) - der getoetete Lauf kann das nicht mehr.
 - **NEU - Merksatz 18: MiniMax 529 (overloaded_error, 'peak-hour surge', httpCode 529) ist eine dritte Fehlerklasse** neben 429/rate_limit und dem Token-Plan-Limit. Am Logtext klar unterscheidbar: 529 = Server-Auslastung, kein Plan-/Billing-Problem, kein Ticket - aber ab ~6 Fehlversuchen in einem Lauf kippt der Tick in den 900-s-Timeout.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss (PENDING unveraendert, kein Plan-Fenster, Night-Job-Fehlerzaehler 1 ohne Auto-Disable-Risiko). Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss (PENDING unveraendert, kein Plan-Fenster, Night-Job-Fehlerzaehler 1 ohne Auto-Disable-Risiko). Kein Report, NO_REPLY.
 
 ## Nacht-Tick 27.10. 03:00 Berlin (02:00 UTC): alles unauffaellig, kein Report (Rev 36)
 
@@ -557,7 +587,7 @@
 - **Git:** dev **23 Commits ahead**, Working Tree 715 deleted / 16 modified / 329 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
 - **NEU - Merksatz 15: `openclaw cron runs <uuid>` liefert den Vor-Tick direkt mit `runAtMs` + `durationMs`** (222562 ms = 222,6 s fuer den 00:00-UTC-Lauf) - damit ist die Laufzeit des letzten Laufs ohne Log-Parse verifizierbar. Erste Zeile im Ergebnis = juengster Lauf (Merksatz 8 bestaetigt).
 - **NEU - Merksatz 16: ein Log-Treffer kann der Output des eigenen Tools sein.** Die 2x "error" im Fenster 00:00-02:05 UTC waren die mitgeloggte Ausgabe des eigenen `openclaw cron list`. Vor jeder Interpretation gegen die eigene runId / den eigenen Tool-Aufruf pruefen (Erweiterung von Merksatz 12).
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 ## Nacht-Tick 27.10. 01:00 Berlin (00:00 UTC): alles unauffaellig, kein Report (Rev 35)
 
@@ -571,7 +601,7 @@
 - **NEU - Merksatz 13: `jq` ist im Container NICHT installiert** (`which jq` = not found). Eine Log-Fenster-Auswertung mit `jq` liefert still 0 Zeilen, wenn stderr nach `2>/dev/null` unterdrueckt wird - das sieht dann wie ein sauberes Fenster aus. Richtig: python3-JSON-Lines-Filter ueber `_meta.date` (Logs in `/tmp/openclaw/openclaw-YYYY-MM-DD.log`, Rollover um 00:00 UTC beachten: zwei Dateien noetig).
 - **NEU - Merksatz 14: Workspace-Datei HEARTBEAT.md und Cron-Scratch koennen auseinanderlaufen.** Nach jedem Tick beide Jobs nachziehen (`openclaw cron scratch 5ddc7910-... --file HEARTBEAT.md` = Heartbeat (night), `openclaw cron scratch 9bed1438-... --file HEARTBEAT.md` = heartbeat:main) und mit `openclaw cron scratch <uuid> | head -5` gegenpruefen, welche Revision der Scratch fuehrt.
 - **Git:** dev **22 Commits ahead** (Rev-34-Commit 680f5f3 zaehlt mit), Working Tree 715 deleted / 16 modified / 329 untracked; Push weiterhin blockiert (Egress-Proxy 403) - bekannter Punkt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss. Kein Report, NO_REPLY.
 
 ## Nacht-Tick 26.10. 23:00 Berlin (22:00 UTC): alles unauffaellig, kein Report (Rev 34)
 
@@ -588,7 +618,7 @@
 - **AKTION - Archiv-Kopien jetzt versioniert (das offene Datenrisiko aus MEMORY.md ist behoben):** `git add archive/` -> 238 Dateien (237 Heartbeat-Snapshots + `archive/SESSION-STATE-2026-10-09-bis-2026-10-11.md`) in **Commit a4e46be** aufgenommen. `git ls-files archive/` = **253**; die 3 verbleibenden Snapshot-Dateien sind `*.log` und per `.gitignore:3` bewusst ausgenommen. Working Tree: 715 ` D` + 21 ` M` + **329 `??`** (vorher 567) - die untracked-Klasse, die "durch gar nichts gesichert" war, ist damit in git gesichert.
 - **Push weiterhin blockiert:** `git push --dry-run origin dev` = "CONNECT tunnel failed, response 403" (Egress-Proxy), dev jetzt **21 Commits ahead** - Commits und Archiv bleiben lokal, ein Container-Reset wuerde sie mitnehmen. Das ist der einzige Restpunkt, der Marvins Seite braucht (PENDING-Item 6 GitHub-PAT).
 - **NEU - Merksatz 12: eine 429 im Log-Fenster kann vom laufenden Check selbst stammen.** Die Zeile mit `subsystem: gateway/channels/telegram`, `event: embedded_run_agent_end` und eigener `runId` = der eigene Lauf, kein Fremdsystem. Vor jeder Interpretation gegen die eigene runId pruefen, sonst zaehlt man den eigenen Retry als Systembefund.
-- **Bericht an Marvin:** kein neuer Befund, den Marvin tun muss - das Archiv-Risiko wurde agentseitig behoben (nicht nur dokumentiert). Kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund, den Marvin tun muss - das Archiv-Risiko wurde agentseitig behoben (nicht nur dokumentiert). Kein Report, NO_REPLY.
 
 ## Tag-Tick 26.10. 21:35 Berlin (20:35 UTC): alles unauffaellig, kein Report (Rev 33)
 
@@ -603,7 +633,7 @@
 - **Embedding-Provider-Rauschen (bekannt, kein Defekt):** 2x "memory sync failed" (20:09:14 und 20:09:23 UTC) in einer neuen Variante: "PluginInstanceUnavailableError: Plugin llama-cpp was reloaded or disabled" statt der bekannten Port-Kollision. Folge wie immer: fts-only-Fallback wird verweigert, Index-Schutz greift, Recall faellt auf Hybrid/BM25 zurueck. 0x "Memory index is stale".
 - **TradingBot /api/health = 200 ok.**
 - **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
-- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report, NO_REPLY.
+- **Status-Zeile:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report, NO_REPLY.
 
 ## Tag-Tick 26.10. 20:35 Berlin (19:35 UTC): alles unauffaellig, kein Report (Rev 32)
 
@@ -617,7 +647,7 @@
 - **TradingBot /api/health = 200 ok.**
 - **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
 - **NEU - Merksatz 9: "openclaw cron runs" braucht zwingend eine Job-ID.** Ein Aufruf ohne Argument (nur --limit) bricht mit "Missing job id. Pass it positionally or with --id." ab. Korrekt: "openclaw cron runs <jobId> --limit 4" - die Ausgabe ist JSON mit "entries" (neuester Run zuerst) und liefert je Run status, durationMs, runAtIso, deliveryStatus und Token-Usage.
-- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
+- **Status-Zeile:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
 
 ## Tag-Tick 26.10. 19:35 Berlin (18:35 UTC): alles unauffaellig, kein Report (Rev 31)
 
@@ -631,7 +661,7 @@
 - **TradingBot /api/health = 200 ok**.
 - **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
 - **NEU - Merksatz 8: `openclaw cron runs --limit N` listet die NEUESTEN Runs ZUERST.** Mit `tail -40` sieht man dadurch die aelteren Eintraege und glaubt, der letzte Lauf fehle. Deshalb entweder `head`/Grep auf `runAtIso` nutzen oder das Limit passend waehlen (hier: 8 fuer den ganzen heutigen Tagesverlauf).
-- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
+- **Status-Zeile:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
 ## Tag-Tick 26.10. 18:35 Berlin (17:35 UTC): alles unauffaellig, kein Report (Rev 30)
 
 - **Heartbeat-Lauf 16:35 UTC = ok, 204,3 s**, der 17:35-Tick ist der laufende. Laufzeiten heute: 12:35 = 145,2 s, 14:35 = 454,4 s, 15:35 = 184,5 s, 16:35 = 204,3 s - alle deutlich unter dem 900-s-Budget.
@@ -645,7 +675,7 @@
 - **TradingBot /api/health = 200 ok.**
 - **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
 - **NEU - Merksatz 7: Rev 28/29 hatten die Berlin-Zeit um +1 h zu hoch (CEST statt CET).** Verifiziert per TZ=Europe/Berlin date: 16:35 UTC = 17:35 Berlin, 15:35 UTC = 16:35 Berlin. Labels der Rev 28/29 korrigiert.
-- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
+- **Status-Zeile:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) - kein Report.
 
 ## Tag-Tick 26.10. 17:35 Berlin (16:35 UTC): alles unauffaellig, kein Report (Rev 29)
 
@@ -661,7 +691,7 @@
 - **Memory-Rauschen (kein Defekt):** 0x "memory sync failed" und 0x "Memory index is stale" im Fenster 15:00-16:36 UTC.
 - **TradingBot /api/health = 200 ok.**
 - **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
-- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) => NO_REPLY.
+- **Status-Zeile:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) => NO_REPLY.
 
 ## Tag-Tick 26.10. 16:35 Berlin (15:35 UTC): alles unauffaellig, kein Report (Rev 28)
 
@@ -675,7 +705,7 @@
 - **TradingBot /api/health = 200 ok.**
 - **PENDING-Item 1 (MiniMax Token-Plan):** Pipeline laeuft weiter beidseits, Billing-Empfehlung an Marvin bleibt, Dringlichkeit weiter gesunken.
 - **NEU - Merksatz 5: "grep -c 429" ist als Quota-Messung unbrauchbar.** Byte-Werte in Memory-Pressure-Zeilen enthalten zufaellig die Ziffernfolge 429. Auf "status=429", "rate_limit", "Token Plan usage limit reached" filtern, nicht auf die nackte Zahl.
-- **Bericht an Marvin:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) -> NO_REPLY.
+- **Status-Zeile:** kein neuer Befund seit Rev 27 (PM-Recovery bereits gemeldet) -> NO_REPLY.
 
 ## Tag-Tick 26.10. 15:35 Berlin (14:35 UTC): TRADING-PM-RECOVERY - Blackout beendet (Rev 27)
 
