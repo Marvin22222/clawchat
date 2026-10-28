@@ -1350,3 +1350,13 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
 ## Ein "ok" mit kurzer Dauer ist ein No-Op-Verdacht (27.10.2026)
 - `memory-maintenance` 18:15:00 UTC am 27.10.: status=ok, completionStatus=succeeded, **durationMs 10.442** - aber Daily-File, SESSION-STATE.md und MEMORY.md blieben alle auf mtime 16:16 UTC, im Daily-File gibt es keinen 18:15-Abschnitt. <!-- project: github.com/Marvin22222/clawchat -->
 - Merksatz: Ein Maintenance-Lauf mit **durationMs < 20 s** ist ein No-Op-Verdacht (heute 2x: 10:15 UTC / 18:15 UTC). Immer dateiseitige Evidenz pruefen (Daily-mtime + eigener `##`-Abschnitt + SESSION-STATE-Stand), nie `lastRunStatus`/`durationMs` allein werten. <!-- project: github.com/Marvin22222/clawchat -->
+
+## Ein 429 kann zu einem gruenen Job fuehren, wenn der Model-Fallback greift (28.10.2026)
+- `Daily News` 06:01:40 UTC am 28.10.: 1x `[model-fetch] status=429` mit `elapsedMs=97.236` (97 s Provider-Latenz) und `providerErrorType=overloaded_error` ('server is busy, please retry later') - der Cron-Lauf endete dennoch mit `ok`, weil `model_fallback_decision` (candidate_failed -> candidate_succeeded) auf ein zweites Modell umschaltete. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: Ein 429 im Gateway-Log ist **kein** Job-Ausfall, solange danach ein `model_fallback_decision` mit `candidate_succeeded` steht - erst `status=429` **ohne** erfolgreichen Fallback als Fehler werten. `overloaded_error` mit hoher `elapsedMs` bleibt transiente Provider-Latenz, kein Token-Plan-Fenster. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: TradingBot-Health haengt an Port **8000** (`http://127.0.0.1:8000/api/health`), nicht an 3000/8080 - die falschen Ports liefern `000` und faelschlich "Bot down". <!-- project: github.com/Marvin22222/clawchat -->
+
+## Der Caller-Scope der Automations-Liste zeigt nur die Jobs des eigenen Agenten (28.10.2026)
+- `automations list` lieferte am 28.10. 08:15 UTC genau 4 Jobs (`memory-maintenance`, `heartbeat-main`, `heartbeat-night`, `Memory Dreaming Promotion`, alle lastRunStatus=ok) mit `scope: "caller"` - Trading, Daily News und BACKUP liegen im `autotask`-Agenten und sind aus diesem Scope **nicht** verifizierbar. <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz: Job-Gruenheit nur fuer die im Scope sichtbaren Jobs behaupten - "alle Jobs gruen" braucht den Scope-Hinweis, sonst meldet der Tick 4 Jobs als "alle". <!-- project: github.com/Marvin22222/clawchat -->
+
