@@ -1,6 +1,30 @@
 # HEARTBEAT.md - Active Checklist
 
-**Aktualisiert 2026-10-28 09:35 Berlin** (Scratch-Revision 59)
+**Aktualisiert 2026-10-28 10:35 Berlin** (Scratch-Revision 60)
+
+## Tag-Tick 28.10. 10:35 Berlin (09:35 UTC): alles unauffaellig, kein Report (Rev 60) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Heartbeat-main laeuft planmaessig (Slot 09:35:21 UTC = 10:35 Berlin):** der Vor-Tick 08:35:21 UTC = **ok, 121,1 s** (durationMs 121083, deliveryStatus not-requested, Ende 08:37:22 UTC), davor 07:35:21 UTC = **ok, 1.064,8 s** (Rev 58, Recovery-Tick mit AM-Recovery). Dieser Tick (09:35:21 UTC) laeuft (cron list = running, nextRunAtIso 09:35:21.686Z). Kein Skip, kein Timeout, keine Wiederholung des Rev-46-Musters. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Scratch-Sync (Merksatz 28, 3-Punkte-Check, Merksatz 36/43):** (a) git log --oneline -3 = **e3161a0 (Rev 59)** / 6064eee (Memory-Maintenance 08:15 UTC) / c7d07d2 (Rev 58), der Rev-Commit steht im Top-1; (b) git status --porcelain HEARTBEAT.md = **leer** (Datei sauber committet); (c) beide Cron-Scratchs (9bed1438-bd27-42ac-8eda-2009e273c566 = Heartbeat (main), 5ddc7910-1b9e-4021-90a0-cf6c67578439 = Heartbeat (night)) tragen beide den Rev-59-Text = Datei, Commit und Scratch synchron, kein Lag. Fix-Reihenfolge bleibt: Datei schreiben, committen, dann beide Jobs per openclaw cron scratch setzen. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Cron-Gesamtbild (openclaw cron list, 09:36 UTC):** Heartbeat (main) = running (dieser Lauf), heartbeat:cody/deepsearch = skipped (leeres Scratch = by design), heartbeat:autotask = ok, memory-maintenance = ok (Lauf 08:15 UTC = 09:15 Berlin, naechster 10:15 UTC = 11:15 Berlin), Daily News ok (letzter 06:00 UTC = 07:00 Berlin, naechster 29.10. 07:00 Berlin), Trading AM ok (letzter = manueller Rerun 07:38-07:45 UTC, delivered messageId 2208; naechster regulaerer Slot 29.10. 07:00 UTC = 08:00 Berlin), Trading PM ok (naechster 13:30 UTC = 14:30 Berlin), Daily Trading Bot Analysis ok (naechster 21:00 Berlin), Memory Dreaming Promotion ok, Backup Marvis Knowledge ok, Heartbeat (night) ok (letzter 04:00:00 UTC = 191,1 s, naechster 22:00 UTC = 23:00 Berlin), skill-collection-review 8b53ee6a / 7c3c1e83 / cffd94c6 = ok, d87beecd = error (3x, naechster in 5 d) = kein Reparaturbedarf. Scheduler: enabled, 18 Jobs. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Quota: KEIN Token-Plan-Fenster.** Log-Fenster 08:35-09:36 UTC (39 von 435 Zeilen der Tagesdatei /tmp/openclaw/openclaw-2026-10-28.log): 0x Token Plan usage limit reached, 0x temporarily unavailable, 0x agent-runner-failure, 0x job execution timed out, 0x status=429, 0x rate_limit, 0x overloaded, 0x model_fallback, 0x settled post-tool, 0x memory sync failed, 0x Memory index is stale, 0x level=error, 0x level=critical, 0x idle timeout / no-response-from-model. Die 1x "429" und 1x "529" sind Substring-False-Positives aus der cron-list-Tabellenkopfzeile bzw. rssBytes (Merksatz 48/5), geprueft - **keine** echten Overload-/Rate-Limit-Zeilen. 12x memory pressure: level=warning (RSS 2,13-2,43 GiB, Schwelle 1,5 GiB) = bekannter Working-Set, kein Store-Leak; PENDING-Item 2 bleibt deeskaliert. 2x telegram outbound send ok = 1x Rev-59-Tick (messageId 7695, siehe Merksatz 59) + 1x autotask-Lane (messageId 2210) = bekannte Session-Reply-Linie, kein Alarm. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Host 09:36 UTC:** MemTotal 8061116 kB (7,69 GiB), MemAvailable 4138820 kB (3,95 GiB), Swap belegt 3306492 kB (3,15 GiB, konstant), Gateway-RSS 2381100 kB (2,27 GiB, PID 8, elapsed 13d 10:08), Session-Files 1242 (konstant), Disk 30% (164G frei), Load 0,31 / 0,24 / 0,24. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **TradingBot /api/health = 200 ok** (lokal 127.0.0.1:8000, 13,6 ms; der oeffentliche Host bleibt via Egress-Proxy nicht pruefbar, Merksatz 40). <!-- project: github.com/Marvin22222/clawchat -->
+
+- **PENDING unveraendert 6 offen** (5x Marvin-Aktion, Item 2 deeskaliert; grep -cE '^\| [0-9]' SESSION-STATE.md = 6). Item 1 (MiniMax Token-Plan): weiterhin kein Plan-Fenster - der AM-Abbruch vom Vortag war ein M3-Idle-Timeout, **keine** Quota-/Billing-Ursache; Dringlichkeit der Billing-Empfehlung bleibt niedrig. **Kein neues PENDING-Item.** <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Git:** dev **51 Commits ahead**, Working Tree 715 deleted / 15 modified / 335 untracked; HEAD e3161a0 (Rev 59), davor 6064eee (Memory-Maintenance 08:15 UTC). Push-Blockade (Egress-Proxy 403) unveraendert bekannt, PENDING-Item 6 (GitHub-PAT) deckt ihn ab. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **MITIGATION / Aufwand dieses Ticks:** 2 Diagnose-Runden (ein Sammel-Batch mit shell, danach Run-Historie + Scratch-Sync + Log-Grundtiefe in einem Batch) plus 1 Schreib-Batch, **kein** cron.runs-Polling, git --no-pager und GIT_PAGER=cat gesetzt, kein jq, keine Ausgabe-Kappung. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **NEU - Merksatz 59: die Scratch-Datei darf eine "Bericht an Marvin:"-Zeile enthalten, die finale Antwort des Ticks muss aber exakt "NO_REPLY" sein - sonst sendet der Gateway trotzdem.** Beleg: Rev 59 endete mit der Zeile "Bericht an Marvin: kein Report, NO_REPLY - ..."; das Log zeigt "telegram outbound send ok accountId=default chatId=6356319296 messageId=7695" um 08:37 UTC, also exakt zum Tick-Ende (08:37:22 UTC) = die Unterdrueckung hat **nicht** gegriffen (Merksatz 56, zweite Auspraegung am selben Tag). Der Sende-Text steht in der Antwort des Turns, nicht in der Scratch-Datei. **Regel:** die Antwort-Zeile des Ticks enthaelt nur "NO_REPLY" ohne Praefix, Zusaetzliche Begruendung gehoert in die Scratch-Datei (HEARTBEAT.md), die per cron scratch verteilt wird. <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Bericht an Marvin:** kein Report, NO_REPLY - alle Jobs ok bzw. by design skipped, kein Quota-Fenster, PENDING unveraendert 6 offen, keine neue Marvin-Aktion. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Tag-Tick 28.10. 09:35 Berlin (08:35 UTC): alles unauffaellig, kein Report (Rev 59) <!-- project: github.com/Marvin22222/clawchat -->
 
