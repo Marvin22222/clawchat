@@ -1,4 +1,4 @@
-# Heartbeat Tick-Historie Rev 102 (archiviert 2026-10-31, 12:35 Berlin)
+# Heartbeat Tick-Historie Rev 102 (archiviert 2026-10-31, 13:35 Berlin)
 
 ## Tag-Tick 30.10. 21:35 Berlin (20:35 UTC): BEFUND - der Vortick faellt auf 12,7 Prozent und schliesst damit die Beobachtungsposition aus Rev 98/99, aber zwei aufeinanderfolgende ok-Ticks (18:35 und 19:35 UTC) endeten ohne Datei-, Commit- und Scratch-Schritt und lassen Rev 100 und Rev 101 offen; Merksatz 110 (eine Revisions-Luecke kann mehrere Nummern umfassen - der Scratch laeuft dann um Revisionen hinterher) und Merksatz 111 (ein 60-s-LLM-idle-timeout mit transient same-model retry ist kein Quota-Fall) (Rev 102) <!-- project: github.com/Marvin22222/clawchat -->
 
