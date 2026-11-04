@@ -508,7 +508,7 @@ TOKEN = "ghp_REDACTED_PAT"
 - node-llama-cpp: NICHT installiert und NICHT noetig (verifiziert 24.10.2026) - memory_search liefert Vektor-Scores (0.68-0.72), memory-core hat keine llama-cpp-/onnx-Dependency, der lokale Provider laeuft. Die Fehldiagnose vom 18.06. ist aufgehoben.
 - **Cody-Vorschlag "sqlite":** FALSCH — SQLite ist Storage-Backend, kein Embedding-Provider
 - **Valide Provider:** bedrock, deepinfra, gemini, github-copilot, local, mistral, ollama, openai, openai-compatible, voyage
-- **Workaround jetzt:** BM25-only via FTS5 (`/data/.openclaw/tools/hybrid-search`) + `memory_get` für File-Reads
+- **Stand 04.11.2026:** Das Shell-Binary `/data/.openclaw/tools/hybrid-search` existiert NICHT mehr (verifiziert: alle 4 bekannten Pfade fehlen, `find /` findet nichts). Ersatz: natives `memory_search` (Vektor + BM25 kombiniert) plus `memory_get` fuer exakte Datei-Auszuege. Die "BM25-only"-Einschraenkung ist damit aufgehoben.
 - **Erledigt 24.10.2026:** `node-llama-cpp` wird NICHT gebraucht - Fehldiagnose aufgehoben (siehe Sektion "Node-llama-cpp war eine Fehldiagnose"). Kein pnpm-Build, keine ~2 GB Disk, kein Approval noetig.
 - **Fallback:** Remote-Provider nur mit Marvin-Approval (Privacy-Implikation)
 
@@ -1605,3 +1605,19 @@ Sperre gescheitert - der Weg fuer die Isolation ist der **Config-Patch** auf `ag
 
 ## Maintenance-Tick 18:15 UTC (04.11.2026)
 - **Maintenance-Tick 04.11. 18:15 UTC (19:15 Berlin Wed):** State-aware Check = **No-Op-Tick (3 Checks gruen), kein Marvin-Bedarf** - PENDING unveraendert 6 offen (5x Marvin-Aktion, Item 2 deeskaliert), pending-notifications leer; Daily-Datei `memory/2026-11-04.md` existierte bereits (16:15-Tick) -> nur ergaenzt; 0 stale Heartbeat-Files in allen 5 Live-Pfaden; Log-Fenster 16:15-18:20 UTC = 103 JSONL-Zeilen (0x Parse-Fehler, 74 INFO / 29 WARN) ohne 402/429/Overload-/Auth-/Job-Fehler, 0x ERROR/CRITICAL; Jobs 4/4 gruen (memory-maintenance = dieser Lauf, Vortick 16:15:00.013Z ok, next 20:15 UTC; heartbeat-main 17:35:21.500Z ok; Heartbeat (night) 04:00 UTC ok; Dreaming 03:00 UTC ok), consecutiveErrors 0; Host MemAvailable 3,96 GiB, Disk 30 Prozent, Load 0,39, Uptime 111 Tage; TradingBot /api/health 200 ok (292 ms); Git HEAD bc647e6 (Rev 164), dev 187 Commits ahead origin/dev, Push-Blockade (Egress-Proxy 403) = PENDING-Item 6; 19:15 Berlin (CET, UTC+1) ausserhalb der Schlafenszeit-Sperre (23:00-07:00) -> kein Report an Marvin. <!-- project: github.com/Marvin22222/clawchat -->
+
+## Maintenance-Tick 20:15 UTC (04.11.2026)
+- **Maintenance-Tick 04.11. 20:15 UTC (21:15 Berlin Wed):** State-aware Check = **No-Op-Tick (3 Checks gruen), kein Marvin-Bedarf** - PENDING unveraendert 6 offen (5x Marvin-Aktion, Item 2 deeskaliert), pending-notifications leer; Daily-Datei `memory/2026-11-04.md` existierte bereits (18:15-Tick) -> nur ergaenzt; Heartbeat-Files > 7 Tage: 0 stale in allen 5 Live-Pfaden; Jobs 4/4 gruen, Host stabil (MemAvailable 3,93 GiB), TradingBot /api/health 200 ok; Git HEAD cfaa9c1, dev 189 Commits ahead origin/dev, Push-Blockade = PENDING-Item 6. <!-- project: github.com/Marvin22222/clawchat -->
+
+## Merksatz 178: Hybrid-Search-Shell-Binary existiert nicht mehr (04.11.2026)
+
+- Die Pfade /data/.openclaw/tools/hybrid-search und /data/.openclaw/tools/hybrid_memory_search.py sind
+  **nicht mehr vorhanden** (verifiziert: alle 4 bekannten Pfade fehlen, find / findet nichts).
+- **Regel:** Die Memory-Recall laeuft ueber die **nativen Gateway-Tools** memory_search und memory_get -
+  nicht ueber ein Shell-Binary. memory_search nimmt { query, maxResults } (NICHT limit - limit wird mit
+  Schema-Fehler abgelehnt) und ist im Code-Mode ueber catalog.search aufrufbar. memory_get liefert
+  exakte Datei-Auszuege.
+- **Doku-Fix (04.11.2026):** AGENTS.md (4 Stellen) und MEMORY.md (1 Stelle) zeigten auf den toten Pfad und
+  sind in-place korrigiert. Die Pflicht-Regel war dadurch zwischenzeitlich nicht ausfuehrbar.
+- **Konsequenz:** Bei jedem Session-Start MUSS die Pflicht-Recall ueber memory_search laufen - als
+  Tool-Aufruf im Code-Mode, nicht als Shell-Kommando.
