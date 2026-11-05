@@ -58,10 +58,11 @@
 - **Struktur:** Ausführlich, aber gut strukturiert mit Bullet points
 
 ## Bildanalyse (WICHTIG!)
-**IMMER bei allen Bildern die Marvin schickt:** MiniMax MCP `understand_image` nutzen
-- Tool: `npx mcporter call minimax understand_image`
-- Parameter: `prompt` + `image_source` (URL oder lokaler Pfad)
-- NICHT das `image` Tool nutzen!
+**IMMER bei allen Bildern die Marvin schickt:** analysieren
+- Tool: natives `view_image` (URL oder lokaler Pfad, Prompt mitgeben)
+- Stand 24.10.2026: Der MiniMax-MCP `minimax` wurde entfernt (kaputtes Binary `/home/node/.local/bin/uvx`
+  hat den Spawn-Broker blockiert) → `understand_image` und `mcporter` sind **nicht** mehr verfügbar.
+- `view_image` lädt das Bild in den privaten Modell-Kontext (kein externer Anbieter noetig).
 
 ## Sprach-Nachrichten (Audio - WICHTIG!)
 **IMMER bei Sprachnachrichten die Marvin schickt:**

@@ -36,3 +36,53 @@ Bei JEDER Tradingbot-Frage:
 - Per-Asset Parameter in strategy.py implementiert
 - PR #33 erstellt auf GitHub
 - Wartet auf Marvin's Review und Merge
+
+## Telegram Format (ab 11.09.2026)
+
+Marvin findet die Telegram Rich-Text Formatierung (HTML `<ul><li>`, `<b>`, `<details>`) zu groß — größer als in normalen Chats. iOS rendert die mit mehr Padding.
+
+**Standard für alle Telegram Messages:**
+- KEIN `<ul>/<ol>/<li>` — stattdessen Zeilenumbrüche mit `-` oder Emoji-Bullet
+- KEIN `<b>` Bold-Tag — Emojis oder CAPS für Hervorhebung wenn nötig
+- KEIN `<details>/<summary>` — collapsible nur auf expliziten Wunsch
+- Code-Blöcke (`<code>`/`<pre>`) sparsam, nur für File-Paths/Signatures
+- Plain Text + Zeilenumbrüche ist Default
+- Bei Bedarf (Tabelle, langer structured Report) explizit nachfragen
+
+**Betrifft auch:**
+- Heartbeat-Reports (HB-Format umstellen)
+- Status-Updates, Trade-Reports
+- Antworten auf Marvin direkt (default = kompakt)
+
+## Telegram Format (ab 11.09.2026) 🔴
+
+Marvin findet Telegram Rich-Text Formatierung (HTML `<ul><li>`, `<b>`, `<details>`) zu groß — größer als in normalen Chats. iOS rendert die mit mehr Padding und größerem Font.
+
+**Standard für alle Telegram Messages:**
+- KEIN `<ul>/<ol>/<li>` — stattdessen Zeilenumbrüche mit `-` oder Emoji-Bullet
+- KEIN `<b>` Bold-Tag — Emojis oder CAPS für Hervorhebung wenn nötig
+- KEIN `<details>/<summary>` — collapsible nur auf expliziten Wunsch
+- Code-Blöcke (`<code>`/`<pre>`) sparsam, nur für File-Paths/Signatures
+- Plain Text + Zeilenumbrüche ist Default
+- Bei Bedarf (Tabelle, langer structured Report) explizit nachfragen
+
+**Betrifft auch:**
+- Heartbeat-Reports (HB-Format umstellen — die waren genauso überdimensioniert)
+- Status-Updates, Trade-Reports, alle Replies an Marvin direkt (default = kompakt)
+
+## Telegram Format (ab 11.09.2026)
+
+Marvin findet Telegram Rich-Text Formatierung (HTML `<ul><li>`, `<b>`, `<details>`) zu groß — größer als in normalen Chats. iOS rendert die mit mehr Padding und größerem Font.
+
+**Standard für alle Telegram Messages an Marvin:**
+- KEIN `<ul>/<ol>/<li>` — stattdessen Zeilenumbrüche mit `-` oder Emoji-Bullet
+- KEIN `<b>` Bold-Tag — Emojis oder CAPS für Hervorhebung wenn nötig
+- KEIN `<details>/<summary>` — collapsible nur auf expliziten Wunsch
+- Code-Blöcke (`<code>`/`<pre>`) sparsam, nur für File-Paths/Signatures
+- Plain Text + Zeilenumbrüche ist Default
+- Bei Bedarf (Tabelle, langer structured Report) explizit nachfragen
+
+**Betrifft auch:**
+- Heartbeat-Reports (HB-Format umstellen)
+- Status-Updates, Trade-Reports
+- Alle Replies an Marvin direkt (default = kompakt)

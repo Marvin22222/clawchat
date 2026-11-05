@@ -2,13 +2,53 @@
 
 ## Log
 
+### 2026-09-29 - THIRD OCCURRENCE: `write` Tool Misuse: Overwrote HEARTBEAT.md (HB #5791, Recovered via memory/2026-09-29.md)
+- **Situation:** During HB #5791 at 14:13 UTC, used `write` to set HEARTBEAT.md content with new HB #5791 entry at top. The file had HB #5786/#5784/#5782/#5781/#5780/#5779 + earlier modes from today (~10KB of prior HB history, plus PREVIOUS MODES section back to #5733) which were lost in the overwrite.
+- **What went wrong:** Identical mistake to 2026-08-22 (second occurrence) and 2026-08-17 (first occurrence). **`write` tool overwrites the entire file** — it does NOT prepend. **Lesson still not internalized after 2 prior documented occurrences.**
+- **Mitigating factors (data NOT lost entirely):**
+  - `memory/2026-09-29.md` had the full daily log of all HBs from #5779 through #5790 (632 lines, intact).
+  - Today's memory file is the canonical daily log — HEARTBEAT.md should reference it rather than duplicate.
+  - Git HEAD had older HB #5196 backup but NOT the latest content.
+- **Lesson (REINFORCED — third time!):** NEVER use `write` on an existing file. ALWAYS:
+  1. Use `edit` with `oldText` matching the FIRST LINE + `newText` containing new content + old first line for prepends.
+  2. Use `exec` with `cat >> file <<EOF` for true appends.
+  3. Use `apply_patch` with proper anchor for inserts.
+  4. **If unsure, check `wc -l <file>` first** — if >10 lines and content not new, never use `write`.
+- **NEW Preventive measures (after third occurrence):**
+  1. **HARD RULE:** The `write` tool is ONLY for creating new files. For ANY modification to an existing file, use `edit` or `apply_patch` or `exec` (cat >>).
+  2. **Pre-HB workflow:** Before any HEARTBEAT.md update, run `read HEARTBEAT.md | head -3` to confirm current first-line anchor.
+  3. **Memory-first pattern:** HBs should be written to `memory/YYYY-MM-DD.md` FIRST (via `edit`), then optionally `edit` HEARTBEAT.md to add a brief reference.
+  4. **Daily git commit:** Commit HEARTBEAT.md + memory/YYYY-MM-DD.md at end-of-day to enable `git checkout` recovery.
+  5. **STOP check before `write` call:** Ask "Does this file exist? Am I sure I want to overwrite?" — if answer is uncertain, use `edit`.
+- **Status:** HB #5791 recovered. HEARTBEAT.md now has HB #5791 at top + full recovered HB #5779-#5790 history from memory/2026-09-29.md appended. memory/2026-09-29.md will be updated with HB #5791 entry via `edit` (correct tool this time).
+
 ### 2026-03-25 - elite-longterm-memory Installation
 - **Issue:** Skill requires git-notes-memory skill but it's not available on ClawHub
 - **Fix:** Created manual folder structure as alternative
 
 ---
 
-*Last updated: 2026-08-22*
+*Last updated: 2026-09-29*
+
+### 2026-09-29 - THIRD OCCURRENCE: `write` Tool Misuse: Overwrote HEARTBEAT.md (HB #5791, Recovered via memory/2026-09-29.md)
+- **Situation:** During HB #5791 at 14:13 UTC, used `write` to set HEARTBEAT.md content with new HB #5791 entry at top. The file had HB #5786/#5784/#5782/#5781/#5780/#5779 + earlier modes from today (~10KB of prior HB history, plus PREVIOUS MODES section back to #5733) which were lost in the overwrite.
+- **What went wrong:** Identical mistake to 2026-08-22 (second occurrence) and 2026-08-17 (first occurrence). **`write` tool overwrites the entire file** — it does NOT prepend. **Lesson still not internalized after 2 prior documented occurrences.**
+- **Mitigating factors (data NOT lost entirely):**
+  - `memory/2026-09-29.md` had the full daily log of all HBs from #5779 through #5790 (632 lines, intact).
+  - Today's memory file is the canonical daily log — HEARTBEAT.md should reference it rather than duplicate.
+  - Git HEAD had older HB #5196 backup but NOT the latest content.
+- **Lesson (REINFORCED — third time!):** NEVER use `write` on an existing file. ALWAYS:
+  1. Use `edit` with `oldText` matching the FIRST LINE + `newText` containing new content + old first line for prepends.
+  2. Use `exec` with `cat >> file <<EOF` for true appends.
+  3. Use `apply_patch` with proper anchor for inserts.
+  4. **If unsure, check `wc -l <file>` first** — if >10 lines and content not new, never use `write`.
+- **NEW Preventive measures (after third occurrence):**
+  1. **HARD RULE:** The `write` tool is ONLY for creating new files. For ANY modification to an existing file, use `edit` or `apply_patch` or `exec` (cat >>).
+  2. **Pre-HB workflow:** Before any HEARTBEAT.md update, run `read HEARTBEAT.md | head -3` to confirm current first-line anchor.
+  3. **Memory-first pattern:** HBs should be written to `memory/YYYY-MM-DD.md` FIRST (via `edit`), then optionally `edit` HEARTBEAT.md to add a brief reference.
+  4. **Daily git commit:** Commit HEARTBEAT.md + memory/YYYY-MM-DD.md at end-of-day to enable `git checkout` recovery.
+  5. **STOP check before `write` call:** Ask "Does this file exist? Am I sure I want to overwrite?" — if answer is uncertain, use `edit`.
+- **Status:** HB #5791 recovered. HEARTBEAT.md now has HB #5791 at top + full recovered HB #5779-#5790 history from memory/2026-09-29.md appended. memory/2026-09-29.md will be updated with HB #5791 entry via `edit` (correct tool this time).
 
 ### 2026-08-22 - SECOND OCCURRENCE: `write` Tool Misuse: Accidentally Overwrote HEARTBEAT.md (~33KB Lost, Then Recovered)
 - **Situation:** During HB #4332 at 00:13 UTC, used `write` to prepend the new HB entry to HEARTBEAT.md instead of using `edit` (prepend anchor) or `apply_patch`. The file had prior HB entries (#4330/#4329/#4319/#4313/#4307-#4305 plus intermediate HBs from earlier in the day) which were lost in the overwrite.
@@ -68,3 +108,6 @@
   4. **Backup heartbeat-state.json to `memory/heartbeat-state-YYYY-MM-DD.json` at end of each day** to preserve a dated snapshot.
 - **Restoration:** File was rebuilt at HB #1282 using live API data + memory/2026-08-18.md HB #1281 entry. Full structure restored to 7.7KB with all 8 positions, balance, equity, margin estimates, SL buffers, etc.
 - **Status:** Restored. No data loss — memory file served as source of truth. Lesson recorded for future sessions.
+- L#548 (2026-09-14 03:43 UTC): ✅✅ ETH BUY +$20.77 GREEN peak then -$5.05 pullback to +$15.72 — bot's BUY thesis working but profit-taking in Asia session.
+- L#549 (2026-09-14 03:43 UTC): 🤐 BTC SELL closed at 02:25 UTC for -$9.27 — bot's bearish BTC thesis WRONG, BTC bounced $76,737→$77,516 (+1.0%).
+- L#550 (2026-09-14 03:43 UTC): ✅✅ CG buffer RECOVERED +2.484pp — above 1.0pp L#336 line by +1.484pp, narrowed -0.084pp vs #5233.

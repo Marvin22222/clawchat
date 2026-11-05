@@ -41,3 +41,15 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# --- OpenClaw Runtime-Artefakte (Marvin 05.11.2026) ---
+# Dreams-/Corpus-Verzeichnisse: wachsen von selbst, nicht versionieren.
+memory/dreaming/
+memory/.dreams/
+memory/heartbeats/
+memory/memory/
+*.last-heartbeat-*
+.last-heartbeat-*
+media/inbound/
+HEARTBEAT.md.doctor-archived.*/
+*.migrated.*

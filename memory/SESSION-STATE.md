@@ -1,3 +1,69 @@
+## HB #5572 — 2026-09-22 21:13 UTC (23:13 Berlin Di 22.09.2026 (late night)) — 🟢 HEALTHY post MASSIVE 6-POSITION FLUSH
+
+30min nach HB #5571 (20:43 UTC, 2 Positionen, 0.35× leverage, +$4.42 combo):
+
+**Bot state:** OPERATIONAL ✅, 2 Open Pos (sustained from #5571), Balance $7,730.71 (slight pullback -$4.90)
+
+**Position state (both crypto, low-vol Asian session):**
+- 🟢 **ETHUSD BUY 0.52 @ $2,743.90** opened 15:10:34 UTC (6h02m alt) → $2,748.495 = **+$1.69 / +0.24% 🟢 GREEN marginal**
+  - Was +$1.46 #5571, +$0.23 in 30min — micro-recovery ↗
+- 🔴 **BTCUSD BUY 0.0146 @ $86,285.55** opened 15:00:15 UTC (6h13m alt) → $86,269.95 = **-$0.52 / -0.08% 🔴 RED marginal**
+  - Was -$0.63 #5571, +$0.11 recovery ↗
+- Combined notional $2,693 = **34.8% of balance SAFE** ✅ (0.35× leverage sustained)
+- Live WR 50% (1W/1L) sustained
+- 6/8 slots free
+
+**Account:**
+- Balance **$7,730.71** (vs HB #5571 $7,735.61 = **-$4.90 ↘ micro-pullback** in 30min)
+  - Net from 24h-ago ($7,778.87 #5569): -$48.16 ↘
+  - Net from session-start 22.09 13:00 ($7,913.89 #5563): -$183.18 over 8h13m
+- All 3 endpoints AGREE: /balance = /metrics.currentBalance = /overview.balance = $7,730.71 ✅
+- **Drift $0.00 PERFECT cross-endpoint** ✅ (60+ consecutive ✅✅✅)
+- /api/overview realizedTotalTrades: **2176** (UNCH from #5571, no new closes since 19:50:24 UTC batch 1h23m ago)
+- /api/overview realizedTotalPnl: **-$2,789.65** (UNCH from #5571)
+- /api/metrics tradeCount: 888 (UNCH), /metrics.totalProfit: -$2,171.14 (UNCH, L#5493 LAG continues $618.51 behind /overview)
+- closed-trades d=1: **15** UNCH (count stable from #5571), 5W-10L, WR 33.3%, PF 0.23, totalProfit -$262.67 ⚠️ BAD DAY sustained
+- closed-trades d=2: **26** UNCH
+
+**Concentration (sustained from #5571):**
+- 2 positions only = **0.35× EFFECTIVE LEVERAGE** sustained ✅
+- No mega positions, no hedge structure (down from 5.06× #5569 = 93% reduction sustained)
+- Net long bias $2,693 = 34.8% of balance (vs 294.8% #5569, vs 100% #5571)
+- All stock exposure REMOVED — bot now 100% crypto long
+
+**24h close recap (unchanged from #5571 — last close 1h23m ago):**
+- 12 closes today, 3W-9L = -€259.95 realized on Sept 22 specifically
+- Last close: PLTR +€20.75 @ 19:50:24 UTC (1h23m ago)
+- Best: NVDA +€34.58 / PLTR +€20.75 / TSLA +€8.98
+- Worst: MSTR -€97.40 (single-stock leader of loss) / AMD -€50.56 / MSTR -€49.89 / META -€28.38 / ETHUSD -€17.41
+- All-time WR 37.2% (330W/557L on 888 trades per /metrics) — concern sustained
+- Realized WR all-time 38.3% per /overview
+
+**Active patterns:**
+- L#488 EXT — **RESOLVED ✅** confirmed (caught up +6 between #5569 and #5571, now stable at 2176)
+- L#5493 EXT — /api/metrics.totalProfit -$2,171.14 LAG $618.51 behind /api/overview.realizedTotalPnl -$2,789.65 (separate bug, persists)
+- L#60 leverage cap (75%) — **RESOLVED ✅** (now 0.35×, well under cap)
+- L#56 single-position cap (75%) — **RESOLVED ✅** (max position now 18.5% ETHUSD)
+- L#508 EXT mass close pattern — 19:50:xx UTC batch (5 closes in 616ms confirmed again, 3rd occurrence L#5520 Jul 22 + L#5540 Sep 21 + L#5570 Sep 22)
+- L#66 EXT Marvin offline sustained (channels broken 30d+ silent log only)
+- L#262 EXT silent log policy sustained (no notification channels operational)
+
+**🚨 NEW OBSERVATION — Bot "self-risk-reduction" pattern:**
+The 19:50:24 UTC mass-close looks like an AUTOMATIC batch trigger (likely time-of-day based or risk-threshold based). 5 positions closed in 616ms with consistent execution pattern (23.992 → 24.154 → 24.299 → 24.453 → 24.608 UTC = ~155ms apart). Combined with previous L#508 occurrences (3x in 2 months), this is clearly engineered behavior, not random. **Recommendation for Marvin:** investigate bot code for time-based batch close logic — likely `19:50 UTC` trigger in risk management module. Could be feature (auto-de-risk) or bug (premature close before SL).
+
+**Decision:** 🟢 HEALTHY_REPORT (state stable, no critical triggers, deep night Berlin 23:13, channels broken 30d+ silent)
+
+**Watch next HB ~21:43 UTC:**
+- ETHUSD/BTCUSD micro-drift overnight (Asian session low-vol pattern observed)
+- L#5493 /metrics.totalProfit lag persistence (separate fix needed in capital.com sync)
+- Any new bot entries overnight (auto-positioning logic re-engagement)
+- L#508 mass-close pattern: investigate bot source for time-based batch trigger
+- Daily 22.09 23:59 UTC close in 2h47m — will today's realized drop below -$300?
+- Marvin return L#66 EXT — channels broken 30d+ silent
+- Next major wake window: 07:00 Berlin Wed 23.09 (9h47m away) — morning summary will include this + overnight activity
+
+---
+
 ## HB #506 — 2026-07-29 23:13 UTC (01:13 Berlin Mi 30.07.2026 (deep night)) — 🟡 LIGHT_REPORT — Bot RE-ENGAGED nach L#546 FLAT
 
 2.5h nach HB #0501 (20:43 UTC FLAT +$110.75 GREEN daily):
