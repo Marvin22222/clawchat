@@ -213,7 +213,7 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
 ## Ein 429 kann zu einem gruenen Job fuehren, wenn der Model-Fallback greift (28.10.2026)
 - `Daily News` 06:01:40 UTC am 28.10.: 1x `[model-fetch] status=429` mit `elapsedMs=97.236` (97 s Provider-Latenz) und `providerErrorType=overloaded_error` ('server is busy, please retry later') - der Cron-Lauf endete dennoch mit `ok`, weil `model_fallback_decision` (candidate_failed -> candidate_succeeded) auf ein zweites Modell umschaltete. <!-- project: github.com/Marvin22222/clawchat -->
 - Merksatz: Ein 429 im Gateway-Log ist **kein** Job-Ausfall, solange danach ein `model_fallback_decision` mit `candidate_succeeded` steht - erst `status=429` **ohne** erfolgreichen Fallback als Fehler werten. `overloaded_error` mit hoher `elapsedMs` bleibt transiente Provider-Latenz, kein Token-Plan-Fenster. <!-- project: github.com/Marvin22222/clawchat -->
-- Merksatz: TradingBot-Health haengt an Port **8000** (`http://127.0.0.1:8000/api/health`), nicht an 3000/8080 - die falschen Ports liefern `000` und faelschlich "Bot down". <!-- project: github.com/Marvin22222/clawchat -->
+- Merksatz (KORRIGIERT 06.11.2026): TradingBot-Health haengt an Port **18000** (`http://127.0.0.1:18000/api/health`), auch 18080. **NICHT 8000** - das ist der Coolify/nginx-Proxy: `/api/health` = 200 "OK" (generisch), `/api/metrics` + `/api/closed-trades` = **404 "Not found"**. 3000/8080 liefern `000`. Zusaetzlich: `/api/metrics` und `/api/closed-trades` auf 18000 antworten ohne `DASHBOARD_PASSWORD` mit **401 "Nicht angemeldet"** - das ist der Normalfall, kein Bot-Ausfall. <!-- project: github.com/Marvin22222/clawchat -->
 
 ## Der Caller-Scope der Automations-Liste zeigt nur die Jobs des eigenen Agenten (28.10.2026)
 - `automations list` lieferte am 28.10. 08:15 UTC genau 4 Jobs (`memory-maintenance`, `heartbeat-main`, `heartbeat-night`, `Memory Dreaming Promotion`, alle lastRunStatus=ok) mit `scope: "caller"` - Trading, Daily News und BACKUP liegen im `autotask`-Agenten und sind aus diesem Scope **nicht** verifizierbar. <!-- project: github.com/Marvin22222/clawchat -->
@@ -283,3 +283,31 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
   Compose-Datei (fuer uid 1000 nicht lesbar, erst beschaffen).
 - **Merksatz 194 (05.11.2026): State-aware Maintenance-Tick in EINEM Durchlauf pruefen - die 3 Checks (PENDING-Stand, Daily-Datei, stale Heartbeat-Files > 7 Tage) beantworten den Tick; existiert die Daily-Datei, wird sie nur ergaenzt statt neu angelegt, und die SESSION-STATE-Statuszeile wird als neueste `**Stand:**`-Zeile direkt unter dem Kopf eingefuegt (neueste zuerst).** Beleg: 05.11. 10:15 UTC - PENDING 6 offen (unveraendert), `memory/2026-11-05.md` vorhanden (mtime 10:08 UTC), 0 stale Files in 5 Live-Pfaden, Jobs 4/4 gruen -> No-Op-Tick mit Daily-Append + 1 Merksatz statt Lang-Analyse. <!-- project: github.com/Marvin22222/clawchat -->
 - **Merksatz 195 (05.11.2026): In Automations-Run-Sessions kann der `automations`-Tool-Listenaufruf eine eingeschraenkte Sicht liefern (hier `{"sessions":[]}`), obwohl global 16 Jobs laufen - Abwesenheit von Jobs nie aus so einem Ergebnis schliessen, sondern per `openclaw cron list` (volle UUIDs) gegenpruefen, weil Kurz-IDs zu "Automation not found" fuehren.** Beleg: 05.11. 12:15 UTC
+
+## Merksatz 196: Heartbeat meldet nur Delta, und die drei Sub-Agent-Monitors sind tot (06.11.2026) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Kernproblem:** Der Heartbeat lief stuendlich und meldete **jede Stunde dieselben 5 Befunde**
+  (Trading-Bot-404, Cron-Fehler, PENDING >48h, docker-not-found, Auth-Profil). 100 % Spam, weil sich an
+  den Befunden nichts geaendert hat. Messung 48h: **229 Laeufe**, davon **72 reine Skip-Laeufe** der
+  Sub-Agenten, und ~10 Telegram-Nachrichten/Tag.
+- **Ursache der Wiederholung:** Die Checkliste meldete den *Zustand*, nicht die *Aenderung*.
+  Kein Delta-Vergleich, also Report bei jedem Lauf.
+- **Fix 1 - Delta-Logik:** Baseline-Datei `memory/heartbeat-delta.json` (Schluessel -> letzter gemeldeter
+  Messwert). Der Heartbeat vergleicht live und antwortet bei Unveraendertem mit `NO_REPLY`.
+- **Fix 2 - Frequenz:** `heartbeat:main` von 1h auf **2h** (Fenster 07:00-22:00 Berlin).
+  `cody`/`deepsearch`/`autotask` auf `every: 0m` - sie hatten **leere** Scratch-Templates und liefen
+  48x/48h als `skipped` ohne Nutzen. **Merke:** `agents.entries.<id>.heartbeat` gilt fuer **alle**
+  heartbeat-fuehigen Agenten; sobald ein `entries`-Block existiert, laufen **nur** diese.
+- **Fix 3 - kaputte Checks entfernt:** TradingBot laeuft auf **127.0.0.1:18000/18080** (Port 8000 =
+  **Coolify-Proxy** -> 404). `/api/metrics` und `/api/closed-trades` = **401 Nicht angemeldet** ohne
+  `DASHBOARD_PASSWORD` -> Normalfall, kein meldepflichtiger Befund. `docker ps` ist auf dem Host
+  **nicht ausfuehrbar** (keine CLI, kein Socket) -> Check entfernt.
+- **Merksatz fuer die Frage laeuft er zu oft:** Bei periodischen Meldern immer **Delta statt Zustand**
+  melden. Frequenz-Reduktion ist die zweite Haelfte - die erste ist, dass sich Unveraendertes nicht wiederholt.
+- **Ausfallsicherung:** Alle MiniMax-Modelle hingen an **einem** Auth-Profil (`minimax:global`), darum riss
+  Token-Plan-Limit 2056/429 die ganze Kette. Fix: `minimax-portal/MiniMax-M3` als **erster** Fallback in
+  `agents.defaults.model.fallbacks` - das ist ein zweiter Provider-Pfad.
+- **Delivery-Falle:** `cron edit --session isolated` auf einen `systemEvent`-Payload schlug fehl
+  (*isolated cron jobs require payload.kind=agentTurn*). Erst auf `agentTurn` umstellen, **dann** isolated.
+  Und: isolated + announce ohne explizites `to` -> *Refusing implicit isolated cron delivery* (fail-closed,
+  Nachricht geht ins Leere). Delivery immer explizit setzen.
