@@ -307,6 +307,25 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
 - **Ausfallsicherung:** Alle MiniMax-Modelle hingen an **einem** Auth-Profil (`minimax:global`), darum riss
   Token-Plan-Limit 2056/429 die ganze Kette. Fix: `minimax-portal/MiniMax-M3` als **erster** Fallback in
   `agents.defaults.model.fallbacks` - das ist ein zweiter Provider-Pfad.
+- **Korrektur zur Laufzeit-Messung:** Die Rohwerte der `durationMs` sind **Millisekunden**, aber die
+  Quotil-Tabelle des Audits trug das Label ms bei Werten in Sekunden - Faktor 1000 falsch.
+  **Korrekt gemessen:** `heartbeat-main` median **227,8 s** ueber alle Runs, ueber die echten Laeufe
+  (ohne Skip-Pfad) median **521,3 s**, max **1.800,3 s** = exakt das alte Timeout. `heartbeat-night`
+  median 316 s (echte Laeufe), max 1.440 s. `memory-maintenance` median 114,9 s, max 459,6 s.
+  **Merke:** `durationMs` selbst ist korrekt in ms - immer durch 1000 teilen, bevor man Sekunden
+  schreibt. Sonst haelt man Millisekunden fuer Sekunden und ueberschaetzt die Laufzeit um 1000x.
+  <!-- project: github.com/Marvin22222/clawchat -->
+- **Prompt-Echo ist behoben (verifiziert 06.11.):** Bei `systemEvent`-Payloads stand im `summary`-Feld
+  der **Prompt-Text** statt des Ergebnisses (memory-maintenance 9/13 Runs, heartbeat-night 4/10).
+  Nach der Umstellung auf `payload.kind=agentTurn` steht dort jetzt das echte Ergebnis
+  (NO_REPLY bzw. der Report). **Merke:** ein `deliveryStatus=delivered` beweist bei
+  systemEvent-Payloads **keinen** Inhalt - erst auf agentTurn umstellen, dann ist das Feld belastbar.
+  <!-- project: github.com/Marvin22222/clawchat -->
+- **9 von 16 Jobs sind strukturell stumm:** alle Heartbeat-Monitoren, Memory Dreaming Promotion und die
+  4 skill-collection-review-Jobs (delivery=keine bzw. mode none). Ihr `deliveryStatus` ist immer
+  `not-requested` - **0 Telegram-Nachrichten moeglich**, unabhaengig vom Run-Ergebnis. Wer die
+  Zustellmenge misst, muss diese Jobs ausklammern.
+  <!-- project: github.com/Marvin22222/clawchat -->
 - **Mess-Falle (wichtig):** Das `deliveryStatus` der Cron-Run-Historie erfasst **nur die
   Cron-announce-Route**. Heartbeat-Monitor-Nachrichten gehen aber ueber den **Heartbeat-Kanal**
   (`channels.<ch>.accounts.<id>.heartbeatVisibility.showAlerts`) - dort steht dauerhaft
