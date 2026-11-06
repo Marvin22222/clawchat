@@ -2,7 +2,7 @@
 
 **Letzte interaktive Beobachtung:** 2026-10-19 23:55 UTC (01:55 Berlin Thu) — Marvin fragt nach Sprachnachricht
 **Agent:** Marvis (main) | Session: agent:main:main
-**Stand:** 2026-11-06 13:55 UTC (14:55 Berlin Fri) - **Zweite Optimierungsrunde abgeschlossen**: Delta-Logik end-to-end BEWIESEN (13:35-Lauf 132,6 s statt median 521 s, meldete NUR die echte Aenderung Trading PM err=2->0, minimax-portal-Fallback wirkt); Wochentags-Filter fuer Daily News (0 7 * * 1-5), Trading AM (0 8 * * 1-5), Trading PM (30 13 * * 1-5); heartbeat-night 4x->2x (0 23,3 * * *); 18->13 Jobs (Legacy overnight-delivery-wakeup + altes heartbeat:main entfernt); cron.skipMissedJobs=true; Doku-Audit: Config hat NULL Legacy-Keys, veraltet war die Job-Struktur. **PENDING unveraendert 6 offen,** offene Rueckfrage: Daily Trading Bot Analysis (21:00) auch nur Mo-Fr?
+**Stand:** 2026-11-06 15:45 UTC (16:45 Berlin Fri) - **Wochenplan vollstaendig auf Wer-Fr** (Marvin: "Auch"): Daily News 0 7 * * 1-5, Trading AM 0 8 * * 1-5, Trading PM 30 13 * * 1-5 (UTC), **Daily Trading Bot Analysis 0 21 * * 1-5**. Am Wochenende nur noch heartbeat-night + memory-maintenance (Monitoring-Rueckgrat, NO_REPLY bei Unveraendertem). PENDING-AKTIONEN.md liegt im Workspace-Root. **PENDING unveraendert 6 offen.**
 
 
 

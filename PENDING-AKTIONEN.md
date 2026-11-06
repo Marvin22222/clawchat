@@ -92,7 +92,7 @@ Ein Restart wuerde nichts reparieren, nur den Tages-Working-Set zuruecksetzen.
 | Jobs | 18 -> **13**, Legacy-Zeilen entfernt, `cron.skipMissedJobs: true` |
 | Ausfallsicherung | `minimax-portal/MiniMax-M3` als erster Fallback, `timeoutSeconds` 1800 -> **900** |
 | Telegram | `showOk: false` -> keine OK-Acks mehr; echte Probleme kommen weiter |
-| Wochenplan | News + Trading AM/PM nur **Mo-Fr** |
+| Wochenplan | News, Trading AM/PM **und** Daily Trading Bot Analysis nur **Mo-Fr** |
 
 ---
 

@@ -382,3 +382,19 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
   nachladbar (Egress-Allowlist), `large-v3` (voll) wurde wegen 8 GB RAM gekillt.
 - **Merksatz:** Ein Flag wird nicht angewendet - wenn ein Tool-Aufruf unerwartet erfolgreich
   wirkt, **immer das Skript-Schema pruefen**.
+
+## Merksatz 199: Alle Markt-/News-Reports auf Wer-Fr; Monitoring bleibt durchlaufend (06.11.2026) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Marvins Regel (komplett):** News + Trading-Berichte nur unter der Woche. Finaler Stand:
+  `Daily News` `0 7 * * 1-5`, `Trading AM` `0 8 * * 1-5`, `Trading PM` `30 13 * * 1-5` (UTC),
+  `Daily Trading Bot Analysis` `0 21 * * 1-5` (Berlin). **Alle vier Report-Jobs sind damit
+  Werktag-only.** Am Wochenende kommen nur noch `heartbeat-night` + `memory-maintenance` -
+  bewusst, denn das ist das Monitoring-Rueckgrat (nur NO_REPLY bei Unveraendertem).
+- **Merksatz fuer den Wochenend-Filter:** Das Wochentagsfeld steht im Cron-Expr
+  (`1-5` = Mo-Fr, `1,4` = Mo+Do, `0` = So). Kein Job-Switch noetig, keine aktive/deaktive
+  Logik im Payload - die Expression filtert die Slots direkt.
+- **Achtung bei TZ-Mischung:** `Trading PM` laeuft in **UTC** (`30 13 * * 1-5` = 14:30 Berlin),
+  alle anderen in Europe/Berlin. **Der Wochentag wird in der jeweiligen Job-TZ ausgewertet** -
+  bei UTC-Jobs also nach UTC-Wochentag, nicht nach Berliner Wochentag. Fuer 13:30 UTC ist das
+  unkritisch (UTC und Berlin liegen hier am selben Wochentag), aber bei Jobs um Mitternacht
+  waere es ein Stolperstein. **Merke: Wochentagsfilter + abweichende TZ = Randfall pruefen.**
