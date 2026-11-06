@@ -336,3 +336,36 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
   (*isolated cron jobs require payload.kind=agentTurn*). Erst auf `agentTurn` umstellen, **dann** isolated.
   Und: isolated + announce ohne explizites `to` -> *Refusing implicit isolated cron delivery* (fail-closed,
   Nachricht geht ins Leere). Delivery immer explizit setzen.
+
+## Merksatz 197: Job-Frequenzen nach Wochenplan staffeln + Legacy-Jobs sind kein Config-Problem (06.11.2026) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Marvins Regel:** News und Marktberichte **nur unter der Woche** (Märkte geschlossen, Wochenende
+  bringt keinen Mehrwert). Umgesetzt mit Wochentags-Filter im Cron-Expr:
+  `Daily News` `0 7 * * 1-5`, `Trading AM` `0 8 * * 1-5`, `Trading PM` `30 13 * * 1-5` (UTC).
+  **Merke:** `expr` mit Wochentagsfeld (`1-5` = Mo-Fr, `1,4` = Mo+Do) ist der saubere Weg -
+  kein zusätzlicher Job, keine aktive/deaktive Logik im Payload.
+- **Es gibt nur EINEN News-Job.** Die Vermutung "zweimal am Tag" kam daher, dass **4 Jobs** Web-Searches
+  machen und news-artige Inhalte liefern: Daily News (07:00), Trading AM (08:00), Trading PM (14:30),
+  Daily Trading Bot Analysis (21:00). Die 3 Trading-Jobs machen *Markt*-News, nicht Welt-News.
+- **`heartbeat-night` von 4x auf 2x pro Nacht** (`0 23,3 * * *` Berlin) - die Nacht-Fenster 01:00 und
+  05:00 haben nichts Neues gezeigt.
+- **Legacy-Jobs entfernt:** `overnight-delivery-wakeup` und ein altes `heartbeat:main` (systemEvent,
+  1h, ohne declarationKey) lagen als deaktivierte Zeilen in der State-DB und wurden **nicht** von
+  `openclaw cron list` gezeigt, sondern nur von `automations list --includeDisabled`. Total
+  18 -> 16 -> 13 aktive+deaktivierte Zeilen. **Merke: `cron list` zeigt nur den Caller-Scope -
+  fuer die Vollstaendigkeit `automations list` (Tool) oder die State-DB nutzen.**
+- **Doku-Audit ( unabhaengig):** Die Config hat **NULL** veraltete Keys (kein top-level `heartbeat`,
+  kein `routing.allowFrom`, kein `cron.store/webhook/failureDestination`, kein `agents.list`).
+  Das "veraltete Setup" von Marvin war also **nicht** die Config, sondern die Job-Struktur:
+  eigene Cron-Jobs als Heartbeat-Ersatz, `systemEvent`-Payloads statt `agentTurn`, und ein
+  181-KB-Log-Treadmill im Scratch. **Die drei sind jetzt behoben.**
+- **Doku-Fakten (Version 2026.9.7):** (a) `heartbeat_respond` mit `notify:false` bzw. `notify:true` +
+  `notificationText` waere der moderne Notify-Weg - **existiert in diesem Build aber nicht im
+  Tool-Catalog**, also bleibt die Delta-Logik ueber die Scratch-Datei der richtige Weg.
+  (b) **`NO_REPLY` ist der heutige Antwortvertrag**, `HEARTBEAT_OK` ist Legacy (nur noch am Anfang/Ende
+  akzeptiert, Rest <=300 Zeichen). (c) `agents.entries.*.heartbeat` **merged ueber** `agents.defaults`,
+  und sobald irgendein Entry einen heartbeat-Block hat, laufen **nur** diese Agenten - genau das
+  wurde fuer `cody`/`deepsearch`/`autotask` mit `every: "0m"` genutzt. (d) `openclaw doctor --fix`
+  **loescht** `HEARTBEAT.md` und importiert es in den Scratch, stoppt ggf. den Gateway und
+  quarantainisiert kaputte Jobs - **hier nicht noetig**, weil die Config bereits sauber ist.
+  (e) `cron.skipMissedJobs: true` jetzt gesetzt: nach einem Gateway-Restart keine Catch-up-Stuerme.
