@@ -307,6 +307,12 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
 - **Ausfallsicherung:** Alle MiniMax-Modelle hingen an **einem** Auth-Profil (`minimax:global`), darum riss
   Token-Plan-Limit 2056/429 die ganze Kette. Fix: `minimax-portal/MiniMax-M3` als **erster** Fallback in
   `agents.defaults.model.fallbacks` - das ist ein zweiter Provider-Pfad.
+- **Mess-Falle (wichtig):** Das `deliveryStatus` der Cron-Run-Historie erfasst **nur die
+  Cron-announce-Route**. Heartbeat-Monitor-Nachrichten gehen aber ueber den **Heartbeat-Kanal**
+  (`channels.<ch>.accounts.<id>.heartbeatVisibility.showAlerts`) - dort steht dauerhaft
+  `not-requested`, obwohl Marvin die Nachricht bekommt. Messung ueber `cron runs` unterzaehlt
+  den Heartbeat-Spam also um Faktor ~4. **Der echte Spam kam aus heartbeat-main (stuendlich,
+  1:1-Korrelation mit den zugestellten Nachrichten) - nicht aus den announce-Jobs.**  <!-- project: github.com/Marvin22222/clawchat -->
 - **Delivery-Falle:** `cron edit --session isolated` auf einen `systemEvent`-Payload schlug fehl
   (*isolated cron jobs require payload.kind=agentTurn*). Erst auf `agentTurn` umstellen, **dann** isolated.
   Und: isolated + announce ohne explizites `to` -> *Refusing implicit isolated cron delivery* (fail-closed,
