@@ -400,7 +400,24 @@ When you receive a heartbeat poll (message matches the configured heartbeat prom
 Default heartbeat prompt:
 `Read HEARTBEAT.md if it exists (workspace context). Follow it strictly. Do not infer or repeat old tasks from prior chats. If nothing needs attention, reply HEARTBEAT_OK.`
 
-You are free to edit `HEARTBEAT.md` with a short checklist or reminders. Keep it small to limit token burn.
+Du aenderst den **Monitor-Scratch** (nicht `HEARTBEAT.md` - das wird zur Laufzeit nicht mehr gelesen). Halte ihn klein: er wird bei jedem Lauf vollstaendig in den Prompt injiziert. Bearbeitung: `openclaw cron scratch <jobId> --file <datei> --expected-revision <rev>`.
+
+### Realitaet 06.11.2026 (nach der Heartbeat-Optimierung) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Frequenz:** `heartbeat:main` = **alle 2h**, aktives Fenster **07:00-22:00 Berlin** (ausserhalb -> skipped).
+  `cody`, `deepsearch`, `autotask` haben **keinen** eigenen Heartbeat mehr (`every: 0m`) - sie liefen vorher
+  48x/48h als reine Skip-Laeufe ohne jeden Nutzen.
+- **Wahrheit ist der Monitor-Scratch, nicht `HEARTBEAT.md`:** OpenClaw liest `HEARTBEAT.md` zur Laufzeit
+  nicht mehr (Doku: retired). `HEARTBEAT.md` im Workspace ist nur noch Spiegelung fuer mich. Bearbeitet wird
+  der Scratch via `openclaw cron scratch <jobId> --file <datei> --expected-revision <rev>` (CAS-geschuetzt, Cap 256 KiB).
+- **Delta-Logik:** Der Heartbeat meldet **nur Aenderungen**. Baseline: `memory/heartbeat-delta.json`.
+  Unveraendert -> **NO_REPLY** -> keine Telegram-Nachricht. Fortgeschrieben wird nur nach einem echten Report.
+- **TradingBot-Endpunkte im Heartbeat:** `http://127.0.0.1:18000/api/health` (echte Bot-Instanz).
+  Port 8000 ist der **Coolify-Proxy** (404 auf `/api/*`). `/api/metrics` und `/api/closed-trades`
+  antworten ohne `DASHBOARD_PASSWORD` mit **401 Nicht angemeldet** - Normalfall, **kein** meldepflichtiger Befund.
+- **Kein `docker ps`:** Auf dem Host gibt es keine docker-CLI und kein `/var/run/docker.sock`.
+  Container-Checks sind hier nicht ausfuehrbar - stattdessen `openclaw status` bzw. HTTP-Prozesscheck.
+- **Trading-Ports lokal:** 18000 und 18080 antworten beide mit `trading-bot-api` status ok.
 
 ### Heartbeat vs Cron: When to Use Each
 
@@ -428,7 +445,7 @@ You are free to edit `HEARTBEAT.md` with a short checklist or reminders. Keep it
 - **Mentions** - Twitter/social notifications?
 - **Weather** - Relevant if your human might go out?
 
-**Track your checks** in `memory/heartbeat-state.json`:
+**Track your checks** in `memory/heartbeat-delta.json` (Delta-Logik: Heartbeat meldet nur Aenderungen) und `memory/heartbeat-state.json` (Check-Timestamps):
 
 ```json
 {

@@ -2,7 +2,7 @@
 
 **Letzte interaktive Beobachtung:** 2026-10-19 23:55 UTC (01:55 Berlin Thu) — Marvin fragt nach Sprachnachricht
 **Agent:** Marvis (main) | Session: agent:main:main
-**Stand:** 2026-11-05 13:40 UTC (14:40 Berlin Thu) - **Heartbeat+Auto-Task-Optimierung abgeschlossen**: Monitor-Scratch main 181.253 -> 1.783 Bytes (Log-Treadmill ersetzt durch echte Checkliste, CAS-gesichert rev 198->199), night 181.253 -> 727 Bytes; MEMORY.md 168.810 -> 27.933 Zeichen (Bootstrap-Cap 50.000, Rohlog archiviert); SESSION-STATE.md 176.600 -> 28.855 Bytes (PENDING-Historie archiviert, 33 -> 1 Stand-Zeile); heartbeat timeoutSeconds 1800 -> 900; Telegram heartbeatVisibility showOk false; memory-maintenance + heartbeat-night auf agentTurn + sessionTarget isolated (vorher systemEvent/main); memory-maintenance Takt 8x -> 4x/Tag (7,11,15,19) mit NO_REPLY statt Tick-Report; Git-Index bereinigt (715 bewusste Deletions committet, 0c96ecf). Jobs 16/16 gruen, 0 Fehler. **PENDING unveraendert 6 offen.**
+**Stand:** 2026-11-06 10:50 UTC (11:50 Berlin Fri) - **Heartbeat-Frequenz-Reduktion + Delta-Logik**: kanonische Checkliste (2.400 B) in HEARTBEAT.md + beide Scratches, Delta-Logik gegen `memory/heartbeat-delta.json` (nur Aenderungen melden, sonst NO_REPLY); TradingBot-Port 8000->18000 korrigiert, 401 als Normalfall markiert, toten docker-Check entfernt; heartbeat:main 1h->2h, cody/deepsearch/autotask auf every 0m (16 Jobs -> 13); memory-maintenance 4x->2x/Tag; minimax-portal/MiniMax-M3 als erster Fallback (zweiter Provider-Pfad); Trading PM tz=UTC explizit. Offen: Trading PM err=2 (Auth-Profil, naechster Slot 13:30 UTC), Item 1 Billing. **PENDING unveraendert 6 offen.**
 
 
 

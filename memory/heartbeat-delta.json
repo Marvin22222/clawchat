@@ -1,0 +1,12 @@
+{
+  "_schema": "Herzschlag -> letzter gemeldeter Messwert. Nur bei Aenderung melden. Aktualisieren nur nach einem Report.",
+  "_updated": "2026-11-06T10:40:00Z",
+  "tradingbot.health": "ok:18000",
+  "tradingbot.auth": "401-nicht-angemeldet",
+  "gateway.http": "200",
+  "system.ram": "unauffaellig",
+  "system.disk": "unauffaellig",
+  "cron.errors": "trading-pm=2",
+  "pending.old48h": "6-offen-seit-28.10.",
+  "memory.daily": "vorhanden"
+}
