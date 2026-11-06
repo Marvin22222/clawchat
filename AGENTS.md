@@ -209,8 +209,8 @@ Skills define how tools work. Keep environment-specific local notes in this sect
 ## Whisper (AKTIV - SPRACHE ZU TEXT!)
 
 **Tool:** faster-whisper (Python, via uv venv)
-**Modell:** medium (beste Balance: Genauigkeit + RAM + Speed)
-**Hinweis:** large-v3 wurde wegen 8GB RAM limit gekillt → medium nutzen!
+**Modell:** `large-v3-turbo` (einziges lokal vorhandenes; `--list-models` zeigt es)
+**Hinweis:** large-v3 (voll) wurde wegen 8GB RAM limit gekillt; medium ist nicht lokal (Download Egress-blockiert) → large-v3-turbo nutzen!
 **Sprache:** Deutsch (default)
 **Venv:** `/home/node/.openclaw/workspace/.venv/`
 
@@ -218,7 +218,9 @@ Skills define how tools work. Keep environment-specific local notes in this sect
 
 **Nutzung:**
 ```bash
-.venv/bin/python /home/node/.openclaw/workspace/tools/whisper_transcribe.py audio.wav --language de
+.venv/bin/python /home/node/.openclaw/workspace/tools/whisper_transcribe.py audio.wav --language de --model large-v3-turbo
+# Modellnamen: tiny|base|small|medium|large-v3|large-v3-turbo | --list-models zeigt lokale Modelle.
+# Lokal vorhanden ist nur large-v3-turbo - medium laesst sich aus dem Container nicht nachladen (Egress-Allowlist).
 ```
 
 **⚠️ WICHTIG - AUTOMATISCH TRANSKRIBIEREN!**

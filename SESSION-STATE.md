@@ -44,6 +44,12 @@
 
 **Erledigt 03.11. (22:00 UTC Nacht-Tick):** State-aware Check = **No-Op mit 1 Beobachtung ohne Marvin-Bedarf** - PENDING unveraendert **6 offen** (5x Marvin-Aktion, Item 2 deeskaliert), kein neues Marvin-Item; Log-Fenster 20:02-22:05 UTC ohne Quota-/Billing-/Auth-/Job-Fehler, 0x ERROR, 0x CRITICAL; Jobs 16/16 gruen, Host stabil (MemAvailable 3,72 GiB), TradingBot /api/health 200 ok; Beobachtung: Rev-154-Tag-Tick mit vollstaendigem Schreib-Schritt (Kette erholt), vier Maintenance-Slots 14:15-20:15 UTC nur geschrieben ohne Commit (hier nachgeholt); Nacht-Lane schreibt bewusst nicht in HEARTBEAT.md (beide Scratchs auf Rev 154). <!-- project: github.com/Marvin22222/clawchat -->
 
+## 📋 PENDING-AKTIONEN (Stand 06.11.2026 15:30 UTC)
+
+Die 6 offenen Punkte mit Was/Wo/Was-wenn-nicht stehen in **`PENDING-AKTIONEN.md`**
+(Workspace-Root, 107 Zeilen, live verifiziert 15:28 UTC). Reihenfolge: 1. PAT rotieren -
+2. DASHBOARD_PASSWORD - 3. QW1+QW4 Go/No-go - 4. MiniMax-Billing - 5. Cloudflare-DNS -
+6. docker restart: DEESKALIERT, nichts tun.
 ## 🟡 PENDING-Items (kuratiert 05.11.2026 - 6 offen, 1 deeskaliert)
 
 | # | Item | Status | Wer |

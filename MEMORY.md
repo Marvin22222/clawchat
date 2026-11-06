@@ -369,3 +369,16 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
   **loescht** `HEARTBEAT.md` und importiert es in den Scratch, stoppt ggf. den Gateway und
   quarantainisiert kaputte Jobs - **hier nicht noetig**, weil die Config bereits sauber ist.
   (e) `cron.skipMissedJobs: true` jetzt gesetzt: nach einem Gateway-Restart keine Catch-up-Stuerme.
+
+## Merksatz 198: Whisper-Skript hatte kein --model; Argumente wurden still ignoriert (06.11.2026) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Befund:** `tools/whisper_transcribe.py` kannte nur `--model-dir`. Mein Aufruf
+  `--model medium` wurde **stillschweigend ignoriert** - es transkribierte mit `large-v3-turbo`
+  und meldete das auch als Erfolg. **Merke: ein Skript-Flag immer erst mit `--help` verifizieren,**
+  nie blind aus einer Doku-Vorgabe uebernehmen.
+- **Fix:** `--model`/`-m` ergaenzt, `--list-models` (zeigt lokale Modelle), `audio_file` optional,
+  und bei fehlendem lokalem Modell eine **klare Fehlermeldung statt stiller Substitution**.
+  Lokal existiert nur `faster-whisper-large-v3-turbo`; `medium` ist aus dem Container nicht
+  nachladbar (Egress-Allowlist), `large-v3` (voll) wurde wegen 8 GB RAM gekillt.
+- **Merksatz:** Ein Flag wird nicht angewendet - wenn ein Tool-Aufruf unerwartet erfolgreich
+  wirkt, **immer das Skript-Schema pruefen**.

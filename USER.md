@@ -69,7 +69,7 @@
 - Sofort transkribieren mit faster-whisper (**medium Modell**, Deutsch)
 - Script: `python3 /home/node/.openclaw/workspace/tools/whisper_transcribe.py <audio_file> --language de --model medium`
 - **KEINE Nachfrage** - einfach automatisch transkribieren!
-- **Standing Rule: Immer `medium`** — large-v3 wurde wegen 8GB RAM-Limit gekillt. Medium ist Standard.
+- **Standing Rule (korrigiert 06.11.2026):** Das Skript kennt jetzt `--model` plus `--list-models`. **Lokal verfuegbar ist nur `large-v3-turbo`** (`workspace/models/faster-whisper-large-v3-turbo`) - die funktioniert zuverlaessig (49-s-Audio fehlerfrei transkribiert, ~60 s). `medium` ist **nicht** lokal und laesst sich aus dem Container **nicht** nachladen (Egress-Allowlist) - der Aufruf bricht mit klarer Meldung ab statt zu crashen. `large-v3` (voll) wurde wegen 8 GB RAM gekillt.
 
 ## Agent Verhalten
 
