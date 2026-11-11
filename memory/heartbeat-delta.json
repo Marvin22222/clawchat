@@ -1,12 +1,12 @@
 {
   "_schema": "Herzschlag -> letzter gemeldeter Messwert. Nur bei Aenderung melden. Aktualisieren nur nach einem Report.",
-  "_updated": "2026-11-06T13:36:00Z",
+  "_updated": "2026-11-11T07:38:55Z",
   "tradingbot.health": "ok:18000",
   "tradingbot.auth": "401-nicht-angemeldet",
   "gateway.http": "200",
   "system.ram": "unauffaellig",
   "system.disk": "unauffaellig",
-  "cron.errors": "trading-pm=0-ok-13:30-delivered",
+  "cron.errors": "heartbeat-night=4-fehler-429-token-plan-2056; trading-am=ok-lauf-delivery-not-delivered; trading-pm=0-ok-delivered",
   "pending.old48h": "6-offen-seit-28.10.",
   "memory.daily": "vorhanden"
 }
