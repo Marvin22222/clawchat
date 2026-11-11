@@ -304,9 +304,13 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
   **nicht ausfuehrbar** (keine CLI, kein Socket) -> Check entfernt.
 - **Merksatz fuer die Frage laeuft er zu oft:** Bei periodischen Meldern immer **Delta statt Zustand**
   melden. Frequenz-Reduktion ist die zweite Haelfte - die erste ist, dass sich Unveraendertes nicht wiederholt.
-- **Ausfallsicherung:** Alle MiniMax-Modelle hingen an **einem** Auth-Profil (`minimax:global`), darum riss
-  Token-Plan-Limit 2056/429 die ganze Kette. Fix: `minimax-portal/MiniMax-M3` als **erster** Fallback in
-  `agents.defaults.model.fallbacks` - das ist ein zweiter Provider-Pfad.
+- **Ausfallsicherung (KORRIGIERT 11.11.2026):** `minimax-portal` ist **KEIN zweiter Account**, nur **ein anderer
+  Endpunkt auf demselben Key** (env `MINIMAX_API_KEY`, ein Auth-Profil `minimax:global` in allen 4 Agenten).
+  Beleg 11.11. 02:00-02:09 UTC: der 429 (Code 2056) traf `minimax/MiniMax-M3` UND
+  `minimax-portal/MiniMax-M3` **gleichzeitig**. **Konsequenz: ein Modell-Fallback schuetzt nicht gegen das
+  Token-Plan-Limit - nur Billing oder ein echter zweiter Account (zweiter Key + zweites Auth-Profil) hilft.**
+  Die Fallback-Reihenfolge trotzdem sinnvoll (deckt Ueberlastung/Timeout-Einzelfehler ab).
+  <!-- project: github.com/Marvin22222/clawchat -->
 - **Korrektur zur Laufzeit-Messung:** Die Rohwerte der `durationMs` sind **Millisekunden**, aber die
   Quotil-Tabelle des Audits trug das Label ms bei Werten in Sekunden - Faktor 1000 falsch.
   **Korrekt gemessen:** `heartbeat-main` median **227,8 s** ueber alle Runs, ueber die echten Laeufe
@@ -398,3 +402,35 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
   bei UTC-Jobs also nach UTC-Wochentag, nicht nach Berliner Wochentag. Fuer 13:30 UTC ist das
   unkritisch (UTC und Berlin liegen hier am selben Wochentag), aber bei Jobs um Mitternacht
   waere es ein Stolperstein. **Merke: Wochentagsfilter + abweichende TZ = Randfall pruefen.**
+
+## Merksatz 200: Cron-Jobs liefen auf M3 statt M3.1-Flash; minimax-portal ist derselbe Account (11.11.2026) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Modell-Befund (Marvins Frage):** die Chat-Session laeuft auf `minimax-portal/MiniMax-M3.1-Flash`,
+  die **Cron-Jobs** dagegen auf `minimax/MiniMax-M3` (beides 1000k ctx, aber M3.1-Flash war das Modell,
+  das Marvin erwartet hatte). **Fix:** `agents.defaults.model.primary` und
+  `agents.entries.main.model.primary` = `minimax-portal/MiniMax-M3.1-Flash`, Fallback-Kette
+  `[minimax/MiniMax-M3.1-Flash, minimax/MiniMax-M3, minimax-portal/MiniMax-M3, minimax/MiniMax-M2.7]`,
+  und `agents.entries.main.heartbeat.model` = M3.1-Flash (der Heartbeat-Monitor ebenfalls).
+- **Provider-Registry war die Fehlerquelle:** `minimax-portal` hatte **leere** `models[]` - M3.1-Flash war dort
+  nicht registriert und wurde von der Config-Validierung abgelehnt. **Fix:**
+  `models.providers.minimax-portal.models[]` um `{id, name}` fuer M3.1-Flash + M3 ergaenzt. **Merke:** ein Modell
+  in `openclaw models list` zu sehen heisst nicht, dass es per Config-Referenz setzbar ist - dafuer muss es
+  in `models.providers.<provider>.models[]` registriert sein.
+- **Account-Korrektur (wichtig, Merksatz 196/197 war falsch):** `minimax` und `minimax-portal` sind **dasselbe
+  Konto** - ein env-Key (`MINIMAX_API_KEY`, 125 Zeichen), ein Auth-Profil (`minimax:global`) in allen 4 Agenten,
+  nur unterschiedliche baseUrl (`/anthropic` vs `/anthropic/v1`). Der 429 vom 11.11. 02:00-02:09 UTC traf
+  `minimax/MiniMax-M3` UND `minimax-portal/MiniMax-M3` **gleichzeitig**. **Merksatz: ein Modell-Fallback
+  schuetzt NICHT gegen das Token-Plan-Limit - nur Billing oder ein echter zweiter Account (zweiter Key +
+  zweites Auth-Profil) hilft.** Die Fallback-Kette bleibt trotzdem sinnvoll (deckt Ueberlastung und
+  Timeout-Einzelfehler ab).
+- **lightContext fuer main-Agent-Jobs:** der main-Workspace injectiert **68.863 Bytes** (~17k Tokens)
+  Bootstrap pro Lauf (AGENTS 22,5k + MEMORY 38,2k + Rest). `cron edit --light-context` schaltet das ab -
+  gesetzt auf `memory-maintenance`, `heartbeat-night` und `Memory Dreaming Promotion`. **Merke:**
+  `cron list --json` zeigt lightContext NICHT als Top-Level-Feld, es steckt im Job-JSON; mit
+  `json.dumps(job)` nach `"lightContext": true` durchsuchen.
+- **memory-maintenance Larm-Reduktion:** 21 Runs/7d, davon 5 zugestellt - der Inhalt war fast immer nur
+  "Daily-File fehlte -> angelegt". **Fix:** 2x/Tag -> **1x/Tag** (07:15 Berlin), Payload mit expliziter
+  NO_REPLY-Disziplin (Routine -> still, nur echte Aenderung melden), lightContext. Verifiziert: Testlauf
+  11.11. 14:52 UTC -> **22,3 s**, `NO_REPLY`, `not-delivered`.
+- **heartbeat-night:** 4 Fehlschlaege in Folge (429 Code 2056, 11.11. 02:00-02:09 UTC). **Fix:** 2x/Nacht ->
+  **1x/Nacht** (23:00 Berlin) + lightContext. Der Fehlerzaehler faellt bei einem erfolgreichen Lauf auf 0.

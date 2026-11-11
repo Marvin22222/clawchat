@@ -2,7 +2,7 @@
 
 **Letzte interaktive Beobachtung:** 2026-10-19 23:55 UTC (01:55 Berlin Thu) — Marvin fragt nach Sprachnachricht
 **Agent:** Marvis (main) | Session: agent:main:main
-**Stand:** 2026-11-06 15:45 UTC (16:45 Berlin Fri) - **Wochenplan vollstaendig auf Wer-Fr** (Marvin: "Auch"): Daily News 0 7 * * 1-5, Trading AM 0 8 * * 1-5, Trading PM 30 13 * * 1-5 (UTC), **Daily Trading Bot Analysis 0 21 * * 1-5**. Am Wochenende nur noch heartbeat-night + memory-maintenance (Monitoring-Rueckgrat, NO_REPLY bei Unveraendertem). PENDING-AKTIONEN.md liegt im Workspace-Root. **PENDING unveraendert 6 offen.**
+**Stand:** 2026-11-11 15:05 UTC (16:05 Berlin Wed) - **Modell + Kontext + Larm optimiert**: Primary jetzt ueberall `minimax-portal/MiniMax-M3.1-Flash` (vorher M3 auf den Cron-Jobs) - Provider-Registry `minimax-portal.models[]` war leer und musste ergaenzt werden; **ACCOUNT-KORREKTUR:** minimax und minimax-portal sind DASSELBE Konto (1 Key, 1 Auth-Profil) - ein Modell-Fallback schuetzt NICHT gegen das Token-Plan-Limit (11.11. 02:00-02:09 UTC: 429 traf beide Pfade gleichzeitig); lightContext auf den 3 main-Agent-Jobs (68 KB Bootstrap pro Lauf gespart); memory-maintenance 2x->1x/Tag mit NO_REPLY-Disziplin; heartbeat-night 2x->1x/Nacht; **PENDING unveraendert 6 offen**, Item 1 (MiniMax-Billing) ist der einzige echte Hebel.
 
 
 

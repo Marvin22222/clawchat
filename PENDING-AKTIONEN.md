@@ -13,6 +13,11 @@
 **Warum:** Am 25.10. liefen `heartbeat:main` + `heartbeat:autotask` je 4-9 Fehler in Folge
 (39x HTTP 429, Code 2056) - **alle drei Modelle waren betroffen**, weil sie alle auf demselben
 Konto haengen. Ein Modell-Fallback bringt hier **nichts**, wenn das Konto leer ist.
+**Stand 11.11.:** **TEILWEISE WIEDER DIREKT BETROFFEN.** Nacht-Fenster 11.11. 02:00-02:09 UTC: 4x 429
+(Code 2056) - es traf `minimax/MiniMax-M3` UND `minimax-portal/MiniMax-M3` **gleichzeitig**, weil beide
+Provider-Namen auf **denselben** Key und **dasselbe** Token-Plan-Konto gehen (env `MINIMAX_API_KEY`, ein
+Auth-Profil `minimax:global` in allen 4 Agenten). **Der Modell-Fallback schuetzt also NICHT gegen das
+Plan-Limit - nur Billing oder ein echter zweiter Account (zweiter Key + zweites Auth-Profil) hilft.**
 **Stand heute:** stabil. `Trading PM` lief 13:30 UTC mit **err=0 und delivered**. Der neue
 `minimax-portal/MiniMax-M3`-Fallback faengt Einzel-429 ab (anderer Provider-Pfad).
 **Wenn nicht:** Der Fallback ist nur ein Netz - faellt das Token-Plan-Fenster in ein Wochenende oder

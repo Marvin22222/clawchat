@@ -421,6 +421,30 @@ Du aenderst den **Monitor-Scratch** (nicht `HEARTBEAT.md` - das wird zur Laufzei
   Container-Checks sind hier nicht ausfuehrbar - stattdessen `openclaw status` bzw. HTTP-Prozesscheck.
 - **Trading-Ports lokal:** 18000 und 18080 antworten beide mit `trading-bot-api` status ok.
 
+### Realitaet 11.11.2026 (Modell, Kontext, Account-Fakten) <!-- project: github.com/Marvin22222/clawchat -->
+
+- **Modell:** Primary ist `minimax-portal/MiniMax-M3.1-Flash` (1000k ctx) - fuer Chat UND alle
+  Cron-Jobs. Fallback-Kette: `minimax/MiniMax-M3.1-Flash` -> `minimax/MiniMax-M3` ->
+  `minimax-portal/MiniMax-M3` -> `minimax/MiniMax-M2.7`.
+  **Merke:** Ein Modell in `openclaw models list` zu sehen heisst NICHT, dass es per Config-Referenz
+  setzbar ist - dafuer muss es in `models.providers.<provider>.models[]` registriert sein (id + name).
+  Ohne den Registry-Eintrag lehnt die Config-Validierung die Referenz ab.
+- **ACCOUNT-FAKT:** `minimax` und `minimax-portal` sind **dasselbe Konto** - ein env-Key
+  (`MINIMAX_API_KEY`), ein Auth-Profil (`minimax:global`) in allen 4 Agenten, nur unterschiedliche baseUrl
+  (`/anthropic` vs. `/anthropic/v1`). **Ein Modell-Fallback schuetzt daher NICHT gegen das Token-Plan-Limit**
+  (Code 2056 / 429) - dafuer braucht es Billing oder einen echten zweiten Account (zweiter Key + zweites
+  Auth-Profil). Belege: 25.10. (39x 429) und 11.11. 02:00-02:09 UTC (4x 429, traf beide Pfade gleichzeitig).
+- **Kontext pro Lauf:** der main-Workspace injectiert **68.863 Bytes** (~17k Tokens) Bootstrap
+  (AGENTS.md 22,5k + MEMORY.md 38,2k + Rest). Fuer reine Maintenance-/Monitoring-Jobs ist das
+  reine Ballast - `cron edit --light-context` schaltet es ab. Gesetzt auf `memory-maintenance`,
+  `heartbeat-night` und `Memory Dreaming Promotion`. Der Heartbeat-Monitor hat es via
+  `agents.defaults.heartbeat.lightContext` dauerhaft.
+  **Merke:** `cron list --json` fuehrt lightContext NICHT als Top-Level-Feld - es steckt im Job-JSON
+  (`json.dumps(job)` nach `"lightContext": true` durchsuchen).
+- **Larm-Disziplin:** `memory-maintenance` meldet seit 11.11. nur noch echte Aenderungen (1x/Tag 07:15
+  Berlin, Payload mit NO_REPLY-Regel fuer Routine). Vorher: 2x/Tag und ~5 Telegram-Nachrichten/7 Tage,
+  davon fast immer nur "Daily-File fehlte -> angelegt".
+
 ### Heartbeat vs Cron: When to Use Each
 
 **Use heartbeat when:**
