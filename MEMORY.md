@@ -38,6 +38,21 @@ Provider-Fehler. Bei jedem neuen Provider-Eintrag beide Felder mitsetzen und geg
 Geschwister-Modell spiegeln.
 <!-- project: github.com/Marvin22222/clawchat -->
 
+**Merksatz 207:** `openclaw` (Config-Tool) kann mit `prepared model runtime plugin generation was superseded`
+fehlschlagen, obwohl die Gateway-Config **hot reload** angewendet wurde. Kein Config-Fehler.
+Im Gateway-Log nach `config hot reload applied` suchen - dann kein Neustart noetig.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 208:** `models list` zeigt fuer ein Provider-Modell **ohne** `contextWindow` den **effektiven**
+Default (200k), nicht den registrierten Wert. Fehlende Registry-Felder sind dort **nicht** sichtbar -
+immer mit `openclaw status` (Zeile "default <model> (N ctx)") vergleichen.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 209:** Wenn ein Cron-Lane Tradingbot-Zahlen hat, die mein direkter API-Call nicht bekommt,
+liegt der Unterschied am **Auth-Weg**, nicht am Datenbestand. Den Weg des Lanes nachvollziehen,
+statt blind das Passwort zu fordern.
+<!-- project: github.com/Marvin22222/clawchat -->
+
 ---
 
 ## Betriebsregeln (kuratierte Dauerregeln)
