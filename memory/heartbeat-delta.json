@@ -1,12 +1,18 @@
 {
   "_schema": "Herzschlag -> letzter gemeldeter Messwert. Nur bei Aenderung melden. Aktualisieren nur nach einem Report.",
-  "_updated": "2026-11-11T07:38:55Z",
+  "_updated": "2026-11-30T17:40:00Z",
+  "_project": "github.com/Marvin22222/clawchat <!-- project: github.com/Marvin22222/clawchat -->",
   "tradingbot.health": "ok:18000",
   "tradingbot.auth": "401-nicht-angemeldet",
   "gateway.http": "200",
-  "system.ram": "unauffaellig",
-  "system.disk": "unauffaellig",
-  "cron.errors": "heartbeat-night=4-fehler-429-token-plan-2056; trading-am=ok-lauf-delivery-not-delivered; trading-pm=0-ok-delivered",
+  "system.ram": "unauffaellig (MemAvailable ~3.7-3.8 GiB, Swap 46 Prozent von 8191 MiB, keine Grenze gerissen)",
+  "system.disk": "unauffaellig (31 Prozent von 232 GiB)",
+  "cron.errors": "1-fehler (trading-am=30.11-07:00-utc-error-consecErr=1, Agent-couldn't-generate-a-response, 722713ms, delivery=not-delivered, next-31.11-07:00-utc = unveraendert); heartbeat-main-Errorstand erledigt: 13:35-Lauf timeout (1481885ms), 14:00-Retry ok (1386287ms), consecErr=0, 15:35-Lauf aktiv; restliche-12-jobs-ok-consecErr=0 <!-- project: github.com/Marvin22222/clawchat -->",
+  "cron.skipped": "heartbeat-main=0x-quiet-hours-skip-aktuell (17:35-Lauf aktiv, lastRunStatus=ok, consecErr=0, consecSkip=0); frueher 5x-skip (21:35/23:35/01:35/03:35/05:35-utc) = by-design, kein Befund <!-- project: github.com/Marvin22222/clawchat -->",
   "pending.old48h": "6-offen-seit-28.10.",
-  "memory.daily": "vorhanden"
+  "memory.daily": "daily-file-vorhanden",
+  "tradingam.delivery": "30.11-07:00-utc-lauf=error-consecErr=1 (Agent couldn't generate a response, 722713ms, delivery=not-delivered, Pre-Market-Update 08:00 Berlin ausgefallen); Vorgaenger: 27.11 ok aber nicht zugestellt (silent), 26.11 gleiche Fehlerklasse",
+  "memory.sync": "abbruch-seit-26.11-03:00-utc: 27-fehler-26.11 + 19-fehler-27.11 + 6-fehler-28.11 + 4-fehler-29.11 + 16-fehler-30.11 (02:02:37 session-update, 03:00:19/23, 06:04:54, 06:08:05, 06:09:11, 06:16:52 watch-paare, 13:39:51 watch-paar, 15:37:35, 15:39:59, 15:41:43 index-failed) = 74 gesamt (73->74, NEU +1 index-failed 15:41:43); klasse unveraendert: embedding-provider-local-unavailable + database-is-not-open (Race: Sync startet vor Provider-ready) + bind-Konflikt Port 43823; vektorindex main intakt 18579-chunks, memory_search liefert vector-scores <!-- project: github.com/Marvin22222/clawchat -->",
+  "memory.provider": "30.11: Verlauf 13:46-14:15 UTC (9x degraded, ready 13:51:03) + 15:37:35 did-not-become-ready, 15:38:08 ready (readyMs=416), 15:39:58-15:40:24 'llama-cpp local service exited before readiness with code 1' = couldn't bind HTTP server socket (Port 43823 belegt, Doppelstart durch parallelen Memory-Index-Zugriff); 8x code=1-Exits heute (15:39:58, 15:39:59, 15:40:06, 15:40:06, 15:40:24, 15:41:43, 15:43:06 = 7 + 1) + 4 'provider degraded'-Events (15:40:08, 15:40:24, 15:41:43, 15:43:06); 15:48:09 llama exit code=0 (Restart); NEU: llama-server erneut neu gestartet, aktueller pid 2566045 (port 43823) seit 2026-11-30 17:41:17 UTC, embeddings pid 2566055 (port 52293), beide health 200 = laufender Restart-Zyklus <!-- project: github.com/Marvin22222/clawchat -->",
+  "memory.agentindex": "30.11-17:40-utc: main = unveraendert ok 18579 Chunks (982/984 Dateien), vector-dims 768, vector-store indexed, FTS ready, dirty=yes; cody = unveraendert vector-search-paused (index-built-for-model-fts-only, 1035 Chunks, 504/505 Dateien), FTS ready; deepsearch = GEANDERT: Identity von 'vector dimensions missing' (15:43) auf 'index was built for model fts-only', Vector store ready -> unknown, Vektorsuche pausiert (625 Chunks, 491/492 Dateien, embedding-Spalte 625/625 non-null) <!-- project: github.com/Marvin22222/clawchat -->"
 }

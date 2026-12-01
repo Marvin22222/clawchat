@@ -12,6 +12,34 @@
 
 # MEMORY.md - Langzeitgedächtnis (Stand: 24.10.2026)
 
+## Security: Secret-Redaktion in Git-Historie (01.12.2026)
+
+**Merksatz 201:** Ein Secret-Scan ueber `git log -S` zaehlt auch **redigierte Platzhalter** mit.
+Belastbare Verifikation = **Blob-Scan** aller erreichbaren Blobs
+(`git rev-list --objects <ref>` + `git cat-file blob`) mit Regex auf echte Token-Laenge.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 202:** Vor jedem Force-Push wegen Secret-Redaktion **Backup-Refs lokal anlegen**
+(Tag + `refs/original/*`) und **nie** pushen. Lieber lokaler Backup-Stand als halb gereinigter Remote.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 203:** GitHub Push-Protection (GH013) blockiert **alle** Commits im Range - ein einzelner
+Commit reicht. Fix = Historie bereinigen, nicht am neuesten Commit drehen.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 204:** `lastRunStatus: ok` + `deliverySuppressionReason: "silent"` ist **kein Erfolg** -
+das versteckt ein `NO_REPLY`. Erfolgsbeweis ist `lastDelivered: true` **mit Inhalt**.
+Lane-Health ueber Delivery-Felder pruefen, nicht ueber `lastRunStatus`.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 205:** Ein Provider-Eintrag ohne `maxTokens`/`contextWindow` faellt still auf einen
+Default-Output-Cap (8192) zurueck - bricht Lanes mit `stopReason: "length"` und **ohne** sichtbaren
+Provider-Fehler. Bei jedem neuen Provider-Eintrag beide Felder mitsetzen und gegen ein funktionierendes
+Geschwister-Modell spiegeln.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+---
+
 ## Betriebsregeln (kuratierte Dauerregeln)
 
 ## `heartbeat:main` ist system-owned: cron disable/edit scheitern (25.10.2026)
@@ -403,7 +431,7 @@ Wachstum wären rund **+75 MB** zu erwarten gewesen — der Wachstum ist also **
   unkritisch (UTC und Berlin liegen hier am selben Wochentag), aber bei Jobs um Mitternacht
   waere es ein Stolperstein. **Merke: Wochentagsfilter + abweichende TZ = Randfall pruefen.**
 
-## Merksatz 200: Cron-Jobs liefen auf M3 statt M3.1-Flash; minimax-portal ist derselbe Account (11.11.2026) <!-- project: github.com/Marvin22222/clawchat -->
+## Merksatz 206: Cron-Jobs liefen auf M3 statt M3.1-Flash; minimax-portal ist derselbe Account (11.11.2026) <!-- project: github.com/Marvin22222/clawchat -->
 
 - **Modell-Befund (Marvins Frage):** die Chat-Session laeuft auf `minimax-portal/MiniMax-M3.1-Flash`,
   die **Cron-Jobs** dagegen auf `minimax/MiniMax-M3` (beides 1000k ctx, aber M3.1-Flash war das Modell,

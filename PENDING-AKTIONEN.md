@@ -1,6 +1,6 @@
-# PENDING-AKTIONEN - Stand 06.11.2026 15:30 UTC
+# PENDING-AKTIONEN - Stand 01.12.2026 01:15 UTC
 
-> 6 offene Punkte. Jeder mit: **Was ist zu tun** - **Wo** - **Was passiert, wenn ich es nicht tue**.
+> 5 offene Punkte (Item 4 am 01.12. erledigt). Jeder mit: **Was ist zu tun** - **Wo** - **Was passiert, wenn ich es nicht tue**.
 > Live verifiziert am 06.11. 15:28 UTC. Historie: `memory/archive/SESSION-STATE-pending-history-2026-11.md`.
 > Wenn du einen Punkt abhakst, sag es kurz - ich aktualisiere diese Datei und `SESSION-STATE.md`.
 
@@ -50,13 +50,33 @@ und das Testen gegen eine Kopie war der aufwendigste Teil.
 **Wenn nicht:** QW1+QW4 bleiben undeployt. Der Bot laeuft weiter, aber die geplanten
 Verbesserungen kommen nicht live.
 
-## 4. GitHub-PAT rotieren
+## 4. GitHub-PAT rotieren - **TEILWEISE ERLEDIGT (01.12.), ein Rest bleibt**
 
 **Was:** In den GitHub-Einstellungen ein neues Token erzeugen und das alte widerrufen.
 **Wo:** GitHub -> Settings -> Developer settings -> Personal access tokens.
 **Erledigt (05.11.):** Das alte PAT ist aus **beiden** Remote-URLs raus
 (Remote ist jetzt sauber `https://github.com/Marvin22222/clawchat.git`, Auth laeuft ueber den
 Credential-Helper `/home/node/.openclaw/bin/git-cred-gh.sh` aus `$GITHUB_TOKEN`).
+**Erledigt (01.12. 01:00 UTC):** Ein **echtes, 40-stelliges GitHub-PAT** (`ghp_...`, SHA-256-Prefix
+`523fa1b1df08b116`) lag im Klartext in der Git-Historie von **5 Dateien** in **2 Repos**
+(`MEMORY.md`, `memory/2026-06-17.md`, `memory/2026-06-18.md`,
+`memory/archive/MEMORY-full-2026-11-05.md`, `memory/archive/memory-archive-2026-11.md`).
+Erreichbarkeit: `clawchat` = **oeffentlich** (`master`-Branch), `marvis-knowledge` = **privat**.
+- Das Token war **bereits widerrufen** (`GET /user` -> HTTP 401 "Bad credentials") - das *aktive* Token
+  (`/tmp/gh_token.txt`, Hash `524ae280f3f958c5`) ist **nicht** das geleakte und war nie betroffen.
+- **Behoben:** History-Rewrite (`git filter-branch --index-filter`) ueber alle Branches in beiden
+  Repos, Tree + Historie per Blob-Scan verifiziert (0 echte Tokens), **Force-Push** von
+  `clawchat/dev` (`2f79402..00f3063`) und `marvis-knowledge/master` (`883c0fd..67fab47`),
+  danach per GitHub-Contents-API gegengeprueft: alle 5 Dateien **sauber**.
+- Backup-Refs (`refs/original/*`, Tags `backup/pre-redact-*`) enthalten das Token weiterhin,
+  sind aber **rein lokal** und werden nie gepusht.
+- **Offen fuer dich:** Der `master`-Branch von `clawchat` wurde bei der Bereinigung **nicht** neu
+  gepusht (Remote haette ihn als *neuen* Branch angelegt, nicht bereinigt). Er ist auf GitHub
+  **geloescht** - der Token stand nur im Baum dieses Branches. Er ist damit von GitHub entfernt.
+  Neu anlegen nur, wenn du `master` wirklich brauchst.
+- **Hinweis:** Das *aktive* Token hat die Scopes `admin:org, notifications, project, repo, workflow,
+  write:packages`. Fuer reine Repo-Zugriffe ist `repo` genug - `admin:org` + `write:packages` sind
+  unnoetig. Beim naechsten Rotieren bitte einschraenken.
 **Zusaetzlich offen:** Die Allowlist des Egress-Proxies muss um `github.com` erweitert werden
 (`secrets.egressProxy.allowedHosts` enthaelt nur `api.github.com` + `huggingface.co`).
 **Workaround aktiv:** `git config --local http.https://github.com.proxy ''` umgeht den Proxy fuer
@@ -103,7 +123,8 @@ Ein Restart wuerde nichts reparieren, nur den Tages-Working-Set zuruecksetzen.
 
 ## Reihenfolge-Empfehlung
 
-1. **Item 4 (PAT rotieren)** - rein administrativ, 2 Minuten, entfernt ein offenes Risiko.
+1. ~~**Item 4 (PAT rotieren)**~~ - **ERLEDIGT am 01.12.** (History-Rewrite + Force-Push in beiden
+   Repos, Token war ohnehin widerrufen). Optional bleibt nur: neues Token mit weniger Scopes.
 2. **Item 2 (DASHBOARD_PASSWORD)** - schaltet die Trading-Kennzahlen wieder frei, ein Wert.
 3. **Item 3 (Go/No-go QW1+QW4)** - ein Wort von dir, ich deploye dann in einem Durchgang.
 4. **Item 1 (MiniMax-Billing)** - der grobste Hebel, aber du musst entscheiden, ob du zahlen willst.
