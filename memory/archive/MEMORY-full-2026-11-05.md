@@ -111,7 +111,7 @@
 - **mcporter config:** `/home/node/.openclaw/workspace/tools/config/mcporter.json`
 
 ### GitHub
-- **Token:** ghp_REDACTED_PAT
+- **Token:** ghp_REDACTED_LEAKED_PAT_40CHARS
 - **User:** Marvin22222
 
 ### Railway
@@ -427,11 +427,11 @@ Sources/
 
 **Problem:** GitHub-API Calls mit Token `ghp_ql…W0Qm` (13 chars mit Unicode Ellipsis) schlugen mit "Bad credentials" fehl, obwohl das Token vorher zu funktionieren schien.
 
-**Root Cause:** Token im MEMORY.md ist eigentlich 40 Zeichen lang: `ghp_REDACTED_PAT`. Bei Copy-Paste wurde er truncated/abgekürzt.
+**Root Cause:** Token im MEMORY.md ist eigentlich 40 Zeichen lang: `ghp_REDACTED_LEAKED_PAT_40CHARS`. Bei Copy-Paste wurde er truncated/abgekürzt.
 
 **Fix:** Alle GitHub-Skripte müssen den ECHTEN 40-Zeichen-Token verwenden:
 ```python
-TOKEN = "ghp_REDACTED_PAT"
+TOKEN = "ghp_REDACTED_LEAKED_PAT_40CHARS"
 ```
 
 **Lesson:** Niemals Tokens in Doku-Files mit Platzhaltern kürzen.
