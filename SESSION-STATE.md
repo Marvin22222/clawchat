@@ -2,7 +2,7 @@
 
 **Letzte interaktive Beobachtung:** 2026-10-19 23:55 UTC (01:55 Berlin Thu) — Marvin fragt nach Sprachnachricht
 **Agent:** Marvis (main) | Session: agent:main:main
-**Stand:** 2026-12-01 01:15 UTC (02:15 Berlin Di) - **SECURITY-INCIDENT behoben + Trading-AM-Root-Cause behoben**: (1) Echtes GitHub-PAT (40 Zeichen, SHA-256-Prefix `523fa1b1df08b116`) lag im Klartext in 5 Dateien in 2 Repos - `clawchat` (**oeffentlich**, Token im Baum von `master`) + `marvis-knowledge` (privat). Token war **bereits widerrufen** (401 Bad credentials); das **aktive** Token (Prefix `524ae280f3f958c5`) war **nicht** betroffen. Behoben: History-Rewrite ueber alle Branches in beiden Repos, Blob-Scan-Verifikation (0 echte Tokens), Force-Push `clawchat/dev` `2f79402..00f3063` + `marvis-knowledge/master` `883c0fd..67fab47`, Gegenprobe per GitHub-Contents-API (sauber). `origin/master` von clawchat bewusst NICHT neu gepusht - auf GitHub geloescht, Token damit entfernt. Backup-Refs rein lokal. (2) Trading AM scheiterte seit **5 Laeufen** (24.-30.11.) mit `stopReason: "length"`: `models.providers["minimax-portal"].models[]` hatte **kein `maxTokens`** -> 8192-Output-Cap, finaler Turn verbrannte das Budget im thinking-Block mit 0 Text -> `non_deliverable_terminal_turn`. 3 "ok"-Laeufe waren False Greens (`silent`/NO_REPLY). Behoben: `maxTokens: 200000` + `contextWindow: 524288` in der Provider-Registry (**Gateway-Restart noetig**), AM-Job auf `minimax/MiniMax-M3` + Fallbacks gepinnt (wie PM-Lane), AM-Prompt auf Report-Datei + kurze Antwort + kein NO_REPLY + korrekte web_search-Args umgeschrieben. PENDING: 5 offen (Item 4 PAT abgehakt), Item 2 DASHBOARD_PASSWORD weiterhin offen - Tradingbot-Daten bleiben blind (401).
+**Stand:** 2026-12-02 10:27 UTC (11:27 Berlin Mi) - **Heartbeat-Anti-Laerm umgesetzt + Gateway-Neustart verifiziert**: 7 Heartbeat-Alarme (6x 01.12. + 1x 02.12.) - **Kernursache des Laerms war die Delta-Datei**: sie speicherte Fliesstext mit laufenden Zaehlern+Zeitstempeln statt stabiler Fingerprints, dadurch war jeder Vergleich 'neu' und derselbe Befund wurde 7x gemeldet. **Fixes (alle verifiziert nach Neustart 10:23 UTC):** (1) Delta-Datei auf Fingerprints umgestellt (memory.sync='blocked:embedding-unavailable', cron.errors='none', plugin.llamacpp='drift:2026.9.6', cron.skipped='quiet-hours-by-design'); (2) beide Heartbeat-Scrapches rev 200->201 mit Fingerprint-Regel + harten Grenzen (max. 12/8 Tool-Calls, kein git/Commit/Restart, ab 6 min nur Minimum); (3) llama-cpp `idleStopMs` 600000->0 (der Idle-Stop invalidiert den **Plugin-Handle** und killt damit den Embedding-Provider); (4) `clawhub.ai` in Egress-Allowlist -> ClawHub jetzt **HTTP 200** statt 'fetch failed'. **Nachweis:** Memory-Sync-Fehler 10:22=12/min -> 10:23=2 -> danach **0**; `memory_search` liefert wieder Vektor-Scores; 13 Jobs **0 Probleme**; ClawHub 200. **Merksatz 213-216** in MEMORY.md. **PENDING weiter 5 offen** - Item 2 (DASHBOARD_PASSWORD) ist der einzige echte Hebel, Item 1 (MiniMax-Billing) der groesste.
 
 
 
@@ -44,13 +44,14 @@
 
 **Erledigt 03.11. (22:00 UTC Nacht-Tick):** State-aware Check = **No-Op mit 1 Beobachtung ohne Marvin-Bedarf** - PENDING unveraendert **6 offen** (5x Marvin-Aktion, Item 2 deeskaliert), kein neues Marvin-Item; Log-Fenster 20:02-22:05 UTC ohne Quota-/Billing-/Auth-/Job-Fehler, 0x ERROR, 0x CRITICAL; Jobs 16/16 gruen, Host stabil (MemAvailable 3,72 GiB), TradingBot /api/health 200 ok; Beobachtung: Rev-154-Tag-Tick mit vollstaendigem Schreib-Schritt (Kette erholt), vier Maintenance-Slots 14:15-20:15 UTC nur geschrieben ohne Commit (hier nachgeholt); Nacht-Lane schreibt bewusst nicht in HEARTBEAT.md (beide Scratchs auf Rev 154). <!-- project: github.com/Marvin22222/clawchat -->
 
-## 📋 PENDING-AKTIONEN (Stand 06.11.2026 15:30 UTC)
+## 📋 PENDING-AKTIONEN (Stand 01.12.2026 01:15 UTC)
 
-Die 6 offenen Punkte mit Was/Wo/Was-wenn-nicht stehen in **`PENDING-AKTIONEN.md`**
-(Workspace-Root, 107 Zeilen, live verifiziert 15:28 UTC). Reihenfolge: 1. PAT rotieren -
-2. DASHBOARD_PASSWORD - 3. QW1+QW4 Go/No-go - 4. MiniMax-Billing - 5. Cloudflare-DNS -
-6. docker restart: DEESKALIERT, nichts tun.
-## 🟡 PENDING-Items (kuratiert 05.11.2026 - 6 offen, 1 deeskaliert)
+Die **5 offenen** Punkte mit Was/Wo/Was-wenn-nicht stehen in **`PENDING-AKTIONEN.md`**
+(Workspace-Root, 133 Zeilen, live verifiziert 01.12. 01:15 UTC - Item 4 PAT abgehakt).
+Reihenfolge: 1. MiniMax-Billing - 2. DASHBOARD_PASSWORD - 3. QW1+QW4 Go/No-go -
+4. PAT rotieren (weitgehend erledigt 01.12., Rest: Scopes + Egress-Allowlist) -
+5. Cloudflare-DNS - 6. docker restart: DEESKALIERT, nichts tun.
+## 🟡 PENDING-Items (kuratiert 05.11.2026 - 6 offen, 1 deeskaliert; **Stand 01.12.2026: 5 offen** - Item 6 PAT abgehakt)
 
 | # | Item | Status | Wer |
 |---|---|---|---|
@@ -59,7 +60,7 @@ Die 6 offenen Punkte mit Was/Wo/Was-wenn-nicht stehen in **`PENDING-AKTIONEN.md`
 | 3 | **QW1+QW4 Trading-Bot deploy** | Go/No-go offen. Deploy-Paket repariert: neuer Wrapper deploy | Marvin |
 | 4 | Dashboard-Auth `DASHBOARD_PASSWORD` (nur in .env auf VPS) | 28.10. 20:00 UTC | Marvin |
 | 5 | Cloudflare-Tunnel `coolify.marvinschwab.de` + DNS | manuell | Marvin |
-| 6 | GitHub-PAT rotieren + aus Remote-URL entfernen | 29.10. 02:00 UTC | Marvin |
+| 6 | GitHub-PAT rotieren + aus Remote-URL entfernen | 29.10. 02:00 UTC | Marvin - **✅ ERLEDIGT 01.12.2026 01:15 UTC** (History-Rewrite + Force-Push in 2 Repos, Blob-Scan sauber; Token war ohnehin widerrufen; Rest optional: Token-Scopes einschraenken, Egress-Allowlist um `github.com`) |
 
 > Volltext-Historie je Item: `memory/archive/SESSION-STATE-pending-history-2026-11.md`.
 ## ⚠️ Zusätzlich
@@ -184,3 +185,5 @@ Die 6 offenen Punkte mit Was/Wo/Was-wenn-nicht stehen in **`PENDING-AKTIONEN.md`
 **Erledigt 04.11. (14:15 UTC Maintenance-Tick):** State-aware Check = **No-Op-Tick (3 Checks gruen), kein neues Marvin-Item** - (1) PENDING unveraendert **6 offen** (5x Marvin-Aktion, Item 2 deeskaliert), pending-notifications leer (0 Eintraege); (2) Daily-Datei `memory/2026-11-04.md` existierte bereits (12:15-Tick, mtime 12:18 UTC) -> nur ergaenzt; (3) Heartbeat-Files > 7 Tage: **0 stale** in allen 5 Live-Pfaden; Log-Fenster 12:15-14:16 UTC = 104 Zeilen ohne Quota-/Billing-/Auth-/Job-Fehler, 48x memory pressure (Working-Set, kein Store-Leak), 1x LLM-Idle-Timeout (120 s, elapsedMs 119,739) 13:32:02 UTC im Trading-PM-Lane (cron:daf7f8f3, Slot 13:30 UTC) -> transient same-model retry 1/8, Telegram-Sends 2467 + 2468 ok = Lane gerettet, kein Marvin-Bedarf; Jobs 4/4 gruen (memory-maintenance = dieser Lauf, heartbeat-main 13:35:25Z skipped = cron-in-progress, Heartbeat (night) 04:00 UTC ok, Dreaming 03:00 UTC ok), consecutiveErrors 0; Host stabil (MemAvailable 4.006 MB, Disk 30 Prozent, Uptime 110 Tage), TradingBot /api/health 200 ok; Git HEAD c86e22d, dev 179 Commits ahead origin/dev, Push-Blockade (Egress-Proxy 403) = PENDING-Item 6; 15:15 Berlin = ausserhalb der Schlafenszeit-Sperre -> kein neues Marvin-Item. <!-- project: github.com/Marvin22222/clawchat -->
 
 **Erledigt 01.12. (01:15 UTC, interaktive Session):** Security-Incident + Trading-AM-Root-Cause behoben - PAT aus der Historie von `clawchat` (oeffentlich) und `marvis-knowledge` (privat) via filter-branch-Rewrite entfernt und force-gepusht, Blob-Scan + GitHub-Contents-API bestaetigen "sauber"; Token war ohnehin widerrufen, aktives Token unbetroffen; Trading AM scheiterte seit 5 Laeufen an fehlendem `maxTokens` in der `minimax-portal`-Provider-Registry (8192-Cap -> `stopReason: length` -> `non_deliverable_terminal_turn`, 3 False Greens mit `deliverySuppressionReason: silent`), behoben durch Registry-Ergänzung (200000/524288, **Restart offen**), Modell-Pin `minimax/MiniMax-M3` + Fallbacks, und Prompt-Umbau (Report-Datei `report-trading-am.md`, Antwort max. ~1200 Zeichen, kein NO_REPLY, korrekte web_search-Argument-Form). Merksätze 201-205 in MEMORY.md. <!-- project: github.com/Marvin22222/clawchat -->
+
+**Erledigt 02.12. (10:27 UTC, interaktive Session nach Sprachnachricht):** Heartbeat-Anti-Laerm + Embedding-Recovery - 7 Heartbeat-Alarme analysiert (6x 01.12., 1x 02.12.), Kernursache im Delta-Datei-Design (Fliesstext statt Fingerprint) gefunden und behoben; beide Scrapches auf rev 201 umgebaut (Fingerprint-Regel, Tool-Call-Budget, git/Restart-Verbot); llama-cpp idleStopMs=0 (Plugin-Handle-Invalidierung war die Ursache der 242 Memory-Sync-Fehler am 01.12.); clawhub.ai in Egress-Allowlist (ClawHub 200 statt fetch failed); Delta-Datei neu geschrieben. Ein extern ausgeloester Gateway-Neustart (10:23 UTC) unterbrach einen Subagenten ohne Ergebnis - alle Fixes ueberlebten, alle 4 Fixes nach Neustart verifiziert (Memory-Sync-Fehler auf 0, memory_search mit Vektor-Scores, 13 Jobs 0 Probleme). Merksatz 213-216 in MEMORY.md. <!-- project: github.com/Marvin22222/clawchat -->

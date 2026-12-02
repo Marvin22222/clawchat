@@ -62,20 +62,24 @@ haben **verschiedene** Tokens - wenn der Konflikt trotzdem auftritt, kommt der F
 **verloren gehen**. (3) Der Heartbeat-Lane prueft **Telegram-Polling nicht** - diese Fehlerklasse
 faellt nur auf, wenn man das Log direkt liest. <!-- project: github.com/Marvin22222/clawchat -->
 
-**Merksatz 210:** Ein Delta-/State-Vergleich braucht einen **stabilen Fingerprint**, keinen Messwert mit
+**Merksatz 213:** Ein Delta-/State-Vergleich braucht einen **stabilen Fingerprint**, keinen Messwert mit
 Zeitstempel oder laufendem Zaehler. Sonst ist jeder Vergleich "neu" und derselbe Befund wird bei jedem
 Lauf gemeldet. Detail gehoert in den Meldungstext, nicht in den Vergleichswert.
 <!-- project: github.com/Marvin22222/clawchat -->
 
-**Merksatz 211:** `localService.idleStopMs` beendet nicht nur den Dienst, sondern invalidiert den
+**Merksatz 214:** `localService.idleStopMs` beendet nicht nur den Dienst, sondern invalidiert den
 **Plugin-Handle** des Providers (`PluginInstanceUnavailableError: Plugin llama-cpp was reloaded or disabled`).
 Fuer einen Provider, den die Memory-Sync braucht, `idleStopMs: 0` setzen - dann laeuft er bis zum Gateway-Ende.
 <!-- project: github.com/Marvin22222/clawchat -->
 
-**Merksatz 212:** Heartbeat-Timeouts (900-s-Limit) entstehen durch **Tool-Arbeit**, nicht durch Modell-Latenz.
+**Merksatz 215:** Heartbeat-Timeouts (900-s-Limit) entstehen durch **Tool-Arbeit**, nicht durch Modell-Latenz.
 Beleg 01.12. 18:05 UTC: Modell antwortete 18:04:34 mit HTTP 200 in 1,2 s, der Lauf hing trotzdem bis zum
 900-s-Abbruch. Deshalb: Tool-Call-Budget im Scratch **hart** begrenzen, git/Commit/Restart im Heartbeat verbieten.
 <!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 216:** Ein Gateway-Neustart beendet laufende Subagenten **ohne Ergebnis** (`outcome=error`,
+`result_json=""`). Nach einem Restart Subagent-Ergebnisse **immer** gegen `subagents list` pruefen, bevor
+man sie als Ergebnis wertet. Bei `status=interrupted` + `result_json=""` -> nicht als Erfolg werten, selbst nacharbeiten.
 
 ---
 
