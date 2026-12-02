@@ -53,6 +53,30 @@ liegt der Unterschied am **Auth-Weg**, nicht am Datenbestand. Den Weg des Lanes 
 statt blind das Passwort zu fordern.
 <!-- project: github.com/Marvin22222/clawchat -->
 
+**Merksatz 210:** `Telegram getUpdates conflict: terminated by setWebhook request` heisst **nicht**
+"Gateway kaputt" - Telegram hat den Long-Poll beendet, weil **ein anderer Poller dasselbe Bot-Token
+nutzt** (zweites Gateway/Script/anderer Host). **Merke:** (1) Die 4 Telegram-Accounts dieses Gateways
+haben **verschiedene** Tokens - wenn der Konflikt trotzdem auftritt, kommt der Fremd-Poller von
+**ausserhalb** dieses Gateways. (2) Der Gateway ist **selbstheilend** (Ingress startet nach ~30 s neu,
+`isolated polling ingress started account=X`) - Inbound-Nachrichten koennen aber im Konfliktfenster
+**verloren gehen**. (3) Der Heartbeat-Lane prueft **Telegram-Polling nicht** - diese Fehlerklasse
+faellt nur auf, wenn man das Log direkt liest. <!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 210:** Ein Delta-/State-Vergleich braucht einen **stabilen Fingerprint**, keinen Messwert mit
+Zeitstempel oder laufendem Zaehler. Sonst ist jeder Vergleich "neu" und derselbe Befund wird bei jedem
+Lauf gemeldet. Detail gehoert in den Meldungstext, nicht in den Vergleichswert.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 211:** `localService.idleStopMs` beendet nicht nur den Dienst, sondern invalidiert den
+**Plugin-Handle** des Providers (`PluginInstanceUnavailableError: Plugin llama-cpp was reloaded or disabled`).
+Fuer einen Provider, den die Memory-Sync braucht, `idleStopMs: 0` setzen - dann laeuft er bis zum Gateway-Ende.
+<!-- project: github.com/Marvin22222/clawchat -->
+
+**Merksatz 212:** Heartbeat-Timeouts (900-s-Limit) entstehen durch **Tool-Arbeit**, nicht durch Modell-Latenz.
+Beleg 01.12. 18:05 UTC: Modell antwortete 18:04:34 mit HTTP 200 in 1,2 s, der Lauf hing trotzdem bis zum
+900-s-Abbruch. Deshalb: Tool-Call-Budget im Scratch **hart** begrenzen, git/Commit/Restart im Heartbeat verbieten.
+<!-- project: github.com/Marvin22222/clawchat -->
+
 ---
 
 ## Betriebsregeln (kuratierte Dauerregeln)
