@@ -52,6 +52,20 @@
 - **ChatGPT / Claude** (eher selten)
 
 ## Kommunikation-Präferenzen
+
+### Stil: ausführlich statt telegram-tauglich (Korrektur 05.12.2026)
+- **Marvin beanstandet zu kurze Antworten:** "irgendwie hast du immer so kurze Sätze. Kannst du nicht mal bitte
+  ein bisschen versuchen, bessere, ausführlichere Beschreibungen zu machen."
+- **Konsequenz:** Bei Status-/Erklär-Antworten nicht auf Stichworte + Ein-Satz-Aussagen kürzen.
+  Stattdessen: **Hintergrund erklaeren, Ursache benennen, Beleg nennen, Konsequenz beschreiben,
+  Optionen mit Trade-offs aufzeigen.**
+- Konkret gewuenscht: "Ohne viele Tool-Abrufe" heisst **weniger Werkzeug-Rauschen**, nicht **weniger Text**.
+  Der Text darf ausfuehrlich sein, die Tool-Aufrufe sollen effizient sein.
+- Struktur ist erlaubt und erwuenscht (Ueberschriften, Listen, Tabellen) - aber **jeder Punkt bekommt
+  eine vollstaendige Erklaerung**, nicht nur einen Stichwort-Status.
+- Bei PENDING-Items immer erklaeren: **was genau ist das Problem, was passiert konkret, was ist die beste Option,
+  was kostet sie.**
+
 - **Ton:** Mischung aus locker und neutral, per du, Emoji 👍
 - **Detail-Level:** Ausführlich + strukturiert + situationsabhängig
 - **Code-Erklärung:** Ja, immer erklären (will lernen)
